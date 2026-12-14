@@ -169,28 +169,96 @@ p { color: var(--muted); }
   font-weight: bold;
   font-size: 12px;
   letter-spacing: 1.5px;
+  transition: background .2s;
 }
 .button:hover { background: var(--light); }
+
+/* Studio footer */
 footer {
-  padding: 35px 8%;
+  padding: 55px 8% 25px;
   background: #080c09;
-  border-top: 1px solid rgba(142,170,114,.15);
+  border-top: 1px solid rgba(142,170,114,.2);
+  color: #a2a99e;
+  font-size: 13px;
+}
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr;
+  gap: 55px;
+  padding-bottom: 40px;
+}
+.footer-brand {
+  color: var(--light);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0 0 14px;
+}
+.footer-description {
+  max-width: 310px;
+  color: #899187;
+  line-height: 1.8;
+}
+.footer-heading {
+  color: var(--light);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 5px 0 18px;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.footer-links a,
+.footer-contact a {
+  color: #a2a99e;
+  transition: color .2s;
+}
+.footer-links a:hover,
+.footer-contact a:hover {
+  color: var(--light);
+}
+.footer-contact p {
+  margin: 0 0 8px;
+  color: #899187;
+}
+.footer-contact > a {
+  color: var(--light);
+  overflow-wrap: anywhere;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(142,170,114,.14);
+  padding-top: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: 15px;
   flex-wrap: wrap;
-  color: #899187;
-  font-size: 12px;
+  color: #747d72;
+  font-size: 11px;
 }
-footer a { color: var(--light); }
+.footer-bottom p { margin: 0; }
+.footer-bottom a {
+  color: #9eaf8b;
+  letter-spacing: 1.2px;
+  font-size: 10px;
+}
+
 @media(max-width: 800px) {
   header { align-items: flex-start; flex-direction: column; }
   nav { gap: 12px 17px; }
   .story-grid { grid-template-columns: 1fr; }
   .values, .projects { grid-template-columns: 1fr; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 35px 25px; }
+  .footer-brand-column { grid-column: 1 / -1; }
   section { padding: 60px 7%; }
   .hero { padding: 80px 7%; }
+}
+@media(max-width: 480px) {
+  .footer-main { grid-template-columns: 1fr; }
+  .footer-brand-column { grid-column: auto; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; }
 }
 </style>
 </head>
@@ -334,11 +402,41 @@ footer a { color: var(--light); }
 </main>
 
 <footer>
-  <div>© 2026 WITHERBLOOM STUDIOS. ALL RIGHTS RESERVED.</div>
-  <div>
-    <a href="index.html">HOME</a> ·
-    <a href="news.html">NEWS</a> ·
-    <a href="press-kit.html">PRESS KIT</a>
+  <div class="footer-main">
+    <div class="footer-brand-column">
+      <p class="footer-brand">WITHERBLOOM STUDIOS</p>
+      <p class="footer-description">
+        Independent game development focused on distinctive worlds,
+        immersive experiences, and stories worth exploring.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="footer-heading">EXPLORE</h3>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="exit-13.html">Exit 13</a>
+        <a href="genesis-protocol.html">Genesis Protocol</a>
+        <a href="chick-ball.html">Chick Ball</a>
+        <a href="about.html">About the Studio</a>
+      </div>
+    </div>
+
+    <div class="footer-contact">
+      <h3 class="footer-heading">GET IN TOUCH</h3>
+      <p>For press, business, and general inquiries:</p>
+      <a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
+      <div class="footer-links" style="margin-top:18px">
+        <a href="news.html">News &amp; Updates</a>
+        <a href="press-kit.html">Press &amp; Media</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Witherbloom Studios. All rights reserved.</p>
+    <a href="index.html">INDEPENDENT GAMES. UNFORGETTABLE WORLDS.</a>
   </div>
 </footer>
 
