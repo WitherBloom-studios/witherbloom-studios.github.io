@@ -9,12 +9,14 @@
 
 <style>
 :root {
-  --green: #8eaa72;
-  --light: #c5d6a7;
-  --dark: #0c100d;
-  --panel: #171e18;
-  --text: #f1f1e9;
-  --muted: #b0b9ad;
+  --bg: #0d120e;
+  --surface: #151d16;
+  --surface-light: #1c281e;
+  --green: #91a77a;
+  --pale: #c8d5b5;
+  --cream: #eeeede;
+  --muted: #a9b1a5;
+  --line: rgba(145,167,122,.24);
 }
 
 * { box-sizing: border-box; }
@@ -22,10 +24,10 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--dark);
-  color: var(--text);
+  background: var(--bg);
+  color: var(--cream);
   font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -34,20 +36,21 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(10,15,11,.97);
-  border-bottom: 1px solid rgba(142,170,114,.25);
-  padding: 18px 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
+  padding: 19px 7%;
+  background: rgba(11,16,12,.97);
+  border-bottom: 1px solid var(--line);
 }
 
 .logo {
-  color: var(--light);
-  font-size: 19px;
+  color: var(--pale);
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: 2px;
+  white-space: nowrap;
 }
 
 nav {
@@ -57,80 +60,115 @@ nav {
 }
 
 nav a {
-  color: #ddd;
-  font-size: 12px;
-  letter-spacing: 1.5px;
+  color: #d0d3c9;
+  font-size: 11px;
   font-weight: bold;
+  letter-spacing: 1.5px;
   transition: color .2s;
 }
 
-nav a:hover, nav a.active { color: var(--green); }
+nav a:hover,
+nav a.active { color: var(--green); }
+
+/* HERO */
 
 .hero {
-  min-height: 430px;
+  min-height: 450px;
   padding: 100px 8%;
   display: flex;
   align-items: center;
+  position: relative;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse at 75% 45%, rgba(100,139,81,.2), transparent 45%),
-    linear-gradient(115deg, #101710, #1c281d);
-  border-bottom: 1px solid rgba(142,170,114,.2);
+    radial-gradient(ellipse at 80% 45%, rgba(103,137,86,.17), transparent 43%),
+    linear-gradient(115deg, #111a13, #1b281d 65%, #101710);
+  border-bottom: 1px solid var(--line);
 }
 
-.hero-content { max-width: 850px; }
+.hero::after {
+  content: "W";
+  position: absolute;
+  right: 8%;
+  bottom: -115px;
+  color: rgba(200,213,181,.035);
+  font-size: clamp(270px, 42vw, 520px);
+  line-height: 1;
+  font-weight: 900;
+  pointer-events: none;
+}
 
-.eyebrow, .section-label {
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+}
+
+.eyebrow,
+.section-label {
   color: var(--green);
-  letter-spacing: 3px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: bold;
+  letter-spacing: 3px;
   text-transform: uppercase;
 }
 
 h1 {
-  font-size: clamp(48px, 8vw, 82px);
-  line-height: 1;
-  margin: 20px 0;
+  margin: 22px 0;
+  color: var(--pale);
+  font-size: clamp(43px, 7vw, 82px);
+  line-height: .98;
   letter-spacing: -3px;
-  color: var(--light);
 }
 
 .hero p {
-  color: var(--muted);
-  max-width: 680px;
-  font-size: 18px;
-}
-
-section { padding: 80px 8%; }
-
-h2.section-title {
-  font-size: clamp(30px, 5vw, 46px);
-  line-height: 1.15;
-  margin: 12px 0 20px;
-}
-
-.intro {
-  max-width: 750px;
+  max-width: 650px;
   color: var(--muted);
   font-size: 17px;
 }
 
+/* GENERAL */
+
+section { padding: 85px 8%; }
+
+.section-title {
+  margin: 13px 0 20px;
+  color: var(--cream);
+  font-size: clamp(31px, 5vw, 47px);
+  line-height: 1.14;
+  letter-spacing: -1.5px;
+}
+
+.intro {
+  max-width: 760px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* CONTACT INTRO */
+
 .contact-layout {
   display: grid;
   grid-template-columns: 1.2fr .8fr;
-  gap: 25px;
-  margin-top: 35px;
+  gap: 22px;
+  margin-top: 40px;
 }
 
 .contact-card {
-  background: var(--panel);
-  border: 1px solid rgba(142,170,114,.2);
-  padding: 32px;
+  padding: 36px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.contact-card.primary {
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(117,148,96,.12), transparent 45%),
+    var(--surface);
 }
 
 .contact-card h3 {
-  font-size: 22px;
-  margin: 0 0 12px;
+  margin: 15px 0 12px;
+  color: var(--pale);
+  font-size: 25px;
 }
 
 .contact-card p {
@@ -140,134 +178,230 @@ h2.section-title {
 
 .email-link {
   display: inline-block;
-  color: var(--light);
-  font-size: clamp(16px, 3vw, 21px);
+  margin-top: 15px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--green);
+  color: var(--pale);
+  font-size: clamp(15px, 2.5vw, 21px);
   font-weight: bold;
   overflow-wrap: anywhere;
-  border-bottom: 1px solid var(--green);
-  padding-bottom: 5px;
-  margin-top: 10px;
+  transition: color .2s;
 }
 
 .email-link:hover { color: var(--green); }
 
-.categories {
+.contact-detail {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: #879183;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* INQUIRY TYPES */
+
+.inquiries {
+  background: #141c15;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.inquiry-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
-  margin-top: 35px;
+  margin-top: 38px;
 }
 
-.category {
-  padding: 25px;
-  background: var(--panel);
-  border-left: 2px solid var(--green);
+.inquiry-card {
+  min-height: 190px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid rgba(145,167,122,.15);
+  transition: border-color .2s, transform .2s;
 }
 
-.category h3 { margin: 0 0 8px; }
+.inquiry-card:hover {
+  border-color: var(--green);
+  transform: translateY(-3px);
+}
 
-.category p {
+.inquiry-number {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.inquiry-card h3 {
+  margin: 16px 0 8px;
+  color: var(--pale);
+  font-size: 21px;
+}
+
+.inquiry-card p {
+  margin: 0;
   color: var(--muted);
   font-size: 14px;
+}
+
+/* CONTACT GUIDANCE */
+
+.guidance {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.guidance h2 {
+  margin: 13px 0;
+  color: var(--pale);
+  font-size: clamp(29px, 4vw, 39px);
+  line-height: 1.2;
+}
+
+.guidance-copy p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.guidance-list {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.guidance-item {
+  display: flex;
+  gap: 18px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.guidance-item span {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.guidance-item p {
   margin: 0;
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.highlight {
-  background: #141b15;
-  border-top: 1px solid rgba(142,170,114,.18);
-  border-bottom: 1px solid rgba(142,170,114,.18);
-}
+/* CTA */
 
-.cta { text-align: center; }
+.cta {
+  text-align: center;
+  background: #182219;
+  border-top: 1px solid var(--line);
+}
 
 .cta p {
   max-width: 650px;
-  margin: 0 auto 25px;
+  margin: 0 auto 27px;
   color: var(--muted);
 }
 
 .button {
   display: inline-block;
-  padding: 13px 25px;
+  padding: 14px 25px;
   background: var(--green);
   color: #101510;
+  font-size: 10px;
   font-weight: bold;
-  font-size: 12px;
   letter-spacing: 1.5px;
+  transition: background .2s;
 }
 
-.button:hover { background: var(--light); }
+.button:hover { background: var(--pale); }
 
-/* STUDIO FOOTER */
+/* FOOTER */
 
 footer {
-  padding: 65px 8% 25px;
+  padding: 55px 8% 25px;
   background: #080c09;
-  border-top: 1px solid rgba(142,170,114,.2);
-  color: #a2aa9d;
+  border-top: 1px solid var(--line);
+  color: #a2a99e;
+  font-size: 13px;
 }
 
 .footer-main {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1.2fr;
   gap: 55px;
-  padding-bottom: 45px;
+  padding-bottom: 40px;
 }
 
-.footer-brand h3 {
-  color: var(--light);
-  font-size: 19px;
+.footer-brand {
+  margin: 0 0 14px;
+  color: var(--pale);
+  font-size: 17px;
+  font-weight: 800;
   letter-spacing: 2px;
-  margin: 0 0 15px;
 }
 
-.footer-brand p {
-  max-width: 340px;
+.footer-description {
+  max-width: 310px;
   color: #899187;
-  font-size: 13px;
   line-height: 1.8;
 }
 
 .footer-heading {
-  color: var(--light);
+  margin: 5px 0 18px;
+  color: var(--pale);
   font-size: 11px;
   letter-spacing: 2px;
-  font-weight: bold;
-  margin: 4px 0 18px;
 }
 
 .footer-links {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .footer-links a {
   width: fit-content;
-  color: #a2aa9d;
-  font-size: 13px;
+  color: #a2a99e;
   transition: color .2s;
 }
 
-.footer-links a:hover { color: var(--light); }
+.footer-links a:hover { color: var(--pale); }
+
+.footer-contact p {
+  margin: 0 0 9px;
+  color: #899187;
+}
+
+.footer-contact > a {
+  color: var(--pale);
+  overflow-wrap: anywhere;
+}
 
 .footer-bottom {
-  border-top: 1px solid rgba(142,170,114,.15);
-  padding-top: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
   flex-wrap: wrap;
-  color: #70796e;
-  font-size: 10px;
-  letter-spacing: 1px;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(145,167,122,.14);
+  color: #747d72;
+  font-size: 11px;
 }
 
+.footer-bottom p { margin: 0; }
+
 .footer-tagline {
-  color: #899187;
-  letter-spacing: 2px;
+  color: #9eaf8b;
+  font-size: 10px;
+  letter-spacing: 1.2px;
 }
+
+/* RESPONSIVE */
 
 @media(max-width: 800px) {
   header {
@@ -277,33 +411,38 @@ footer {
 
   nav { gap: 12px 17px; }
 
-  .contact-layout { grid-template-columns: 1fr; }
-  .categories { grid-template-columns: 1fr; }
+  .contact-layout,
+  .guidance {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 
-  section { padding: 60px 7%; }
-  .hero { padding: 80px 7%; }
+  .guidance { gap: 25px; }
+
+  section { padding: 70px 7%; }
+  .hero { padding: 85px 7%; }
 
   .footer-main {
     grid-template-columns: 1fr 1fr;
-    gap: 35px;
+    gap: 35px 25px;
   }
 
-  .footer-brand {
-    grid-column: 1 / -1;
-  }
+  .footer-brand-column { grid-column: 1 / -1; }
 }
 
 @media(max-width: 480px) {
-  .footer-main {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
+  h1 { letter-spacing: -2px; }
 
-  .footer-brand { grid-column: auto; }
+  .inquiry-grid { grid-template-columns: 1fr; }
+
+  .contact-card { padding: 27px; }
+
+  .footer-main { grid-template-columns: 1fr; }
+  .footer-brand-column { grid-column: auto; }
 
   .footer-bottom {
-    flex-direction: column;
     align-items: flex-start;
+    flex-direction: column;
   }
 }
 </style>
@@ -313,6 +452,7 @@ footer {
 
 <header>
   <a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
+
   <nav>
     <a href="index.html">HOME</a>
     <a href="index.html#games">GAMES</a>
@@ -327,72 +467,84 @@ footer {
 
   <section class="hero">
     <div class="hero-content">
-      <div class="eyebrow">GET IN TOUCH</div>
-      <h1>CONTACT THE STUDIO</h1>
+      <div class="eyebrow">WITHERBLOOM STUDIOS / CONTACT</div>
+      <h1>LET'S START<br>A CONVERSATION.</h1>
       <p>
-        Questions about our games? Interested in working with us?
-        Have something you'd like to share? We'd love to hear from you.
+        Whether you're reaching out about a game, a collaboration,
+        or the studio itself, this is where to get in touch.
       </p>
     </div>
   </section>
 
   <section>
-    <div class="section-label">LET'S CONNECT</div>
-    <h2 class="section-title">Reach Witherbloom Studios.</h2>
+    <div class="section-label">DIRECT CONTACT</div>
+    <h2 class="section-title">Reach the Studio.</h2>
     <p class="intro">
-      For all studio inquiries, please use the email address below.
-      Include a clear subject line so your message can be directed
-      to the right place.
+      Witherbloom Studios welcomes general questions, player feedback,
+      media inquiries, and professional correspondence. Choose the
+      appropriate subject below and send us an email.
     </p>
 
     <div class="contact-layout">
 
-      <div class="contact-card">
-        <div class="section-label">GENERAL CONTACT</div>
-        <h3>Send Us a Message.</h3>
+      <article class="contact-card primary">
+        <div class="section-label">GENERAL INQUIRIES</div>
+        <h3>One Point of Contact.</h3>
         <p>
-          This is the central contact address for Witherbloom Studios.
-          We welcome questions, feedback, media inquiries, and
-          professional correspondence.
+          Our studio email is the central destination for all
+          correspondence. Include a clear subject line to help
+          direct your message.
         </p>
+
         <a class="email-link" href="mailto:witherbloomstudios@gmail.com">
           witherbloomstudios@gmail.com
         </a>
-      </div>
 
-      <div class="contact-card">
-        <div class="section-label">STUDIO INFORMATION</div>
+        <div class="contact-detail">
+          OFFICIAL STUDIO EMAIL
+        </div>
+      </article>
+
+      <article class="contact-card">
+        <div class="section-label">THE STUDIO</div>
         <h3>Witherbloom Studios</h3>
-        <p>Independent Game Development</p>
-        <p>Original Games · Creative Worlds · Interactive Experiences</p>
-        <p>Official studio contact:</p>
-        <a href="mailto:witherbloomstudios@gmail.com" style="color:var(--light);">
-          Email the Studio
+        <p>
+          Independent game development focused on original
+          projects, distinctive worlds, and interactive experiences.
+        </p>
+        <p>
+          For press materials and project information,
+          visit our Press Kit.
+        </p>
+        <a class="email-link" href="press-kit.html">
+          VIEW PRESS KIT ↗
         </a>
-      </div>
+      </article>
 
     </div>
   </section>
 
-  <section class="highlight">
-    <div class="section-label">INQUIRY TYPES</div>
-    <h2 class="section-title">What Can We Help With?</h2>
+  <section class="inquiries">
+    <div class="section-label">HOW CAN WE HELP?</div>
+    <h2 class="section-title">Choose Your Inquiry.</h2>
     <p class="intro">
-      Choose the subject that best describes your message and
-      include it in your email.
+      A little context goes a long way. Use one of these subjects
+      when contacting the studio.
     </p>
 
-    <div class="categories">
+    <div class="inquiry-grid">
 
-      <article class="category">
+      <article class="inquiry-card">
+        <div class="inquiry-number">01 / GENERAL</div>
         <h3>General Inquiries</h3>
         <p>
-          Questions about Witherbloom Studios, our work,
+          Questions about Witherbloom Studios, our projects,
           or general studio information.
         </p>
       </article>
 
-      <article class="category">
+      <article class="inquiry-card">
+        <div class="inquiry-number">02 / PLAYER FEEDBACK</div>
         <h3>Game Support & Feedback</h3>
         <p>
           Player feedback, bug reports, suggestions,
@@ -400,7 +552,8 @@ footer {
         </p>
       </article>
 
-      <article class="category">
+      <article class="inquiry-card">
+        <div class="inquiry-number">03 / MEDIA</div>
         <h3>Press & Media</h3>
         <p>
           Media coverage, interviews, press materials,
@@ -408,7 +561,8 @@ footer {
         </p>
       </article>
 
-      <article class="category">
+      <article class="inquiry-card">
+        <div class="inquiry-number">04 / PROFESSIONAL</div>
         <h3>Business & Collaboration</h3>
         <p>
           Professional opportunities, partnerships,
@@ -419,15 +573,50 @@ footer {
     </div>
   </section>
 
+  <section>
+    <div class="guidance">
+
+      <div>
+        <div class="section-label">BEFORE YOU WRITE</div>
+        <h2>Help Us Get Your Message to the Right Place.</h2>
+      </div>
+
+      <div class="guidance-copy">
+        <p>
+          When sending an inquiry, a clear subject and a little
+          background help us understand what you're reaching out about.
+        </p>
+
+        <div class="guidance-list">
+          <div class="guidance-item">
+            <span>01</span>
+            <p>Choose a subject that describes your reason for contacting us.</p>
+          </div>
+
+          <div class="guidance-item">
+            <span>02</span>
+            <p>Include the relevant game or project name, if applicable.</p>
+          </div>
+
+          <div class="guidance-item">
+            <span>03</span>
+            <p>Provide enough detail for us to understand your question or proposal.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <section class="cta">
-    <div class="section-label">WE'RE LISTENING</div>
-    <h2 class="section-title">Start a Conversation.</h2>
+    <div class="section-label">WITHERBLOOM STUDIOS</div>
+    <h2 class="section-title">We Look Forward to Hearing from You.</h2>
     <p>
-      Have an idea, question, or opportunity?
-      Send us an email and introduce yourself.
+      Have a question, an idea, or an opportunity to discuss?
+      Send your message directly to the studio.
     </p>
     <a class="button" href="mailto:witherbloomstudios@gmail.com?subject=Witherbloom%20Studios%20Inquiry">
-      EMAIL WITHERBLOOM STUDIOS
+      EMAIL THE STUDIO
     </a>
   </section>
 
@@ -437,17 +626,16 @@ footer {
 
   <div class="footer-main">
 
-    <div class="footer-brand">
-      <h3>WITHERBLOOM STUDIOS</h3>
-      <p>
-        Independent game development focused on creating
-        distinctive worlds, memorable experiences, and games
-        that stay with players long after they leave.
+    <div class="footer-brand-column">
+      <p class="footer-brand">WITHERBLOOM STUDIOS</p>
+      <p class="footer-description">
+        Independent game development focused on distinctive worlds,
+        immersive experiences, and stories worth exploring.
       </p>
     </div>
 
     <div>
-      <div class="footer-heading">EXPLORE</div>
+      <h3 class="footer-heading">EXPLORE</h3>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="exit-13.html">Exit 13</a>
@@ -457,12 +645,14 @@ footer {
       </div>
     </div>
 
-    <div>
-      <div class="footer-heading">GET IN TOUCH</div>
-      <div class="footer-links">
-        <a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
-        <a href="news.html">News & Updates</a>
-        <a href="press-kit.html">Press & Media</a>
+    <div class="footer-contact">
+      <h3 class="footer-heading">GET IN TOUCH</h3>
+      <p>For press, business, and general inquiries:</p>
+      <a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
+
+      <div class="footer-links" style="margin-top:18px">
+        <a href="news.html">News &amp; Updates</a>
+        <a href="press-kit.html">Press &amp; Media</a>
         <a href="contact.html">Contact the Studio</a>
       </div>
     </div>
@@ -470,8 +660,8 @@ footer {
   </div>
 
   <div class="footer-bottom">
-    <div>© 2026 WITHERBLOOM STUDIOS. ALL RIGHTS RESERVED.</div>
-    <div class="footer-tagline">INDEPENDENT GAMES. UNFORGETTABLE WORLDS.</div>
+    <p>© 2026 Witherbloom Studios. All rights reserved.</p>
+    <span class="footer-tagline">INDEPENDENT GAMES. UNFORGETTABLE WORLDS.</span>
   </div>
 
 </footer>
