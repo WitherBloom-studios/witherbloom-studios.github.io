@@ -5,38 +5,208 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Witherbloom Studios | Independent Game Development</title>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#080d09;color:#e8eee8;font-family:Arial,sans-serif;line-height:1.7}
-header{padding:22px 8%;background:#101a12;border-bottom:1px solid #29412d;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:21px;font-weight:bold;letter-spacing:3px;color:#b5d6a8;text-decoration:none}
+body{
+margin:0;
+background:#080d09;
+color:#e8eee8;
+font-family:Arial,sans-serif;
+line-height:1.7;
+}
+header{
+padding:22px 8%;
+background:#101a12;
+border-bottom:1px solid #29412d;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+.logo{
+font-size:21px;
+font-weight:bold;
+letter-spacing:3px;
+color:#b5d6a8;
+text-decoration:none;
+}
 nav{display:flex;gap:17px;flex-wrap:wrap}
-nav a{color:#c4d2c4;text-decoration:none;font-size:12px;letter-spacing:1px}
+nav a{
+color:#c4d2c4;
+text-decoration:none;
+font-size:12px;
+letter-spacing:1px;
+transition:.2s;
+}
 nav a:hover{color:#a9d18e}
-.hero{text-align:center;padding:130px 20px 120px;background:linear-gradient(#071009aa,#071009e8),url('E8F64D77-7DED-4490-B2E3-26435452F7D7.png') center/cover}
-.hero h1{font-size:clamp(38px,7vw,70px);margin:0;color:#c5dfb9;letter-spacing:5px}
-.hero p{max-width:650px;margin:20px auto;color:#d0dbd0;font-size:18px}
-.button{display:inline-block;background:#496d45;color:white;padding:12px 22px;border-radius:5px;text-decoration:none;margin-top:12px}
-.button:hover{background:#628b5c}
-section{padding:65px 9%;max-width:1200px;margin:auto}
-h2{color:#b9d7a8;letter-spacing:2px;font-size:27px}
+.hero{
+text-align:center;
+padding:130px 20px 120px;
+background:
+linear-gradient(#071009aa,#071009e8),
+url('E8F64D77-7DED-4490-B2E3-26435452F7D7.png') center/cover;
+}
+.hero h1{
+font-size:clamp(38px,7vw,70px);
+margin:0;
+color:#c5dfb9;
+letter-spacing:5px;
+}
+.hero p{
+max-width:650px;
+margin:20px auto;
+color:#d0dbd0;
+font-size:18px;
+}
+.button{
+display:inline-block;
+background:#496d45;
+color:white;
+padding:12px 22px;
+border-radius:5px;
+text-decoration:none;
+margin-top:12px;
+transition:.25s;
+}
+.button:hover{
+background:#628b5c;
+transform:translateY(-2px);
+}
+section{
+padding:65px 9%;
+max-width:1200px;
+margin:auto;
+}
+h2{
+color:#b9d7a8;
+letter-spacing:2px;
+font-size:27px;
+}
 h3{color:#c5d9bb}
 p{color:#b9c5b9}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.card{background:#111a13;border:1px solid #2b4030;border-radius:10px;padding:22px}
-.card img{width:100%;height:220px;object-fit:cover;border-radius:7px}
-.card a:not(.button){color:#b5d6a8}
-.about-image{width:100%;max-height:350px;object-fit:cover;border-radius:10px}
-footer{text-align:center;padding:35px 15px;background:#101a12;border-top:1px solid #29412d;color:#829282}
-footer a{color:#b5d6a8;text-decoration:none;margin:0 8px}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:22px;
+}
+.card{
+background:#111a13;
+border:1px solid #2b4030;
+border-radius:10px;
+padding:22px;
+transition:.25s;
+}
+.card:hover{
+border-color:#63835e;
+transform:translateY(-4px);
+}
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:7px;
+}
+.about-image{
+width:100%;
+max-height:350px;
+object-fit:cover;
+border-radius:10px;
+}
 .small{font-size:13px;color:#8fa18f}
+
+/* FEATURED GAME */
+.featured{
+max-width:1200px;
+margin:45px auto;
+padding:75px 9%;
+background:
+radial-gradient(ellipse at 90% 10%,#263d28 0%,transparent 45%),
+linear-gradient(135deg,#142318,#0b110c 70%,#18251a);
+border:1px solid #38533a;
+border-radius:12px;
+position:relative;
+overflow:hidden;
+}
+.featured-label{
+color:#a5c895;
+font-size:12px;
+letter-spacing:4px;
+font-weight:bold;
+}
+.featured h2{
+font-size:clamp(42px,8vw,76px);
+letter-spacing:5px;
+color:#d3e5c9;
+margin:15px 0 5px;
+}
+.featured-subtitle{
+color:#9eaf9e;
+font-size:15px;
+letter-spacing:3px;
+}
+.featured-description{
+max-width:680px;
+font-size:17px;
+line-height:1.9;
+margin:25px 0;
+}
+.featured-status{
+display:inline-block;
+padding:7px 15px;
+border:1px solid #557452;
+border-radius:30px;
+font-size:11px;
+letter-spacing:2px;
+color:#b9d5ad;
+}
+.featured-button{
+display:inline-block;
+margin-top:25px;
+padding:14px 27px;
+background:#496d45;
+color:white;
+text-decoration:none;
+border-radius:5px;
+letter-spacing:1px;
+font-size:13px;
+transition:.25s;
+}
+.featured-button:hover{
+background:#668d5d;
+transform:translateY(-2px);
+}
+footer{
+text-align:center;
+padding:35px 15px;
+background:#101a12;
+border-top:1px solid #29412d;
+color:#829282;
+}
+footer a{
+color:#b5d6a8;
+text-decoration:none;
+margin:0 8px;
+}
+footer a:hover{color:white}
+
+@media(max-width:600px){
+header{justify-content:center;text-align:center}
+nav{justify-content:center;gap:12px}
+.hero{padding:95px 18px}
+.featured{margin:25px 12px;padding:45px 25px}
+section{padding:50px 7%}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
+
 <nav>
 <a href="index.html">HOME</a>
 <a href="#games">GAMES</a>
@@ -47,15 +217,47 @@ footer a{color:#b5d6a8;text-decoration:none;margin:0 8px}
 </nav>
 </header>
 
+<!-- HERO -->
 <div class="hero">
 <h1>WITHERBLOOM STUDIOS</h1>
 <p>Independent games. Unforgettable worlds.</p>
 <a class="button" href="#games">EXPLORE OUR GAMES</a>
 </div>
 
+<!-- FEATURED GAME -->
+<div class="featured">
+
+<div class="featured-label">
+WITHERBLOOM STUDIOS PRESENTS
+</div>
+
+<h2>EXIT 13</h2>
+
+<div class="featured-subtitle">
+WELCOME TO RAVENWOOD VALLEY
+</div>
+
+<p class="featured-description">
+A quiet valley. An ordinary job. A road that should lead home.
+
+In Exit 13, your new life in a small rural town takes a terrifying turn when a tunnel collapses, cutting off your only way out. Work your shifts at the local convenience store, navigate the strange encounters around town, and discover what waits beyond the familiar roads after dark.
+</p>
+
+<span class="featured-status">IN DEVELOPMENT</span>
+
+<br>
+
+<a class="featured-button" href="exit-13.html">
+EXPLORE EXIT 13 →
+</a>
+
+</div>
+
+<!-- OUR GAMES -->
 <section id="games">
 <h2>OUR GAMES</h2>
 <p>Explore the worlds currently being developed by Witherbloom Studios.</p>
+
 <div class="grid">
 
 <div class="card">
@@ -80,35 +282,56 @@ footer a{color:#b5d6a8;text-decoration:none;margin:0 8px}
 </div>
 </section>
 
+<!-- ABOUT -->
 <section id="about">
 <h2>WHO WE ARE</h2>
-<img class="about-image" src="267E686C-5FA5-4943-9802-4F81BD138C5B.png" alt="Witherbloom Studios artwork">
-<p>Witherbloom Studios is an independent game development studio focused on creating immersive experiences, memorable worlds, and games with their own identity.</p>
+
+<img
+class="about-image"
+src="267E686C-5FA5-4943-9802-4F81BD138C5B.png"
+alt="Witherbloom Studios artwork">
+
+<p>
+Witherbloom Studios is an independent game development studio focused on creating immersive experiences, memorable worlds, and games with their own identity.
+</p>
+
 <a class="button" href="about.html">LEARN ABOUT US</a>
 </section>
 
+<!-- NEWS -->
 <section id="news">
 <h2>NEWS & DEVELOPMENT</h2>
-<p>Follow the development of our projects and keep up with what's happening at Witherbloom Studios.</p>
+<p>
+Follow the development of our projects and keep up with what's happening at Witherbloom Studios.
+</p>
 <a class="button" href="news.html">LATEST NEWS</a>
 </section>
 
+<!-- CONTACT -->
 <section id="contact">
 <h2>GET IN TOUCH</h2>
-<p>For questions, feedback, business opportunities, or general inquiries, contact Witherbloom Studios.</p>
+<p>
+For questions, feedback, business opportunities, or general inquiries, contact Witherbloom Studios.
+</p>
+
 <a class="button" href="mailto:witherbloomstudios@gmail.com">EMAIL THE STUDIO</a>
 <a class="button" href="contact.html">CONTACT PAGE</a>
 </section>
 
+<!-- PRESS & MEDIA -->
 <section>
 <h2>PRESS & MEDIA</h2>
-<p>Looking for official studio information, project descriptions, or available promotional artwork?</p>
+<p>
+Looking for official studio information, project descriptions, or available promotional artwork?
+</p>
 <a class="button" href="press-kit.html">VISIT OUR PRESS KIT</a>
 </section>
 
+<!-- FOOTER -->
 <footer>
 <p>WITHERBLOOM STUDIOS</p>
 <p>Independent Games. Unforgettable Worlds.</p>
+
 <p>
 <a href="index.html">Home</a>
 <a href="about.html">About</a>
@@ -116,7 +339,10 @@ footer a{color:#b5d6a8;text-decoration:none;margin:0 8px}
 <a href="contact.html">Contact</a>
 <a href="press-kit.html">Press Kit</a>
 </p>
-<p class="small">© 2026 Witherbloom Studios. All rights reserved.</p>
+
+<p class="small">
+© 2026 Witherbloom Studios. All rights reserved.
+</p>
 </footer>
 
 </body>
