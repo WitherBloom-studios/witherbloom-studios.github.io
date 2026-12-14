@@ -1,1 +1,469 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Witherbloom Studios</title>
+<meta name="description" content="Discover the vision, philosophy, and creative direction behind Witherbloom Studios.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #080d0a;
+  color: #e8eee8;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,10,7,.97);
+  border-bottom: 1px solid rgba(130,180,120,.2);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #b3d49b;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 23px;
+}
+
+nav a {
+  color: #c5cec5;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+nav a:hover { color: #b5dc91; }
+
+.hero {
+  min-height: 470px;
+  padding: 100px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(rgba(4,10,6,.55),rgba(4,10,6,.9)),
+    url("E8F64D77-7DED-4490-B2E3-26435452F7D7.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content { max-width: 850px; }
+
+.eyebrow {
+  color: #b5d995;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px,7vw,68px);
+  letter-spacing: 4px;
+  line-height: 1.2;
+}
+
+.hero p {
+  color: #c4cec4;
+  max-width: 650px;
+  margin: 20px auto 0;
+}
+
+section { padding: 85px 7%; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading span,
+.small-heading {
+  color: #a9ce88;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.intro {
+  max-width: 950px;
+  margin: auto;
+  text-align: center;
+}
+
+.intro p {
+  color: #aab5aa;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.story {
+  background: #0c130e;
+}
+
+.story-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.story-grid img {
+  width: 100%;
+  display: block;
+  border: 1px solid rgba(150,190,130,.2);
+}
+
+.story-text h2 {
+  font-size: 32px;
+  margin: 12px 0 20px;
+}
+
+.story-text p {
+  color: #aab5aa;
+  margin-bottom: 16px;
+}
+
+.vision {
+  max-width: 950px;
+  margin: auto;
+  text-align: center;
+}
+
+.vision p {
+  color: #aab5aa;
+  margin-top: 15px;
+}
+
+.values {
+  background: #0c130e;
+}
+
+.value-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+
+.value-card {
+  padding: 30px;
+  background: #111b14;
+  border: 1px solid rgba(150,190,130,.18);
+}
+
+.value-card h3 {
+  color: #c1dfa6;
+  margin-bottom: 12px;
+  font-size: 19px;
+}
+
+.value-card p {
+  color: #aab5aa;
+  font-size: 14px;
+}
+
+.projects {
+  text-align: center;
+}
+
+.project-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.project-links a {
+  border: 1px solid #8eaf79;
+  padding: 13px 22px;
+  color: #c3dfa7;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  transition: .2s;
+}
+
+.project-links a:hover {
+  background: #a9ce88;
+  color: #081008;
+}
+
+.closing {
+  background: #111b14;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.closing h2 {
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+.closing p {
+  color: #aab5aa;
+  margin: 15px auto 25px;
+  max-width: 600px;
+}
+
+.button {
+  display: inline-block;
+  border: 1px solid #a9ce88;
+  padding: 13px 28px;
+  color: #c5e5a7;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.button:hover {
+  background: #a9ce88;
+  color: #081008;
+}
+
+footer {
+  background: #050806;
+  border-top: 1px solid rgba(130,180,120,.2);
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.footer-logo {
+  color: #b3d49b;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+footer p {
+  color: #778278;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+@media(max-width:700px) {
+  header { justify-content: center; }
+  nav { justify-content: center; gap: 14px; }
+  .story-grid { grid-template-columns: 1fr; }
+  section { padding: 65px 6%; }
+  .section-heading h2 { font-size: 28px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">WITHERBLOOM</a>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="index.html#games">GAMES</a>
+    <a href="about.html">ABOUT</a>
+    <a href="news.html">NEWS</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">BEHIND THE WORLDS</div>
+    <h1>WHO WE ARE</h1>
+    <p>
+      Independent creativity. Original ideas. Worlds waiting
+      to be discovered.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <span>OUR IDENTITY</span>
+    <h2>WITHERBLOOM STUDIOS</h2>
+  </div>
+
+  <div class="intro">
+    <p>
+      Witherbloom Studios is an independent game development
+      studio dedicated to creating original gaming experiences.
+      We believe games should be more than something you play.
+      They should be worlds you explore, stories you experience,
+      and memories you carry with you.
+    </p>
+
+    <p>
+      Our projects span different genres and creative directions,
+      from unsettling survival horror to imaginative sports
+      experiences. Each game begins with an idea and grows into
+      something uniquely its own.
+    </p>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-grid">
+    <div>
+      <img
+        src="267E686C-5FA5-4943-9802-4F81BD138C5B.png"
+        alt="Witherbloom Studios identity artwork">
+    </div>
+
+    <div class="story-text">
+      <div class="small-heading">OUR STORY</div>
+      <h2>BUILT FROM IMAGINATION.</h2>
+
+      <p>
+        Witherbloom Studios was founded around a simple idea:
+        create original games and bring imaginative worlds to life.
+      </p>
+
+      <p>
+        What started as individual creative projects has grown
+        into a collection of different game worlds, each with
+        its own identity, atmosphere, and gameplay.
+      </p>
+
+      <p>
+        We approach development with curiosity, experimentation,
+        and a commitment to continually improving what we create.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="vision">
+    <div class="section-heading">
+      <span>OUR VISION</span>
+      <h2>MORE THAN A GAME.</h2>
+    </div>
+
+    <p>
+      Our goal is to create experiences that give players a reason
+      to explore, discover, compete, and return. We want every
+      project to have a recognizable identity and a world worth
+      spending time in.
+    </p>
+
+    <p>
+      Whether a player is surviving a mysterious valley,
+      escaping an underground experiment, or competing on a
+      farm with a team of chicks, we want the experience to
+      feel memorable and distinct.
+    </p>
+  </div>
+</section>
+
+<section class="values">
+  <div class="section-heading">
+    <span>WHAT DRIVES US</span>
+    <h2>OUR PHILOSOPHY</h2>
+  </div>
+
+  <div class="value-grid">
+
+    <div class="value-card">
+      <h3>Original Ideas</h3>
+      <p>
+        Every project deserves its own identity, creative direction,
+        and memorable gameplay.
+      </p>
+    </div>
+
+    <div class="value-card">
+      <h3>Immersive Worlds</h3>
+      <p>
+        We focus on atmosphere, environments, and details that
+        make players feel part of the experience.
+      </p>
+    </div>
+
+    <div class="value-card">
+      <h3>Constant Growth</h3>
+      <p>
+        We believe in learning, experimenting, and improving
+        throughout every stage of development.
+      </p>
+    </div>
+
+    <div class="value-card">
+      <h3>Player Experience</h3>
+      <p>
+        The player is at the center of everything we build.
+        Gameplay should be engaging, rewarding, and memorable.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="projects">
+  <div class="section-heading">
+    <span>OUR CREATIVE UNIVERSE</span>
+    <h2>THREE WORLDS. ONE STUDIO.</h2>
+    <p>Explore the projects currently taking shape at Witherbloom Studios.</p>
+  </div>
+
+  <div class="project-links">
+    <a href="exit-13.html">EXIT 13</a>
+    <a href="genesis-protocol.html">GENESIS PROTOCOL</a>
+    <a href="chick-ball.html">CHICK BALL</a>
+  </div>
+</section>
+
+<section class="closing">
+  <h2>THE NEXT WORLD STARTS HERE.</h2>
+  <p>
+    Follow our journey as we continue building original
+    experiences and bringing new ideas to life.
+  </p>
+  <a href="index.html#games" class="button">EXPLORE OUR GAMES</a>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">WITHERBLOOM STUDIOS</div>
+  <p>Independent worlds. Original experiences.</p>
+  <p>© 2026 Witherbloom Studios. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+
