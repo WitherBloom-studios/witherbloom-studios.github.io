@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exit 13 | Witherbloom Studios</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080b09;
+    color: #e7e9e5;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #080b09;
+    border-bottom: 1px solid #26352b;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #a4c68a;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #c4c9c1;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a4c68a;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 120px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, #263a2b 0%, #101a13 45%, #080b09 100%);
+    border-bottom: 1px solid #26352b;
+}
+
+.eyebrow {
+    color: #a4c68a;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 10vw, 105px);
+    line-height: 1;
+    letter-spacing: 8px;
+    color: #f0f1ec;
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    font-size: clamp(18px, 3vw, 25px);
+    font-weight: normal;
+    color: #a4c68a;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #c0c7bf;
+    font-size: 17px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 13px 28px;
+    border: 1px solid #829e6c;
+    color: #dce8d4;
+    letter-spacing: 2px;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #829e6c;
+    color: #080b09;
+}
+
+section {
+    padding: 90px 10%;
+}
+
+.section-label {
+    color: #a4c68a;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+section h2 {
+    font-size: clamp(30px, 5vw, 43px);
+    color: #edf0e9;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+section p {
+    color: #b9c0b8;
+    max-width: 850px;
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.story {
+    background: #0d120e;
+}
+
+.world {
+    background: #101711;
+    border-top: 1px solid #26352b;
+    border-bottom: 1px solid #26352b;
+}
+
+.gameplay {
+    background: #0d120e;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.feature {
+    padding: 28px;
+    background: #131b15;
+    border: 1px solid #293a2d;
+    border-top: 2px solid #789466;
+}
+
+.feature h3 {
+    color: #b4d09e;
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.feature p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.atmosphere {
+    background: linear-gradient(135deg, #18251a, #0a0e0b);
+    text-align: center;
+    border-top: 1px solid #26352b;
+    border-bottom: 1px solid #26352b;
+}
+
+.atmosphere p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.status {
+    background: #0d120e;
+    text-align: center;
+}
+
+.status-box {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 20px 35px;
+    border: 1px solid #536b4b;
+    color: #b4d09e;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    background: #060806;
+    border-top: 1px solid #26352b;
+    color: #747d73;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+footer a {
+    color: #a4c68a;
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 90px 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: 4px;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">WITHERBLOOM STUDIOS</a>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="index.html#games">GAMES</a>
+        <a href="index.html#about">ABOUT</a>
+        <a href="index.html#news">NEWS</a>
+    </nav>
+</header>
+
+<main>
+
+<div class="hero">
+    <div class="eyebrow">A WITHERBLOOM STUDIOS GAME</div>
+
+    <h1>EXIT 13</h1>
+
+    <h2>WELCOME TO RAVENWOOD VALLEY</h2>
+
+    <p>
+        A quiet town. A strange new job. A road that never seems
+        to lead home. Something is waiting beyond the familiar,
+        and the longer you stay, the harder it becomes to leave.
+    </p>
+
+    <a href="#story" class="button">DISCOVER THE STORY</a>
+</div>
+
+<section class="story" id="story">
+    <div class="section-label">THE STORY</div>
+
+    <h2>Some Places Don't Want You to Leave.</h2>
+
+    <p>
+        You arrive in Ravenwood Valley looking for a fresh start.
+        A new town, a new routine, and a job at a small country
+        convenience store seem like the beginning of an ordinary life.
+    </p>
+
+    <p>
+        But Ravenwood Valley is anything but ordinary.
+    </p>
+
+    <p>
+        After a mysterious tunnel collapse cuts off the way out,
+        the valley begins to feel increasingly isolated. What first
+        seems like an unfortunate inconvenience slowly becomes
+        something far more disturbing.
+    </p>
+
+    <p>
+        Your days are spent working at the gas station, serving
+        customers and trying to maintain a normal routine.
+        But when your shift ends and you begin the journey home,
+        the world outside starts to change.
+    </p>
+
+    <p>
+        Roads become blocked. Unexpected problems stand between
+        you and home. And some of the people you encounter aren't
+        quite what they appear to be.
+    </p>
+
+    <p>
+        In Ravenwood Valley, surviving the night may be the easy part.
+    </p>
+</section>
+
+<section class="world" id="world">
+    <div class="section-label">THE SETTING</div>
+
+    <h2>Ravenwood Valley</h2>
+
+    <p>
+        Hidden away from the rest of the world, Ravenwood Valley
+        is a rural community surrounded by winding roads,
+        isolated properties, dense woods, and unsettling secrets.
+    </p>
+
+    <p>
+        The valley is a place where ordinary life and unexplained
+        horrors exist side by side. Familiar locations become
+        unfamiliar after dark, and every journey home carries
+        the possibility of something going wrong.
+    </p>
+
+    <p>
+        The further you explore, the more you begin to question
+        what is really happening in this place.
+    </p>
+</section>
+
+<section class="gameplay" id="gameplay">
+    <div class="section-label">THE EXPERIENCE</div>
+
+    <h2>Life During the Day. Survival After Dark.</h2>
+
+    <p>
+        Exit 13 blends everyday responsibilities with an
+        unsettling survival horror experience. Your routine
+        at the gas station provides a glimpse of normal life
+        in the valley, but the journey home tells a different story.
+    </p>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <h3>Work Your Shift</h3>
+            <p>
+                Experience the everyday routine of working at
+                a country convenience store. Serve customers
+                and become part of the valley's strange community.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>The Journey Home</h3>
+            <p>
+                Your shift ending doesn't mean your day is over.
+                Road closures, car trouble, and unexpected
+                encounters can turn the journey home into a nightmare.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>Unnatural Encounters</h3>
+            <p>
+                Not every customer or person you encounter
+                is human. Something else is moving through
+                Ravenwood Valley.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>Story-Driven Horror</h3>
+            <p>
+                Discover the mystery of the valley through
+                your experiences, the people you meet,
+                and the increasingly dangerous situations
+                standing between you and safety.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="atmosphere">
+    <div class="section-label">WELCOME TO THE VALLEY</div>
+
+    <h2>Keep Your Head Down.<br>Get Through Your Shift.<br>Make It Home.</h2>
+
+    <p>
+        The valley has its own rules. You just haven't learned
+        them yet.
+    </p>
+</section>
+
+<section class="status" id="development">
+    <div class="section-label">DEVELOPMENT</div>
+
+    <h2>Exit 13</h2>
+
+    <p>
+        Developed by Witherbloom Studios.
+        Follow the journey as Ravenwood Valley takes shape
+        and the world of Exit 13 continues to grow.
+    </p>
+
+    <div class="status-box">IN DEVELOPMENT</div>
+</section>
+
+</main>
+
+<footer>
+    <p>EXIT 13 © 2026 WITHERBLOOM STUDIOS</p>
+    <p style="margin-top: 10px;">
+        <a href="index.html">RETURN TO WITHERBLOOM STUDIOS</a>
+    </p>
+</footer>
+
+</body>
+</html>
