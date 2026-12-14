@@ -1,1 +1,393 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Witherbloom Studios</title>
+<meta name="description" content="Contact Witherbloom Studios for general inquiries, game support, press, media, and business opportunities.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #080d0a;
+  color: #e8eee8;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,10,7,.97);
+  border-bottom: 1px solid rgba(130,180,120,.2);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #b3d49b;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  color: #c5cec5;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+nav a:hover { color: #b5dc91; }
+
+.hero {
+  min-height: 430px;
+  padding: 100px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(rgba(4,10,6,.55),rgba(4,10,6,.9)),
+    url("E8F64D77-7DED-4490-B2E3-26435452F7D7.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content { max-width: 800px; }
+
+.eyebrow {
+  color: #b5d995;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(38px,7vw,65px);
+  letter-spacing: 4px;
+  line-height: 1.2;
+}
+
+.hero p {
+  color: #c4cec4;
+  max-width: 600px;
+  margin: 20px auto 0;
+}
+
+section { padding: 80px 7%; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading span {
+  color: #a9ce88;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.section-heading h2 {
+  font-size: 33px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.section-heading p {
+  color: #9eaaa0;
+  max-width: 650px;
+  margin: 12px auto 0;
+}
+
+.contact-layout {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.contact-card {
+  background: #111b14;
+  border: 1px solid rgba(150,190,130,.2);
+  padding: 32px;
+}
+
+.contact-card h3 {
+  color: #c1dfa6;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.contact-card p {
+  color: #aab5aa;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.email-link {
+  display: inline-block;
+  color: #c3dfa7;
+  border-bottom: 1px solid #a9ce88;
+  padding-bottom: 5px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.email-link:hover { color: white; }
+
+.email-section {
+  background: #0c130e;
+  text-align: center;
+}
+
+.email-box {
+  max-width: 750px;
+  margin: auto;
+  background: #111b14;
+  border: 1px solid rgba(150,190,130,.2);
+  padding: 45px 25px;
+}
+
+.email-box h2 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.email-box p {
+  color: #aab5aa;
+  margin-bottom: 20px;
+}
+
+.email-address {
+  display: block;
+  color: #b5d995;
+  font-size: clamp(17px,4vw,23px);
+  margin: 15px 0 25px;
+  overflow-wrap: anywhere;
+}
+
+.button {
+  display: inline-block;
+  border: 1px solid #a9ce88;
+  padding: 13px 28px;
+  color: #c5e5a7;
+  font-size: 12px;
+  letter-spacing: 2px;
+  transition: .2s;
+}
+
+.button:hover {
+  background: #a9ce88;
+  color: #081008;
+}
+
+.response-note {
+  max-width: 750px;
+  margin: 35px auto 0;
+  text-align: center;
+  color: #859286;
+  font-size: 13px;
+}
+
+.closing {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.closing h2 {
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.closing p {
+  color: #aab5aa;
+  margin-top: 12px;
+}
+
+footer {
+  background: #050806;
+  border-top: 1px solid rgba(130,180,120,.2);
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.footer-logo {
+  color: #b3d49b;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+footer p {
+  color: #778278;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+@media(max-width:700px) {
+  header { justify-content: center; }
+  nav { justify-content: center; gap: 14px; }
+  .contact-layout { grid-template-columns: 1fr; }
+  section { padding: 65px 6%; }
+  .section-heading h2 { font-size: 28px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">WITHERBLOOM</a>
+
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="index.html#games">GAMES</a>
+    <a href="about.html">ABOUT</a>
+    <a href="news.html">NEWS</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">GET IN TOUCH</div>
+    <h1>CONTACT US</h1>
+    <p>
+      Have a question, an idea, or an opportunity?
+      We'd love to hear from you.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <span>CONNECT WITH THE STUDIO</span>
+    <h2>HOW CAN WE HELP?</h2>
+    <p>
+      Choose the inquiry that best describes what you'd
+      like to discuss.
+    </p>
+  </div>
+
+  <div class="contact-layout">
+
+    <div class="contact-card">
+      <h3>General Inquiries</h3>
+      <p>
+        Questions about Witherbloom Studios, our projects,
+        or general studio information.
+      </p>
+      <a class="email-link"
+         href="mailto:witherbloomstudios@gmail.com?subject=General%20Inquiry">
+        CONTACT THE STUDIO →
+      </a>
+    </div>
+
+    <div class="contact-card">
+      <h3>Game Support & Feedback</h3>
+      <p>
+        Have feedback, found a bug, or need assistance
+        with one of our games?
+      </p>
+      <a class="email-link"
+         href="mailto:witherbloomstudios@gmail.com?subject=Game%20Support%20or%20Feedback">
+        SEND FEEDBACK →
+      </a>
+    </div>
+
+    <div class="contact-card">
+      <h3>Press & Media</h3>
+      <p>
+        Journalists, content creators, and media representatives
+        can contact us about coverage and interview opportunities.
+      </p>
+      <a class="email-link"
+         href="mailto:witherbloomstudios@gmail.com?subject=Press%20and%20Media">
+        PRESS INQUIRIES →
+      </a>
+    </div>
+
+    <div class="contact-card">
+      <h3>Business & Collaboration</h3>
+      <p>
+        Interested in partnerships, development opportunities,
+        or working together on something new?
+      </p>
+      <a class="email-link"
+         href="mailto:witherbloomstudios@gmail.com?subject=Business%20and%20Collaboration">
+        BUSINESS INQUIRIES →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="email-section">
+  <div class="email-box">
+    <h2>LET'S START A CONVERSATION.</h2>
+    <p>
+      For all inquiries, you can reach Witherbloom Studios
+      directly through our official email address.
+    </p>
+
+    <a class="email-address"
+       href="mailto:witherbloomstudios@gmail.com">
+      witherbloomstudios@gmail.com
+    </a>
+
+    <a class="button"
+       href="mailto:witherbloomstudios@gmail.com?subject=Contact%20Witherbloom%20Studios">
+      SEND US AN EMAIL
+    </a>
+  </div>
+
+  <div class="response-note">
+    We appreciate your interest in Witherbloom Studios.
+    We'll respond as soon as we're able.
+  </div>
+</section>
+
+<section class="closing">
+  <h2>THANK YOU FOR YOUR INTEREST.</h2>
+  <p>Every great connection starts with a conversation.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">WITHERBLOOM STUDIOS</div>
+  <p>Independent worlds. Original experiences.</p>
+  <p>© 2026 Witherbloom Studios. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+
