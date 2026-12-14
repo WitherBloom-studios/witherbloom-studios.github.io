@@ -2,465 +2,508 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Witherbloom Studios | Independent Game Development</title>
+  <meta name="description" content="Witherbloom Studios is an independent game studio creating immersive worlds, unforgettable stories, and unique gaming experiences.">
 
-<title>Witherbloom Studios | Independent Game Development</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<meta name="description" content="Witherbloom Studios creates immersive worlds, unforgettable stories, and unique gaming experiences. Explore Exit 13, Genesis Protocol, and more.">
+    html {
+      scroll-behavior: smooth;
+    }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    body {
+      background: #080d0a;
+      color: #e8eee8;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
 
-html {
-    scroll-behavior: smooth;
-}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-body {
-    background: #080b09;
-    color: #e7e9e5;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.7;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    background: #080b09;
-    border-bottom: 1px solid #26352b;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    color: #a4c68a;
-    font-size: 19px;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-nav {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: #c4c9c1;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: #a4c68a;
-}
-
-.hero {
-    min-height: 620px;
-    padding: 120px 10%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background:
-        linear-gradient(rgba(5,9,6,0.35), rgba(5,9,6,0.75)),
-        url('E8F64D77-7DED-4490-B2E3-26435452F7D7.png') center/cover no-repeat;
-    border-bottom: 1px solid #26352b;
-}
-
-.hero-label {
-    color: #c1d8a9;
-    font-size: 13px;
-    letter-spacing: 5px;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-size: clamp(38px, 7vw, 75px);
-    line-height: 1.15;
-    letter-spacing: 4px;
-    color: #ffffff;
-    margin-bottom: 25px;
-    text-shadow: 0 3px 20px #000;
-}
-
-.hero p {
-    max-width: 680px;
-    color: #e0e6dc;
-    font-size: 17px;
-    text-shadow: 0 2px 10px #000;
-}
-
-.button {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 13px 30px;
-    border: 1px solid #a4c68a;
-    color: #e4efd9;
-    font-size: 12px;
-    letter-spacing: 2px;
-    transition: 0.3s;
-}
-
-.button:hover {
-    background: #a4c68a;
-    color: #080b09;
-}
-
-section {
-    padding: 85px 10%;
-}
-
-.section-label {
-    color: #a4c68a;
-    font-size: 12px;
-    letter-spacing: 4px;
-    margin-bottom: 12px;
-}
-
-section h2 {
-    font-size: clamp(30px, 5vw, 43px);
-    color: #edf0e9;
-    margin-bottom: 20px;
-    line-height: 1.25;
-}
-
-section p {
-    color: #b9c0b8;
-    max-width: 800px;
-    margin-bottom: 18px;
-}
-
-.games {
-    background: #0d120e;
-    border-top: 1px solid #26352b;
-    border-bottom: 1px solid #26352b;
-}
-
-.games-intro {
-    margin-bottom: 40px;
-}
-
-.game-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 25px;
-}
-
-.game-card {
-    background: #131b15;
-    border: 1px solid #293a2d;
-    overflow: hidden;
-    transition: 0.3s;
-    display: flex;
-    flex-direction: column;
-}
-
-.game-card:hover {
-    transform: translateY(-5px);
-    border-color: #829e6c;
-}
-
-.game-card img {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    display: block;
-}
-
-.game-card-content {
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.game-card h3 {
-    color: #b4d09e;
-    font-size: 23px;
-    margin-bottom: 10px;
-}
-
-.game-card p {
-    color: #b9c0b8;
-    font-size: 14px;
-    margin-bottom: 20px;
-}
-
-.game-link {
-    display: inline-block;
-    margin-top: auto;
-    padding: 11px 18px;
-    border: 1px solid #829e6c;
-    color: #dce8d4;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-align: center;
-    transition: 0.3s;
-}
-
-.game-link:hover {
-    background: #829e6c;
-    color: #080b09;
-}
-
-.coming-soon {
-    display: inline-block;
-    margin-top: auto;
-    padding: 11px 18px;
-    border: 1px solid #455347;
-    color: #899688;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-align: center;
-}
-
-.about {
-    background: #101711;
-}
-
-.about-image {
-    width: 100%;
-    max-width: 950px;
-    display: block;
-    margin: 35px auto 0;
-    border: 1px solid #293a2d;
-}
-
-.news {
-    background: #0d120e;
-    border-top: 1px solid #26352b;
-}
-
-.news-panel {
-    padding: 30px;
-    background: #131b15;
-    border: 1px solid #293a2d;
-    max-width: 750px;
-}
-
-.news-panel h3 {
-    color: #b4d09e;
-    margin-bottom: 10px;
-}
-
-footer {
-    text-align: center;
-    padding: 40px 15px;
-    background: #060806;
-    border-top: 1px solid #26352b;
-    color: #747d73;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-footer a {
-    color: #a4c68a;
-}
-
-@media (max-width: 600px) {
     header {
-        justify-content: center;
-        text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 10, 7, 0.96);
+      border-bottom: 1px solid rgba(130, 180, 120, 0.2);
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #b3d49b;
+      font-size: 21px;
+      font-weight: bold;
+      letter-spacing: 3px;
     }
 
     nav {
-        justify-content: center;
-        gap: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #c5cec5;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #b5dc91;
     }
 
     .hero {
-        min-height: 520px;
-        padding: 90px 7%;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px;
+      background:
+        linear-gradient(rgba(4, 10, 6, 0.48), rgba(4, 10, 6, 0.88)),
+        url("E8F64D77-7DED-4490-B2E3-26435452F7D7.png");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      color: #b5d995;
+      letter-spacing: 5px;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 76px);
+      line-height: 1.1;
+      letter-spacing: 5px;
+      margin-bottom: 22px;
+      text-shadow: 0 3px 25px #000;
+    }
+
+    .hero p {
+      color: #d0d9d0;
+      font-size: 17px;
+      max-width: 650px;
+      margin: 0 auto 32px;
+    }
+
+    .main-button {
+      display: inline-block;
+      padding: 14px 30px;
+      border: 1px solid #a9ce88;
+      color: #c5e5a7;
+      letter-spacing: 2px;
+      font-size: 12px;
+      transition: 0.25s;
+    }
+
+    .main-button:hover {
+      background: #a9ce88;
+      color: #081008;
     }
 
     section {
-        padding: 65px 7%;
+      padding: 95px 7%;
     }
-}
-</style>
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-heading span {
+      color: #a9ce88;
+      font-size: 11px;
+      letter-spacing: 4px;
+    }
+
+    .section-heading h2 {
+      font-size: 36px;
+      letter-spacing: 3px;
+      margin-top: 10px;
+    }
+
+    .section-heading p {
+      color: #9eaaa0;
+      max-width: 650px;
+      margin: 12px auto 0;
+    }
+
+    .games {
+      background: #0c130e;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .game-card {
+      background: #111b14;
+      border: 1px solid rgba(150, 190, 130, 0.18);
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-7px);
+      border-color: #91b77b;
+    }
+
+    .game-image {
+      height: 230px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #18271b, #080d0a);
+    }
+
+    .game-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .game-card:hover .game-image img {
+      transform: scale(1.05);
+    }
+
+    .game-placeholder {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #81977f;
+      font-size: 13px;
+      letter-spacing: 3px;
+    }
+
+    .game-info {
+      padding: 27px;
+    }
+
+    .game-category {
+      color: #a9ce88;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .game-info h3 {
+      font-size: 25px;
+      margin: 9px 0 12px;
+      letter-spacing: 1px;
+    }
+
+    .game-info p {
+      color: #aab5aa;
+      font-size: 14px;
+      min-height: 90px;
+    }
+
+    .game-link {
+      display: inline-block;
+      margin-top: 23px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #a9ce88;
+      color: #c3dfa7;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .game-link:hover {
+      color: white;
+      border-color: white;
+    }
+
+    .about {
+      background: #080d0a;
+    }
+
+    .about-content {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .about-content img {
+      width: 100%;
+      display: block;
+      border: 1px solid rgba(150, 190, 130, 0.2);
+    }
+
+    .about-text span {
+      color: #a9ce88;
+      font-size: 11px;
+      letter-spacing: 4px;
+    }
+
+    .about-text h2 {
+      font-size: 34px;
+      margin: 12px 0 20px;
+    }
+
+    .about-text p {
+      color: #aab5aa;
+      margin-bottom: 15px;
+    }
+
+    .news {
+      background: #0c130e;
+      text-align: center;
+    }
+
+    .news-content {
+      max-width: 750px;
+      margin: auto;
+      padding: 35px;
+      background: #111b14;
+      border: 1px solid rgba(150, 190, 130, 0.18);
+    }
+
+    .news-content p {
+      color: #aab5aa;
+      margin-top: 12px;
+    }
+
+    footer {
+      background: #050806;
+      border-top: 1px solid rgba(130, 180, 120, 0.2);
+      text-align: center;
+      padding: 35px 20px;
+    }
+
+    footer .footer-logo {
+      color: #b3d49b;
+      font-size: 17px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    footer p {
+      color: #778278;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero {
+        min-height: 570px;
+      }
+
+      section {
+        padding: 70px 6%;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .about-text {
+        text-align: center;
+      }
+
+      .section-heading h2 {
+        font-size: 29px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-    <a href="index.html" class="logo">WITHERBLOOM STUDIOS</a>
+  <header>
+    <a href="#home" class="logo">WITHERBLOOM</a>
 
     <nav>
-        <a href="#home">HOME</a>
-        <a href="#games">GAMES</a>
-        <a href="#about">ABOUT</a>
-        <a href="#news">NEWS</a>
+      <a href="#home">HOME</a>
+      <a href="#games">GAMES</a>
+      <a href="#about">ABOUT</a>
+      <a href="#news">NEWS</a>
     </nav>
-</header>
+  </header>
 
-<main>
+  <main>
 
-<div class="hero" id="home">
-    <div class="hero-label">INDEPENDENT GAME DEVELOPMENT</div>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">INDEPENDENT GAME DEVELOPMENT</div>
+        <h1>WITHERBLOOM STUDIOS</h1>
+        <p>
+          We create immersive worlds, unforgettable stories,
+          and experiences that stay with you long after the game ends.
+        </p>
+        <a href="#games" class="main-button">EXPLORE OUR GAMES</a>
+      </div>
+    </section>
 
-    <h1>WE CREATE WORLDS.<br>YOU SURVIVE THEM.</h1>
+    <section class="games" id="games">
+      <div class="section-heading">
+        <span>OUR PROJECTS</span>
+        <h2>GAMES IN DEVELOPMENT</h2>
+        <p>
+          Three different worlds. Three different experiences.
+          Discover what we're building at Witherbloom Studios.
+        </p>
+      </div>
 
-    <p>
-        Welcome to Witherbloom Studios.
-        We create immersive worlds, unforgettable experiences,
-        and games that invite players to step beyond the ordinary.
-    </p>
-
-    <a href="#games" class="button">EXPLORE OUR GAMES</a>
-</div>
-
-<section class="games" id="games">
-
-    <div class="section-label">OUR PROJECTS</div>
-
-    <h2>WORLD'S IN THE MAKING.</h2>
-
-    <p class="games-intro">
-        Every world has a story. Every story has something waiting
-        to be discovered. Explore the games currently being
-        developed by Witherbloom Studios.
-    </p>
-
-    <div class="game-grid">
+      <div class="game-grid">
 
         <!-- EXIT 13 -->
-
         <article class="game-card">
+          <div class="game-image">
+            <div class="game-placeholder">RAVENWOOD VALLEY</div>
+          </div>
 
-            <div class="game-card-content">
-                <h3>EXIT 13</h3>
-
-                <p>
-                    Welcome to Ravenwood Valley. A new town,
-                    a quiet gas station, and a road home that
-                    may never lead where you expect.
-                    Work your shift, survive the journey,
-                    and uncover what lurks in the valley.
-                </p>
-
-                <a href="exit-13.html" class="game-link">
-                    EXPLORE EXIT 13
-                </a>
-            </div>
-
+          <div class="game-info">
+            <div class="game-category">Survival Horror</div>
+            <h3>EXIT 13</h3>
+            <p>
+              A new town. A new job. A road home that may never
+              lead where you expect. Survive the night in Ravenwood Valley.
+            </p>
+            <a href="exit-13.html" class="game-link">
+              EXPLORE EXIT 13 →
+            </a>
+          </div>
         </article>
 
         <!-- GENESIS PROTOCOL -->
-
         <article class="game-card">
-
+          <div class="game-image">
             <img
-                src="A4D191F7-B72D-42C4-B4E3-C29616498119.png"
-                alt="Genesis Protocol underground biological research facility"
+              src="A4D191F7-B72D-42C4-B4E3-C29616498119.png"
+              alt="Genesis Protocol underground research facility"
             >
+          </div>
 
-            <div class="game-card-content">
-                <h3>GENESIS PROTOCOL</h3>
-
-                <p>
-                    An underground research facility.
-                    Forbidden experiments. A hybrid superhuman
-                    created to change humanity forever.
-                    You are the experiment. Now you must escape.
-                </p>
-
-                <a href="genesis-protocol.html" class="game-link">
-                    EXPLORE GENESIS PROTOCOL
-                </a>
-            </div>
-
+          <div class="game-info">
+            <div class="game-category">Sci-Fi Survival Horror</div>
+            <h3>GENESIS PROTOCOL</h3>
+            <p>
+              Created in an underground laboratory, you are the
+              experiment that was never supposed to escape.
+            </p>
+            <a href="genesis-protocol.html" class="game-link">
+              EXPLORE GENESIS PROTOCOL →
+            </a>
+          </div>
         </article>
 
         <!-- CHICK BALL -->
-
         <article class="game-card">
+          <div class="game-image">
+            <div class="game-placeholder">THE FARM AWAITS</div>
+          </div>
 
-            <div class="game-card-content">
-                <h3>CHICK BALL</h3>
-
-                <p>
-                    Step onto the farmyard field for a
-                    kickball-inspired experience featuring
-                    a team of chicks, special egg abilities,
-                    and plenty of backyard competition.
-                </p>
-
-                <span class="coming-soon">
-                    PAGE COMING SOON
-                </span>
-            </div>
-
+          <div class="game-info">
+            <div class="game-category">Sports / Party Game</div>
+            <h3>CHICK BALL</h3>
+            <p>
+              Pick your chick, build your team, and take the farm
+              by storm. Swing for the fences and unleash egg-powered abilities.
+            </p>
+            <a href="chick-ball.html" class="game-link">
+              EXPLORE CHICK BALL →
+            </a>
+          </div>
         </article>
 
-    </div>
-</section>
+      </div>
+    </section>
 
-<section class="about" id="about">
+    <section class="about" id="about">
+      <div class="about-content">
 
-    <div class="section-label">WHO WE ARE</div>
+        <div>
+          <img
+            src="267E686C-5FA5-4943-9802-4F81BD138C5B.png"
+            alt="Who We Are at Witherbloom Studios"
+          >
+        </div>
 
-    <h2>WITHERBLOOM STUDIOS</h2>
+        <div class="about-text">
+          <span>WHO WE ARE</span>
+          <h2>WORLDS WORTH EXPLORING.</h2>
+          <p>
+            Witherbloom Studios is an independent game development
+            studio focused on creating original games with distinctive
+            worlds, memorable characters, and engaging gameplay.
+          </p>
+          <p>
+            From unsettling survival horror to imaginative
+            multiplayer experiences, every project gives us a new
+            world to bring to life.
+          </p>
+          <a href="#games" class="game-link">DISCOVER OUR PROJECTS →</a>
+        </div>
 
-    <img
-        class="about-image"
-        src="267E686C-5FA5-4943-9802-4F81BD138C5B.png"
-        alt="Witherbloom Studios"
-    >
+      </div>
+    </section>
 
-</section>
-
-<section class="news" id="news">
-
-    <div class="section-label">FROM THE STUDIO</div>
-
-    <h2>NEWS & DEVELOPMENT</h2>
-
-    <div class="news-panel">
-
-        <h3>Our Worlds Are Growing.</h3>
-
+    <section class="news" id="news">
+      <div class="section-heading">
+        <span>FROM THE STUDIO</span>
+        <h2>NEWS & DEVELOPMENT</h2>
         <p>
-            Follow Witherbloom Studios as our games evolve.
-            Development updates, new projects, announcements,
-            and future releases will be shared here.
+          Follow our projects as they grow from ideas into
+          playable worlds.
         </p>
+      </div>
 
+      <div class="news-content">
+        <h3>THE NEXT CHAPTER IS BEING BUILT.</h3>
         <p>
-            More updates coming soon.
+          Development updates, announcements, and behind-the-scenes
+          features are coming soon.
         </p>
+      </div>
+    </section>
 
-    </div>
+  </main>
 
-</section>
-
-</main>
-
-<footer>
-
-    <p>© 2026 WITHERBLOOM STUDIOS. ALL RIGHTS RESERVED.</p>
-
-    <p style="margin-top: 10px;">
-        INDEPENDENT WORLDS. UNFORGETTABLE EXPERIENCES.
-    </p>
-
-</footer>
+  <footer>
+    <div class="footer-logo">WITHERBLOOM STUDIOS</div>
+    <p>Independent worlds. Original experiences.</p>
+    <p>© 2026 Witherbloom Studios. All rights reserved.</p>
+  </footer>
 
 </body>
 </html>
