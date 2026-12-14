@@ -1,1 +1,470 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News & Development | Witherbloom Studios</title>
+<meta name="description" content="Follow development updates, announcements, and news from Witherbloom Studios.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #080d0a;
+  color: #e8eee8;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,10,7,.97);
+  border-bottom: 1px solid rgba(130,180,120,.2);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #b3d49b;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  color: #c5cec5;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+nav a:hover { color: #b5dc91; }
+
+.hero {
+  min-height: 440px;
+  padding: 100px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(rgba(4,10,6,.55),rgba(4,10,6,.9)),
+    url("E8F64D77-7DED-4490-B2E3-26435452F7D7.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content { max-width: 850px; }
+
+.eyebrow {
+  color: #b5d995;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(38px,7vw,66px);
+  letter-spacing: 4px;
+  line-height: 1.2;
+}
+
+.hero p {
+  color: #c4cec4;
+  max-width: 650px;
+  margin: 20px auto 0;
+}
+
+section { padding: 85px 7%; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading span {
+  color: #a9ce88;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.section-heading p {
+  color: #9eaaa0;
+  max-width: 650px;
+  margin: 12px auto 0;
+}
+
+.featured {
+  max-width: 1050px;
+  margin: auto;
+  background: #111b14;
+  border: 1px solid rgba(150,190,130,.22);
+  padding: 38px;
+  text-align: center;
+}
+
+.featured .tag {
+  color: #b5d995;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.featured h2 {
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.featured p {
+  color: #aab5aa;
+  max-width: 700px;
+  margin: auto;
+}
+
+.news-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 23px;
+}
+
+.news-card {
+  background: #111b14;
+  border: 1px solid rgba(150,190,130,.18);
+  padding: 30px;
+}
+
+.news-card .tag {
+  color: #a9ce88;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.news-card h3 {
+  font-size: 22px;
+  margin: 12px 0;
+}
+
+.news-card p {
+  color: #aab5aa;
+  font-size: 14px;
+}
+
+.news-card a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #c3dfa7;
+  border-bottom: 1px solid #a9ce88;
+  padding-bottom: 5px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.projects {
+  background: #0c130e;
+}
+
+.project-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 23px;
+}
+
+.project-card {
+  background: #111b14;
+  border: 1px solid rgba(150,190,130,.18);
+  padding: 30px;
+}
+
+.project-card h3 {
+  color: #c1dfa6;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.project-card p {
+  color: #aab5aa;
+  font-size: 14px;
+}
+
+.project-card a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #c3dfa7;
+  font-size: 11px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #a9ce88;
+  padding-bottom: 5px;
+}
+
+.roadmap {
+  max-width: 850px;
+  margin: auto;
+}
+
+.roadmap-item {
+  padding: 25px 30px;
+  margin-bottom: 18px;
+  background: #111b14;
+  border-left: 3px solid #8eaf79;
+}
+
+.roadmap-item h3 {
+  color: #c1dfa6;
+  margin-bottom: 8px;
+}
+
+.roadmap-item p {
+  color: #aab5aa;
+  font-size: 14px;
+}
+
+.closing {
+  background: #111b14;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.closing h2 {
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+.closing p {
+  color: #aab5aa;
+  max-width: 600px;
+  margin: 15px auto 25px;
+}
+
+.button {
+  display: inline-block;
+  border: 1px solid #a9ce88;
+  padding: 13px 28px;
+  color: #c5e5a7;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.button:hover {
+  background: #a9ce88;
+  color: #081008;
+}
+
+footer {
+  background: #050806;
+  border-top: 1px solid rgba(130,180,120,.2);
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.footer-logo {
+  color: #b3d49b;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+footer p {
+  color: #778278;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+@media(max-width:700px) {
+  header { justify-content: center; }
+  nav { justify-content: center; gap: 14px; }
+  section { padding: 65px 6%; }
+  .section-heading h2 { font-size: 28px; }
+  .featured { padding: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">WITHERBLOOM</a>
+
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="index.html#games">GAMES</a>
+    <a href="about.html">ABOUT</a>
+    <a href="news.html">NEWS</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">BEHIND THE DEVELOPMENT</div>
+    <h1>NEWS & DEVELOPMENT</h1>
+    <p>
+      Follow the ideas, progress, and creative work happening
+      behind the worlds of Witherbloom Studios.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <span>STUDIO JOURNAL</span>
+    <h2>WHAT'S HAPPENING</h2>
+    <p>
+      A closer look at our projects and the work happening
+      behind the scenes.
+    </p>
+  </div>
+
+  <div class="featured">
+    <div class="tag">STUDIO ANNOUNCEMENT</div>
+    <h2>THREE WORLDS. ONE GROWING STUDIO.</h2>
+    <p>
+      Witherbloom Studios is developing three original games
+      across very different genres. Explore each project and
+      follow along as development continues.
+    </p>
+  </div>
+</section>
+
+<section class="projects">
+  <div class="section-heading">
+    <span>DEVELOPMENT JOURNAL</span>
+    <h2>FOLLOW OUR GAMES</h2>
+    <p>
+      Each project has its own development journey.
+      Here's where to follow them.
+    </p>
+  </div>
+
+  <div class="project-grid">
+
+    <article class="project-card">
+      <h3>EXIT 13</h3>
+      <p>
+        Explore the development of Ravenwood Valley,
+        its unsettling inhabitants, environments,
+        survival mechanics, and story.
+      </p>
+      <a href="exit-13.html">EXPLORE EXIT 13 →</a>
+    </article>
+
+    <article class="project-card">
+      <h3>GENESIS PROTOCOL</h3>
+      <p>
+        Follow the creation of an underground research facility,
+        experimental creatures, and a fight for survival.
+      </p>
+      <a href="genesis-protocol.html">EXPLORE GENESIS →</a>
+    </article>
+
+    <article class="project-card">
+      <h3>CHICK BALL</h3>
+      <p>
+        Follow development of our farm-themed sports game,
+        featuring unique chicks, competitive matches,
+        and egg-powered abilities.
+      </p>
+      <a href="chick-ball.html">EXPLORE CHICK BALL →</a>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <span>LOOKING AHEAD</span>
+    <h2>THE ROAD AHEAD</h2>
+    <p>
+      Areas of development we're working toward across the studio.
+    </p>
+  </div>
+
+  <div class="roadmap">
+
+    <div class="roadmap-item">
+      <h3>Game Development</h3>
+      <p>
+        Expanding gameplay systems, building environments,
+        refining mechanics, and developing original content.
+      </p>
+    </div>
+
+    <div class="roadmap-item">
+      <h3>Visual Development</h3>
+      <p>
+        Improving environments, characters, animations,
+        artwork, and the visual identity of each game.
+      </p>
+    </div>
+
+    <div class="roadmap-item">
+      <h3>Community & Announcements</h3>
+      <p>
+        Preparing future updates, screenshots, trailers,
+        and opportunities to share our progress.
+      </p>
+    </div>
+
+    <div class="roadmap-item">
+      <h3>Future Releases</h3>
+      <p>
+        Working toward playable builds, testing,
+        and eventual release announcements.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="closing">
+  <h2>STAY CLOSE TO THE DEVELOPMENT.</h2>
+  <p>
+    Every world has a story. Follow ours as it unfolds.
+  </p>
+  <a href="index.html#games" class="button">EXPLORE OUR GAMES</a>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">WITHERBLOOM STUDIOS</div>
+  <p>Independent worlds. Original experiences.</p>
+  <p>© 2026 Witherbloom Studios. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+
