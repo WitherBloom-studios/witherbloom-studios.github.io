@@ -5,448 +5,145 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Genesis Protocol | Witherbloom Studios</title>
-
+<meta name="description" content="Discover Genesis Protocol, a sci-fi survival horror game from Witherbloom Studios.">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: #08090b;
-    color: #e6e8e9;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.7;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    background: #08090b;
-    border-bottom: 1px solid #30363b;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    color: #8bc5a5;
-    font-size: 20px;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-nav {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: #c3c8ca;
-    font-size: 13px;
-    letter-spacing: 1px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: #8bc5a5;
-}
-
-.hero {
-    min-height: 580px;
-    padding: 120px 10%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background:
-        radial-gradient(ellipse at center, #18342c 0%, #101b1b 42%, #08090b 100%);
-    border-bottom: 1px solid #30363b;
-}
-
-.eyebrow {
-    color: #8bc5a5;
-    font-size: 13px;
-    letter-spacing: 5px;
-    margin-bottom: 22px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 9vw, 95px);
-    line-height: 1;
-    letter-spacing: 5px;
-    color: #f0f2ef;
-    margin-bottom: 25px;
-}
-
-.hero h2 {
-    font-size: clamp(17px, 3vw, 24px);
-    font-weight: normal;
-    color: #8bc5a5;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    max-width: 720px;
-    color: #c0c8c5;
-    font-size: 17px;
-}
-
-.button {
-    display: inline-block;
-    margin-top: 35px;
-    padding: 13px 28px;
-    border: 1px solid #649b80;
-    color: #d6eee0;
-    letter-spacing: 2px;
-    font-size: 12px;
-    transition: 0.3s;
-}
-
-.button:hover {
-    background: #649b80;
-    color: #08090b;
-}
-
-section {
-    padding: 90px 10%;
-}
-
-.section-label {
-    color: #8bc5a5;
-    font-size: 12px;
-    letter-spacing: 4px;
-    margin-bottom: 12px;
-}
-
-section h2 {
-    font-size: clamp(30px, 5vw, 43px);
-    color: #edf0ef;
-    margin-bottom: 25px;
-    line-height: 1.2;
-}
-
-section p {
-    color: #b9c2bf;
-    max-width: 850px;
-    margin-bottom: 18px;
-    font-size: 16px;
-}
-
-.story {
-    background: #0d1111;
-}
-
-.facility {
-    background: #101a19;
-    border-top: 1px solid #303d38;
-    border-bottom: 1px solid #303d38;
-}
-
-.gameplay {
-    background: #0d1111;
-}
-
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    margin-top: 35px;
-}
-
-.feature {
-    padding: 28px;
-    background: #141d1b;
-    border: 1px solid #30443b;
-    border-top: 2px solid #649b80;
-}
-
-.feature h3 {
-    color: #a6d6ba;
-    margin-bottom: 12px;
-    font-size: 19px;
-}
-
-.feature p {
-    font-size: 14px;
-    margin-bottom: 0;
-}
-
-.protocol {
-    background: linear-gradient(135deg, #17352c, #0a1010);
-    text-align: center;
-    border-top: 1px solid #303d38;
-    border-bottom: 1px solid #303d38;
-}
-
-.protocol p {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.status {
-    background: #0d1111;
-    text-align: center;
-}
-
-.status-box {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 20px 35px;
-    border: 1px solid #649b80;
-    color: #a6d6ba;
-    letter-spacing: 2px;
-    font-size: 13px;
-}
-
-footer {
-    text-align: center;
-    padding: 35px 15px;
-    background: #060809;
-    border-top: 1px solid #30363b;
-    color: #747e7a;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-footer a {
-    color: #8bc5a5;
-}
-
-@media (max-width: 600px) {
-    header {
-        justify-content: center;
-        text-align: center;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .hero {
-        min-height: 500px;
-        padding: 90px 7%;
-    }
-
-    .hero h1 {
-        letter-spacing: 2px;
-    }
-
-    section {
-        padding: 65px 7%;
-    }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080d10;color:#e8eeee;font-family:Arial,sans-serif;line-height:1.7}
+header{padding:20px 7%;background:#101a1d;border-bottom:1px solid #29434a;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:20px;font-weight:bold;letter-spacing:3px;color:#a9dce0;text-decoration:none}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:#c4d2d4;text-decoration:none;font-size:12px;letter-spacing:1px;transition:.2s}
+nav a:hover{color:#8bd4df}
+.hero{text-align:center;padding:115px 20px 105px;background:radial-gradient(ellipse at center,#18353d 0%,#0b171c 55%,#080d10 100%);border-bottom:1px solid #29434a}
+.eyebrow{color:#80cbd5;font-size:12px;letter-spacing:4px}
+.hero h1{font-size:clamp(38px,8vw,78px);letter-spacing:5px;color:#c0e9ec;margin:15px 0 0}
+.hero h2{font-size:15px;letter-spacing:4px;color:#91b8bd;font-weight:normal;margin:0}
+.hero p{max-width:680px;margin:25px auto;color:#b9cdd0;font-size:17px}
+.button{display:inline-block;background:#28616a;color:white;padding:13px 23px;border-radius:5px;text-decoration:none;margin:10px 7px 0 0;transition:.25s}
+.button:hover{background:#39818a;transform:translateY(-2px)}
+section{max-width:1100px;margin:auto;padding:65px 8%}
+h2{color:#a9dce0;letter-spacing:2px;font-size:27px}
+h3{color:#c0e9ec}
+p{color:#b9cdd0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#101c20;border:1px solid #29434a;border-radius:9px;padding:24px}
+.card p{font-size:14px}
+.story{border-left:3px solid #39818a;padding:10px 25px;background:linear-gradient(90deg,#14272c,transparent)}
+.status{display:inline-block;border:1px solid #39727a;border-radius:30px;padding:7px 15px;color:#a9dce0;font-size:11px;letter-spacing:2px}
+.classified{background:linear-gradient(135deg,#12262c,#0c1519);border:1px solid #34545c;border-radius:9px;padding:25px}
+.classified-label{font-size:11px;letter-spacing:3px;color:#80cbd5}
+footer{text-align:center;padding:35px 15px;background:#101a1d;border-top:1px solid #29434a}
+footer p{color:#82999c}
+footer a{color:#a9dce0;text-decoration:none;margin:0 8px}
+footer a:hover{color:white}
+@media(max-width:650px){
+header{justify-content:center;text-align:center}
+nav{justify-content:center;gap:12px}
+.hero{padding:85px 18px}
+section{padding:45px 7%}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-    <a href="index.html" class="logo">WITHERBLOOM STUDIOS</a>
-
-    <nav>
-        <a href="index.html">HOME</a>
-        <a href="index.html#games">GAMES</a>
-        <a href="index.html#about">ABOUT</a>
-        <a href="index.html#news">NEWS</a>
-    </nav>
+<a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="index.html#games">GAMES</a>
+<a href="about.html">ABOUT</a>
+<a href="news.html">NEWS</a>
+<a href="contact.html">CONTACT</a>
+<a href="press-kit.html">PRESS KIT</a>
+</nav>
 </header>
 
-<main>
-
 <div class="hero">
-    <div class="eyebrow">A WITHERBLOOM STUDIOS GAME</div>
-
-    <h1>GENESIS PROTOCOL</h1>
-
-    <h2>HUMANITY WAS NEVER THE FINAL EXPERIMENT.</h2>
-
-    <p>
-        Deep beneath the surface, a secret research facility
-        has crossed every ethical boundary in the pursuit of
-        biological evolution. Their greatest creation is also
-        their greatest mistake. You are that creation.
-    </p>
-
-    <a href="#story" class="button">ACCESS THE PROJECT</a>
+<div class="eyebrow">WITHERBLOOM STUDIOS PRESENTS</div>
+<h1>GENESIS PROTOCOL</h1>
+<h2>THE NEXT STAGE OF HUMAN EVOLUTION</h2>
+<p>Created in secrecy. Engineered beyond nature. Now the experiment has awakened.</p>
+<a class="button" href="#story">ACCESS PROJECT FILE</a>
 </div>
 
-<section class="story" id="story">
-    <div class="section-label">PROJECT GENESIS</div>
-
-    <h2>You Were Created to Be the Next Step.</h2>
-
-    <p>
-        Hidden beneath the surface is a research facility
-        conducting experiments that the outside world
-        was never meant to discover.
-    </p>
-
-    <p>
-        Scientists have spent years pushing the limits of
-        genetic engineering, experimenting on animals and
-        human subjects in an attempt to create something
-        beyond the natural boundaries of human biology.
-    </p>
-
-    <p>
-        Laws, regulations, and basic human ethics have
-        become obstacles in their pursuit of the perfect
-        biological creation.
-    </p>
-
-    <p>
-        Their experiments have produced horrifying results.
-        Mutations, failed subjects, and creatures that should
-        never have existed now occupy the facility.
-    </p>
-
-    <p>
-        Then there is you.
-    </p>
-
-    <p>
-        You are the successful result of Project Genesis:
-        a hybrid superhuman unlike anything that came before.
-        But you were never meant to walk free.
-    </p>
-
-    <p>
-        Now the facility is no longer under control.
-        Your only objective is to escape.
-    </p>
+<section id="story">
+<div class="eyebrow">PROJECT BACKGROUND</div>
+<h2>THE EXPERIMENT WAS NEVER MEANT TO ESCAPE</h2>
+<div class="story">
+<p>Deep beneath the surface, an underground research facility has been conducting forbidden bioengineering experiments on humans and animals.</p>
+<p>Behind locked doors and classified research files, scientists have crossed every ethical boundary in pursuit of a new form of life.</p>
+<p>Their greatest creation is a hybrid superhuman: something stronger, faster, and more capable than anything they have encountered before.</p>
+<p>You are that creation.</p>
+<p>Now the facility is no longer your prison. It is your battlefield. Escape the complex and face the guards, scientists, and other experimental creatures standing between you and freedom.</p>
+</div>
 </section>
 
-<section class="facility" id="facility">
-    <div class="section-label">THE FACILITY</div>
-
-    <h2>Buried Beneath the World.</h2>
-
-    <p>
-        The research facility is a sprawling underground
-        complex built to conceal the work happening inside.
-        Behind its controlled environments and sterile
-        laboratories lies a world of forbidden experimentation.
-    </p>
-
-    <p>
-        Research areas, testing facilities, containment zones,
-        and secured laboratories stand between you and freedom.
-        The deeper you go, the more evidence you uncover
-        about what Project Genesis has created.
-    </p>
-
-    <p>
-        The facility was designed to keep its experiments in.
-        Now it must try to keep you from getting out.
-    </p>
+<section>
+<div class="eyebrow">THE FACILITY</div>
+<h2>BEHIND CLOSED DOORS</h2>
+<p>Explore a hidden research complex where every corridor holds evidence of the experiments that created you. Discover the truth behind the project while navigating a facility that was never designed to let its creations leave.</p>
+<div class="grid">
+<div class="card">
+<h3>RESEARCH DIVISIONS</h3>
+<p>Uncover the work being conducted throughout the facility and the secrets buried within its research departments.</p>
+</div>
+<div class="card">
+<h3>CONTAINMENT</h3>
+<p>Face the consequences of experiments that have gone beyond the control of their creators.</p>
+</div>
+<div class="card">
+<h3>THE ESCAPE</h3>
+<p>Fight your way through the facility as you pursue the freedom that was never intended for you.</p>
+</div>
+</div>
 </section>
 
-<section class="gameplay" id="gameplay">
-    <div class="section-label">THE EXPERIENCE</div>
-
-    <h2>Fight Your Way to Freedom.</h2>
-
-    <p>
-        Genesis Protocol is a sci-fi survival horror experience
-        centered around escaping a facility filled with hostile
-        personnel and failed biological experiments.
-    </p>
-
-    <div class="feature-grid">
-
-        <div class="feature">
-            <h3>Become the Experiment</h3>
-            <p>
-                Step into the role of the hybrid superhuman
-                created by Project Genesis. You are not an
-                ordinary test subject.
-            </p>
-        </div>
-
-        <div class="feature">
-            <h3>Escape the Facility</h3>
-            <p>
-                Navigate a hidden underground research complex
-                and fight your way toward freedom.
-            </p>
-        </div>
-
-        <div class="feature">
-            <h3>Face the Creators</h3>
-            <p>
-                The scientists and guards responsible for
-                Project Genesis stand between you and escape.
-            </p>
-        </div>
-
-        <div class="feature">
-            <h3>Survive the Creations</h3>
-            <p>
-                Other experiments have become dangerous
-                inhabitants of the facility. Not everything
-                created in the laboratory can be controlled.
-            </p>
-        </div>
-
-    </div>
+<section>
+<div class="eyebrow">GAMEPLAY</div>
+<h2>YOU ARE THE EXPERIMENT</h2>
+<div class="grid">
+<div class="card">
+<h3>UNLOCK YOUR POTENTIAL</h3>
+<p>Experience the power and capabilities of a hybrid superhuman created through experimental bioengineering.</p>
+</div>
+<div class="card">
+<h3>FIGHT FOR SURVIVAL</h3>
+<p>Confront armed personnel and other experimental creatures throughout the underground complex.</p>
+</div>
+<div class="card">
+<h3>UNCOVER THE TRUTH</h3>
+<p>Explore the research facility and discover what happened behind the project's classified doors.</p>
+</div>
+</div>
 </section>
 
-<section class="protocol">
-    <div class="section-label">CLASSIFIED PROJECT FILE</div>
-
-    <h2>THE PROTOCOL HAS FAILED.</h2>
-
-    <p>
-        The experiment has escaped containment.
-        The facility is no longer secure.
-        And the people who created you are now trying
-        to stop you.
-    </p>
-
-    <p>
-        You were their greatest achievement.
-        You may become their final mistake.
-    </p>
+<section>
+<div class="classified">
+<div class="classified-label">CLASSIFIED PROJECT RECORD</div>
+<h2>GENESIS PROTOCOL</h2>
+<p><strong>Project:</strong> Genesis Protocol</p>
+<p><strong>Genre:</strong> Sci-fi survival horror / action</p>
+<p><strong>Setting:</strong> Underground bioengineering facility</p>
+<p><strong>Developer:</strong> Witherbloom Studios</p>
+<p><strong>Development status:</strong> <span class="status">IN DEVELOPMENT</span></p>
+</div>
+<a class="button" href="index.html#games">EXPLORE MORE GAMES</a>
+<a class="button" href="mailto:witherbloomstudios@gmail.com">CONTACT THE STUDIO</a>
 </section>
-
-<section class="status" id="development">
-    <div class="section-label">DEVELOPMENT</div>
-
-    <h2>Genesis Protocol</h2>
-
-    <p>
-        Developed by Witherbloom Studios.
-        The Genesis project is currently in development.
-        Follow along as the facility, its experiments,
-        and the story continue to take shape.
-    </p>
-
-    <div class="status-box">IN DEVELOPMENT</div>
-</section>
-
-</main>
 
 <footer>
-    <p>GENESIS PROTOCOL © 2026 WITHERBLOOM STUDIOS</p>
-    <p style="margin-top: 10px;">
-        <a href="index.html">RETURN TO WITHERBLOOM STUDIOS</a>
-    </p>
+<p><strong>WITHERBLOOM STUDIOS</strong></p>
+<p>Independent Games. Unforgettable Worlds.</p>
+<p>
+<a href="index.html">Home</a>
+<a href="index.html#games">Games</a>
+<a href="about.html">About</a>
+<a href="news.html">News</a>
+<a href="contact.html">Contact</a>
+<a href="press-kit.html">Press Kit</a>
+</p>
+<p style="font-size:12px">© 2026 Witherbloom Studios. All rights reserved.</p>
 </footer>
 
 </body>
