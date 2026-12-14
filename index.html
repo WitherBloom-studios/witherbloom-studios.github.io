@@ -9,199 +9,450 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
-margin:0;background:#080d09;color:#e8eee8;
-font-family:Arial,sans-serif;line-height:1.7;
+ margin:0;
+ background:#080d09;
+ color:#e8eee8;
+ font-family:Arial,sans-serif;
+ line-height:1.7;
 }
+
 header{
-padding:22px 8%;background:#101a12;
-border-bottom:1px solid #29412d;
-display:flex;justify-content:space-between;
-align-items:center;flex-wrap:wrap;gap:15px;
+ padding:22px 8%;
+ background:#101a12;
+ border-bottom:1px solid #29412d;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
 }
+
 .logo{
-font-size:21px;font-weight:bold;letter-spacing:3px;
-color:#b5d6a8;text-decoration:none;
+ font-size:21px;
+ font-weight:bold;
+ letter-spacing:3px;
+ color:#b5d6a8;
+ text-decoration:none;
 }
+
 nav{display:flex;gap:17px;flex-wrap:wrap}
+
 nav a{
-color:#c4d2c4;text-decoration:none;
-font-size:12px;letter-spacing:1px;transition:.2s;
+ color:#c4d2c4;
+ text-decoration:none;
+ font-size:12px;
+ letter-spacing:1px;
+ transition:.2s;
 }
+
 nav a:hover{color:#a9d18e}
+
 .hero{
-text-align:center;padding:130px 20px 120px;
-background:linear-gradient(#071009aa,#071009e8),
-url('E8F64D77-7DED-4490-B2E3-26435452F7D7.png') center/cover;
+ text-align:center;
+ padding:130px 20px 120px;
+ background:
+ linear-gradient(#071009aa,#071009e8),
+ url('E8F64D77-7DED-4490-B2E3-26435452F7D7.png') center/cover;
 }
+
 .hero h1{
-font-size:clamp(38px,7vw,70px);margin:0;
-color:#c5dfb9;letter-spacing:5px;
+ font-size:clamp(38px,7vw,70px);
+ margin:0;
+ color:#c5dfb9;
+ letter-spacing:5px;
 }
-.hero p{max-width:650px;margin:20px auto;color:#d0dbd0;font-size:18px}
+
+.hero p{
+ max-width:650px;
+ margin:20px auto;
+ color:#d0dbd0;
+ font-size:18px;
+}
+
 .button{
-display:inline-block;background:#496d45;color:white;
-padding:12px 22px;border-radius:5px;
-text-decoration:none;margin-top:12px;transition:.25s;
+ display:inline-block;
+ background:#496d45;
+ color:white;
+ padding:12px 22px;
+ border-radius:5px;
+ text-decoration:none;
+ margin-top:12px;
+ transition:.25s;
 }
-.button:hover{background:#628b5c;transform:translateY(-2px)}
-section{padding:65px 9%;max-width:1200px;margin:auto}
-h2{color:#b9d7a8;letter-spacing:2px;font-size:27px}
+
+.button:hover{
+ background:#628b5c;
+ transform:translateY(-2px);
+}
+
+section{
+ padding:65px 9%;
+ max-width:1200px;
+ margin:auto;
+}
+
+h2{
+ color:#b9d7a8;
+ letter-spacing:2px;
+ font-size:27px;
+}
+
 h3{color:#c5d9bb}
 p{color:#b9c5b9}
 
 /* FEATURED GAME */
+
 .featured{
-max-width:1200px;margin:45px auto;padding:75px 9%;
-background:radial-gradient(ellipse at 90% 10%,#263d28 0%,transparent 45%),
-linear-gradient(135deg,#142318,#0b110c 70%,#18251a);
-border:1px solid #38533a;border-radius:12px;
-position:relative;overflow:hidden;
+ max-width:1200px;
+ margin:45px auto;
+ padding:75px 9%;
+ background:
+ radial-gradient(ellipse at 90% 10%,#263d28 0%,transparent 45%),
+ linear-gradient(135deg,#142318,#0b110c 70%,#18251a);
+ border:1px solid #38533a;
+ border-radius:12px;
+ position:relative;
+ overflow:hidden;
 }
-.featured-label{color:#a5c895;font-size:12px;letter-spacing:4px;font-weight:bold}
+
+.featured-label{
+ color:#a5c895;
+ font-size:12px;
+ letter-spacing:4px;
+ font-weight:bold;
+}
+
 .featured h2{
-font-size:clamp(42px,8vw,76px);letter-spacing:5px;
-color:#d3e5c9;margin:15px 0 5px;
+ font-size:clamp(42px,8vw,76px);
+ letter-spacing:5px;
+ color:#d3e5c9;
+ margin:15px 0 5px;
 }
-.featured-subtitle{color:#9eaf9e;font-size:15px;letter-spacing:3px}
-.featured-description{max-width:680px;font-size:17px;line-height:1.9;margin:25px 0}
+
+.featured-subtitle{
+ color:#9eaf9e;
+ font-size:15px;
+ letter-spacing:3px;
+}
+
+.featured-description{
+ max-width:680px;
+ font-size:17px;
+ line-height:1.9;
+ margin:25px 0;
+}
+
 .featured-status{
-display:inline-block;padding:7px 15px;
-border:1px solid #557452;border-radius:30px;
-font-size:11px;letter-spacing:2px;color:#b9d5ad;
+ display:inline-block;
+ padding:7px 15px;
+ border:1px solid #557452;
+ border-radius:30px;
+ font-size:11px;
+ letter-spacing:2px;
+ color:#b9d5ad;
 }
+
 .featured-button{
-display:inline-block;margin-top:25px;padding:14px 27px;
-background:#496d45;color:white;text-decoration:none;
-border-radius:5px;letter-spacing:1px;font-size:13px;transition:.25s;
+ display:inline-block;
+ margin-top:25px;
+ padding:14px 27px;
+ background:#496d45;
+ color:white;
+ text-decoration:none;
+ border-radius:5px;
+ letter-spacing:1px;
+ font-size:13px;
+ transition:.25s;
 }
-.featured-button:hover{background:#668d5d;transform:translateY(-2px)}
+
+.featured-button:hover{
+ background:#668d5d;
+ transform:translateY(-2px);
+}
 
 /* GAME COLLECTION */
-.game-intro{text-align:center;margin-bottom:35px}
-.game-intro p{max-width:650px;margin:10px auto}
+
+.game-intro{
+ text-align:center;
+ margin-bottom:35px;
+}
+
+.game-intro p{
+ max-width:650px;
+ margin:10px auto;
+}
 
 .game-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:24px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:24px;
 }
 
 .game-card{
-position:relative;
-min-height:390px;
-padding:30px 25px;
-border-radius:12px;
-overflow:hidden;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-border:1px solid;
-transition:transform .3s,border-color .3s,box-shadow .3s;
+ position:relative;
+ min-height:390px;
+ padding:30px 25px;
+ border-radius:12px;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ border:1px solid;
+ transition:transform .3s,border-color .3s,box-shadow .3s;
 }
-.game-card:hover{
-transform:translateY(-7px);
-}
+
+.game-card:hover{transform:translateY(-7px)}
 .game-card-content{position:relative;z-index:1}
+
 .game-category{
-font-size:10px;
-font-weight:bold;
-letter-spacing:3px;
-margin-bottom:18px;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:3px;
+ margin-bottom:18px;
 }
+
 .game-number{
-font-size:11px;
-letter-spacing:3px;
-opacity:.6;
-margin-bottom:10px;
+ font-size:11px;
+ letter-spacing:3px;
+ opacity:.6;
+ margin-bottom:10px;
 }
+
 .game-card h3{
-font-size:32px;
-line-height:1.2;
-letter-spacing:2px;
-margin:0 0 18px;
+ font-size:32px;
+ line-height:1.2;
+ letter-spacing:2px;
+ margin:0 0 18px;
 }
+
 .game-card p{
-font-size:14px;
-line-height:1.9;
-margin-bottom:20px;
+ font-size:14px;
+ line-height:1.9;
+ margin-bottom:20px;
 }
+
 .game-card .button{
-align-self:flex-start;
-font-size:11px;
-letter-spacing:1px;
-padding:12px 17px;
+ align-self:flex-start;
+ font-size:11px;
+ letter-spacing:1px;
+ padding:12px 17px;
 }
 
 /* EXIT 13 CARD */
+
 .exit-card{
-background:radial-gradient(ellipse at 100% 0%,#29452c 0%,transparent 55%),
-linear-gradient(145deg,#14251a,#0b110d);
-border-color:#426448;
+ background:
+ radial-gradient(ellipse at 100% 0%,#29452c 0%,transparent 55%),
+ linear-gradient(145deg,#14251a,#0b110d);
+ border-color:#426448;
 }
+
 .exit-card:hover{
-border-color:#83a77c;
-box-shadow:0 12px 35px #1d472533;
+ border-color:#83a77c;
+ box-shadow:0 12px 35px #1d472533;
 }
+
 .exit-card .game-category{color:#a7d39a}
 .exit-card h3{color:#d1e6c9}
 .exit-card p{color:#b5c8b5}
 .exit-card .button{background:#416443}
 
 /* GENESIS CARD */
+
 .genesis-card{
-background:radial-gradient(ellipse at 100% 0%,#20505a 0%,transparent 55%),
-linear-gradient(145deg,#10252b,#091317);
-border-color:#37636b;
+ background:
+ radial-gradient(ellipse at 100% 0%,#20505a 0%,transparent 55%),
+ linear-gradient(145deg,#10252b,#091317);
+ border-color:#37636b;
 }
+
 .genesis-card:hover{
-border-color:#6db5bf;
-box-shadow:0 12px 35px #1d687533;
+ border-color:#6db5bf;
+ box-shadow:0 12px 35px #1d687533;
 }
+
 .genesis-card .game-category{color:#8bd4df}
 .genesis-card h3{color:#c0e9ec}
 .genesis-card p{color:#b4cdd0}
 .genesis-card .button{background:#28616a}
+
 .genesis-card .game-art{
-width:100%;height:125px;object-fit:cover;
-border-radius:6px;margin-bottom:18px;
+ width:100%;
+ height:125px;
+ object-fit:cover;
+ border-radius:6px;
+ margin-bottom:18px;
 }
 
 /* CHICK BALL CARD */
+
 .chick-card{
-background:radial-gradient(ellipse at 100% 0%,#51451e 0%,transparent 55%),
-linear-gradient(145deg,#292816,#14150d);
-border-color:#706238;
+ background:
+ radial-gradient(ellipse at 100% 0%,#51451e 0%,transparent 55%),
+ linear-gradient(145deg,#292816,#14150d);
+ border-color:#706238;
 }
+
 .chick-card:hover{
-border-color:#c0a95d;
-box-shadow:0 12px 35px #9a812533;
+ border-color:#c0a95d;
+ box-shadow:0 12px 35px #9a812533;
 }
+
 .chick-card .game-category{color:#e0cb7b}
 .chick-card h3{color:#f0dfaa}
 .chick-card p{color:#d0c9a9}
 .chick-card .button{background:#78652d}
 
 .about-image{
-width:100%;max-height:350px;
-object-fit:cover;border-radius:10px;
+ width:100%;
+ max-height:350px;
+ object-fit:cover;
+ border-radius:10px;
 }
-.small{font-size:13px;color:#8fa18f}
+
+.small{
+ font-size:13px;
+ color:#8fa18f;
+}
+
+/* STUDIO FOOTER */
+
 footer{
-text-align:center;padding:35px 15px;
-background:#101a12;border-top:1px solid #29412d;
-color:#829282;
+ margin-top:55px;
+ background:#0d150f;
+ border-top:1px solid #344636;
 }
-footer a{color:#b5d6a8;text-decoration:none;margin:0 8px}
-footer a:hover{color:white}
+
+.footer-main{
+ max-width:1200px;
+ margin:auto;
+ padding:65px 9% 55px;
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr;
+ gap:55px;
+}
+
+.footer-brand{
+ font-size:19px;
+ letter-spacing:3px;
+ font-weight:bold;
+ color:#c1d6b8;
+ margin:0 0 14px;
+}
+
+.footer-description{
+ max-width:320px;
+ color:#899889;
+ font-size:13px;
+ line-height:1.9;
+ margin:0;
+}
+
+.footer-heading{
+ color:#d0ddca;
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:2px;
+ margin:5px 0 20px;
+}
+
+.footer-links{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ gap:10px;
+}
+
+.footer-links a,
+.footer-contact a{
+ color:#96a596;
+ text-decoration:none;
+ font-size:13px;
+ transition:color .2s;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover{
+ color:#c5dfb9;
+}
+
+.footer-contact p{
+ color:#899889;
+ font-size:13px;
+ margin:0 0 12px;
+}
+
+.footer-bottom{
+ max-width:1200px;
+ margin:auto;
+ padding:20px 9%;
+ border-top:1px solid #263629;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+.footer-bottom p{
+ color:#718071;
+ font-size:11px;
+ letter-spacing:.5px;
+ margin:0;
+}
+
+.footer-bottom a{
+ color:#8da58a;
+ text-decoration:none;
+ font-size:11px;
+}
+
+.footer-bottom a:hover{color:#d0e2c8}
+
+/* MOBILE */
+
+@media(max-width:700px){
+ .footer-main{
+  grid-template-columns:1fr 1fr;
+  gap:35px 25px;
+  padding:45px 8%;
+ }
+
+ .footer-brand-column{
+  grid-column:1/-1;
+ }
+
+ .footer-bottom{
+  padding:20px 8%;
+ }
+
+ .footer-bottom p{
+  width:100%;
+ }
+}
 
 @media(max-width:600px){
-header{justify-content:center;text-align:center}
-nav{justify-content:center;gap:12px}
-.hero{padding:95px 18px}
-.featured{margin:25px 12px;padding:45px 25px}
-section{padding:50px 7%}
-.game-card{min-height:350px}
+ header{
+  justify-content:center;
+  text-align:center;
+ }
+
+ nav{
+  justify-content:center;
+  gap:12px;
+ }
+
+ .hero{padding:95px 18px}
+ .featured{margin:25px 12px;padding:45px 25px}
+ section{padding:50px 7%}
+ .game-card{min-height:350px}
+}
+
+@media(max-width:380px){
+ .footer-main{grid-template-columns:1fr}
+ .footer-brand-column{grid-column:auto}
 }
 </style>
 </head>
@@ -210,6 +461,7 @@ section{padding:50px 7%}
 
 <header>
 <a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
+
 <nav>
 <a href="index.html">HOME</a>
 <a href="#games">GAMES</a>
@@ -221,6 +473,7 @@ section{padding:50px 7%}
 </header>
 
 <!-- HERO -->
+
 <div class="hero">
 <h1>WITHERBLOOM STUDIOS</h1>
 <p>Independent games. Unforgettable worlds.</p>
@@ -228,21 +481,25 @@ section{padding:50px 7%}
 </div>
 
 <!-- FEATURED GAME -->
+
 <div class="featured">
 <div class="featured-label">WITHERBLOOM STUDIOS PRESENTS</div>
 <h2>EXIT 13</h2>
 <div class="featured-subtitle">WELCOME TO RAVENWOOD VALLEY</div>
+
 <p class="featured-description">
 A quiet valley. An ordinary job. A road that should lead home.
 <br><br>
 In Exit 13, your new life in a small rural town takes a terrifying turn when a tunnel collapses, cutting off your only way out. Work your shifts at the local convenience store, navigate the strange encounters around town, and discover what waits beyond the familiar roads after dark.
 </p>
+
 <span class="featured-status">IN DEVELOPMENT</span>
 <br>
 <a class="featured-button" href="exit-13.html">EXPLORE EXIT 13 →</a>
 </div>
 
 <!-- GAME COLLECTION -->
+
 <section id="games">
 
 <div class="game-intro">
@@ -252,7 +509,6 @@ In Exit 13, your new life in a small rural town takes a terrifying turn when a t
 
 <div class="game-grid">
 
-<!-- EXIT 13 -->
 <div class="game-card exit-card">
 <div class="game-card-content">
 <div class="game-number">PROJECT 001</div>
@@ -265,7 +521,6 @@ Welcome to Ravenwood Valley. Work at a quiet rural convenience store, uncover un
 <a class="button" href="exit-13.html">EXPLORE GAME →</a>
 </div>
 
-<!-- GENESIS PROTOCOL -->
 <div class="game-card genesis-card">
 <div class="game-card-content">
 <div class="game-number">PROJECT 002</div>
@@ -279,7 +534,6 @@ Born from forbidden experiments. Designed to be something extraordinary. Now the
 <a class="button" href="genesis-protocol.html">EXPLORE GAME →</a>
 </div>
 
-<!-- CHICK BALL -->
 <div class="game-card chick-card">
 <div class="game-card-content">
 <div class="game-number">PROJECT 003</div>
@@ -296,6 +550,7 @@ Step onto the farmyard field. Choose your chick, swing for the fences, and unlea
 </section>
 
 <!-- ABOUT -->
+
 <section id="about">
 <h2>WHO WE ARE</h2>
 <img class="about-image" src="267E686C-5FA5-4943-9802-4F81BD138C5B.png" alt="Witherbloom Studios artwork">
@@ -306,6 +561,7 @@ Witherbloom Studios is an independent game development studio focused on creatin
 </section>
 
 <!-- NEWS -->
+
 <section id="news">
 <h2>NEWS & DEVELOPMENT</h2>
 <p>
@@ -315,6 +571,7 @@ Follow the development of our projects and keep up with what's happening at With
 </section>
 
 <!-- CONTACT -->
+
 <section id="contact">
 <h2>GET IN TOUCH</h2>
 <p>
@@ -325,6 +582,7 @@ For questions, feedback, business opportunities, or general inquiries, contact W
 </section>
 
 <!-- PRESS -->
+
 <section>
 <h2>PRESS & MEDIA</h2>
 <p>
@@ -333,18 +591,48 @@ Looking for official studio information, project descriptions, or available prom
 <a class="button" href="press-kit.html">VISIT OUR PRESS KIT</a>
 </section>
 
-<!-- FOOTER -->
+<!-- STUDIO FOOTER -->
+
 <footer>
-<p>WITHERBLOOM STUDIOS</p>
-<p>Independent Games. Unforgettable Worlds.</p>
-<p>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="news.html">News</a>
-<a href="contact.html">Contact</a>
-<a href="press-kit.html">Press Kit</a>
+
+<div class="footer-main">
+
+<div class="footer-brand-column">
+<p class="footer-brand">WITHERBLOOM STUDIOS</p>
+<p class="footer-description">
+Independent game development focused on distinctive worlds, immersive experiences, and stories worth exploring.
 </p>
-<p class="small">© 2026 Witherbloom Studios. All rights reserved.</p>
+</div>
+
+<div>
+<h3 class="footer-heading">EXPLORE</h3>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="exit-13.html">Exit 13</a>
+<a href="genesis-protocol.html">Genesis Protocol</a>
+<a href="chick-ball.html">Chick Ball</a>
+<a href="about.html">About the Studio</a>
+</div>
+</div>
+
+<div class="footer-contact">
+<h3 class="footer-heading">GET IN TOUCH</h3>
+<p>For press, business, and general inquiries:</p>
+<a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
+<div class="footer-links" style="margin-top:18px">
+<a href="news.html">News & Updates</a>
+<a href="press-kit.html">Press & Media</a>
+<a href="contact.html">Contact</a>
+</div>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 Witherbloom Studios. All rights reserved.</p>
+<a href="index.html">INDEPENDENT GAMES. UNFORGETTABLE WORLDS.</a>
+</div>
+
 </footer>
 
 </body>
