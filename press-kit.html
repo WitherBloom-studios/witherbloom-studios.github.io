@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,20 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Press Kit | Witherbloom Studios</title>
 <meta name="description" content="Official press kit for Witherbloom Studios, including studio information, game descriptions, artwork, and media contact details.">
-
 <style>
 :root {
-  --green: #8eaa72;
-  --light: #c5d6a7;
-  --dark: #0c100d;
-  --panel: #171e18;
-  --text: #f1f1e9;
-  --muted: #b0b9ad;
+  --green: #9aaf7d;
+  --light: #d0dbb8;
+  --dark: #0b100c;
+  --panel: #151c16;
+  --text: #eeeee6;
+  --muted: #a4ada1;
+  --line: rgba(190,205,166,.17);
 }
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-
 body {
   margin: 0;
   background: var(--dark);
@@ -27,255 +24,351 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.7;
 }
-
-a { color: inherit; text-decoration: none; }
-
+a {
+  color: inherit;
+  text-decoration: none;
+}
 header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: rgba(10,15,11,.97);
-  border-bottom: 1px solid rgba(142,170,114,.25);
-  padding: 18px 7%;
+  z-index: 20;
+  min-height: 76px;
+  padding: 17px 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 25px;
+  background: rgba(9,14,10,.97);
+  border-bottom: 1px solid var(--line);
 }
-
 .logo {
   color: var(--light);
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: 2px;
+  white-space: nowrap;
 }
-
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 22px;
+  gap: 21px;
 }
-
 nav a {
-  color: #ddd;
-  font-size: 12px;
-  letter-spacing: 1.5px;
+  color: #b9c0b6;
+  font-size: 10px;
   font-weight: bold;
+  letter-spacing: 1.5px;
   transition: color .2s;
 }
-
-nav a:hover, nav a.active { color: var(--green); }
-
+nav a:hover,
+nav a.active {
+  color: var(--green);
+}
 .hero {
-  min-height: 440px;
-  padding: 100px 8%;
+  min-height: 490px;
+  padding: 105px 9%;
   display: flex;
   align-items: center;
+  position: relative;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse at 75% 45%, rgba(100,139,81,.2), transparent 45%),
-    linear-gradient(115deg, #101710, #1c281d);
-  border-bottom: 1px solid rgba(142,170,114,.2);
+    radial-gradient(ellipse at 82% 50%, rgba(120,151,91,.17), transparent 42%),
+    linear-gradient(120deg, #101811, #1b281d 65%, #101710);
+  border-bottom: 1px solid var(--line);
 }
-
-.hero-content { max-width: 850px; }
-
-.eyebrow, .section-label {
-  color: var(--green);
-  letter-spacing: 3px;
-  font-size: 11px;
+.hero::after {
+  content: "WB / MEDIA";
+  position: absolute;
+  right: 7%;
+  bottom: 35px;
+  color: rgba(208,219,184,.12);
+  font-size: clamp(35px, 7vw, 85px);
   font-weight: bold;
+  letter-spacing: 5px;
+  pointer-events: none;
+}
+.hero-content {
+  max-width: 790px;
+  position: relative;
+  z-index: 1;
+}
+.eyebrow,
+.section-label {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
   text-transform: uppercase;
 }
-
 h1 {
-  font-size: clamp(48px, 8vw, 82px);
-  line-height: 1;
-  margin: 20px 0;
-  letter-spacing: -3px;
+  color: var(--light);
+  font-size: clamp(52px, 9vw, 100px);
+  letter-spacing: -5px;
+  line-height: .98;
+  margin: 22px 0;
+}
+.hero p {
+  color: #b4beb1;
+  font-size: 17px;
+  max-width: 630px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 35px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.hero-meta span {
+  color: #aeb7a9;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+.hero-meta strong {
+  color: var(--light);
+  display: block;
+  margin-bottom: 4px;
+}
+section {
+  padding: 90px 9%;
+}
+.section-heading {
+  max-width: 800px;
+  margin-bottom: 35px;
+}
+h2.section-title {
+  font-size: clamp(31px, 5vw, 48px);
+  letter-spacing: -1.5px;
+  line-height: 1.12;
+  margin: 13px 0 18px;
   color: var(--light);
 }
-
-.hero p {
-  color: var(--muted);
-  max-width: 680px;
-  font-size: 18px;
-}
-
-section { padding: 80px 8%; }
-
-h2.section-title {
-  font-size: clamp(30px, 5vw, 46px);
-  line-height: 1.15;
-  margin: 12px 0 24px;
-}
-
 .intro {
-  max-width: 850px;
+  max-width: 790px;
   color: var(--muted);
-  font-size: 17px;
+  font-size: 16px;
 }
-
 .info-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 30px;
+  margin-top: 42px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
-
 .info-card {
-  background: var(--panel);
-  padding: 24px;
-  border-left: 2px solid var(--green);
+  padding: 25px 24px 25px 0;
 }
-
+.info-card + .info-card {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
 .info-card small {
-  color: var(--green);
   display: block;
-  font-size: 10px;
+  color: var(--green);
+  font-size: 9px;
   letter-spacing: 2px;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
-
-.info-card strong { font-size: 15px; }
-
-.highlight {
-  background: #141b15;
-  border-top: 1px solid rgba(142,170,114,.18);
-  border-bottom: 1px solid rgba(142,170,114,.18);
-}
-
-.game-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-  margin-top: 35px;
-}
-
-.game-card {
-  background: var(--panel);
-  border: 1px solid rgba(142,170,114,.17);
-  padding: 28px;
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 30px;
-  align-items: center;
-}
-
-.game-card h3 {
-  color: var(--light);
-  font-size: 25px;
-  margin: 8px 0;
-}
-
-.game-card p {
-  color: var(--muted);
+.info-card strong {
+  color: var(--text);
   font-size: 14px;
 }
-
+.highlight {
+  background: #111812;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.game-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 45px;
+}
+.game-card {
+  display: grid;
+  grid-template-columns: .8fr 1.4fr;
+  gap: 65px;
+  padding: 43px 0;
+  border-top: 1px solid var(--line);
+}
+.game-card:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.game-number {
+  display: block;
+  color: rgba(208,219,184,.22);
+  font-size: 48px;
+  font-weight: bold;
+  line-height: 1;
+  margin-bottom: 24px;
+}
 .game-card small {
   color: var(--green);
+  font-size: 9px;
+  font-weight: bold;
   letter-spacing: 2px;
-  font-weight: bold;
 }
-
+.game-card h3 {
+  color: var(--light);
+  font-size: clamp(24px, 4vw, 35px);
+  letter-spacing: -1px;
+  margin: 10px 0;
+}
+.game-tagline {
+  color: #c0c9b8;
+  font-size: 13px;
+  font-style: italic;
+}
+.game-description p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 0;
+}
+.status {
+  display: inline-block;
+  margin-top: 8px;
+  color: #c2d2a7;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
 .game-link {
+  display: inline-block;
+  margin-top: 18px;
   color: var(--green);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: bold;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid rgba(154,175,125,.45);
+  padding-bottom: 5px;
+  transition: color .2s, border-color .2s;
 }
-
-.game-link:hover { color: var(--light); }
-
+.game-link:hover {
+  color: var(--light);
+  border-color: var(--light);
+}
 .artwork-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  margin-top: 35px;
+  gap: 22px;
+  margin-top: 42px;
 }
-
 .artwork {
-  background: var(--panel);
-  border: 1px solid rgba(142,170,114,.2);
-  padding: 12px;
+  background: #111812;
+  border: 1px solid var(--line);
+  padding: 10px;
+  transition: border-color .25s, transform .25s;
 }
-
+.artwork:hover {
+  border-color: rgba(190,205,166,.5);
+  transform: translateY(-3px);
+}
 .artwork img {
-  width: 100%;
   display: block;
+  width: 100%;
   height: auto;
 }
-
 .artwork p {
+  color: #aab3a6;
+  font-size: 11px;
+  letter-spacing: .5px;
+  padding: 8px 10px 2px;
+}
+.artwork.wide {
+  grid-column: 1 / -1;
+}
+.artwork.wide img {
+  max-height: 470px;
+  object-fit: contain;
+  background: #080c09;
+}
+.media-note {
+  color: #7f8b7e;
+  font-size: 11px;
+  margin-top: 20px;
+}
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  margin-top: 35px;
+}
+.contact-copy {
   color: var(--muted);
-  font-size: 12px;
-  padding: 5px 8px 0;
+  font-size: 15px;
+  max-width: 490px;
 }
-
 .contact-panel {
+  padding: 32px;
   background: var(--panel);
-  border: 1px solid rgba(142,170,114,.2);
-  padding: 35px;
-  margin-top: 30px;
+  border: 1px solid var(--line);
 }
-
+.contact-panel small {
+  display: block;
+  color: var(--green);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
 .contact-panel a {
+  display: inline-block;
   color: var(--light);
-  font-size: clamp(17px, 3vw, 23px);
+  font-size: clamp(16px, 2.5vw, 21px);
   font-weight: bold;
   overflow-wrap: anywhere;
   border-bottom: 1px solid var(--green);
+  padding-bottom: 5px;
 }
-
-.cta { text-align: center; }
-
+.cta {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center, rgba(100,130,80,.12), transparent 65%),
+    #101710;
+}
 .cta p {
-  max-width: 650px;
-  margin: 0 auto 25px;
+  max-width: 620px;
+  margin: 0 auto 28px;
   color: var(--muted);
 }
-
 .button {
   display: inline-block;
-  padding: 13px 25px;
+  padding: 14px 27px;
   background: var(--green);
   color: #101510;
+  font-size: 10px;
   font-weight: bold;
-  font-size: 12px;
   letter-spacing: 1.5px;
+  transition: background .2s;
 }
-
-.button:hover { background: var(--light); }
-
-/* STUDIO FOOTER */
-
+.button:hover {
+  background: var(--light);
+}
+/* FOOTER */
 footer {
   padding: 65px 8% 25px;
   background: #080c09;
-  border-top: 1px solid rgba(142,170,114,.2);
+  border-top: 1px solid var(--line);
   color: #a2aa9d;
 }
-
 .footer-main {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1.2fr;
   gap: 55px;
   padding-bottom: 45px;
 }
-
 .footer-brand h3 {
   color: var(--light);
   font-size: 19px;
   letter-spacing: 2px;
   margin: 0 0 15px;
 }
-
 .footer-brand p {
   max-width: 340px;
   color: #899187;
   font-size: 13px;
   line-height: 1.8;
 }
-
 .footer-heading {
   color: var(--light);
   font-size: 11px;
@@ -283,22 +376,20 @@ footer {
   font-weight: bold;
   margin: 4px 0 18px;
 }
-
 .footer-links {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-
 .footer-links a {
   width: fit-content;
   color: #a2aa9d;
   font-size: 13px;
   transition: color .2s;
 }
-
-.footer-links a:hover { color: var(--light); }
-
+.footer-links a:hover {
+  color: var(--light);
+}
 .footer-bottom {
   border-top: 1px solid rgba(142,170,114,.15);
   padding-top: 20px;
@@ -311,45 +402,64 @@ footer {
   font-size: 10px;
   letter-spacing: 1px;
 }
-
 .footer-tagline {
   color: #899187;
   letter-spacing: 2px;
 }
-
 @media(max-width: 800px) {
   header {
     align-items: flex-start;
     flex-direction: column;
   }
-
   nav { gap: 12px 17px; }
-
-  .info-grid { grid-template-columns: 1fr; }
-  .game-card { grid-template-columns: 1fr; gap: 8px; }
-  .artwork-grid { grid-template-columns: 1fr; }
-
-  section { padding: 60px 7%; }
-  .hero { padding: 80px 7%; }
-
+  section { padding: 65px 7%; }
+  .hero { padding: 85px 7%; }
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  .info-card {
+    padding: 19px 0;
+  }
+  .info-card + .info-card {
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .game-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .game-number {
+    font-size: 35px;
+    margin-bottom: 14px;
+  }
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
   .footer-main {
     grid-template-columns: 1fr 1fr;
     gap: 35px;
   }
-
   .footer-brand {
     grid-column: 1 / -1;
   }
 }
-
 @media(max-width: 480px) {
+  h1 { letter-spacing: -3px; }
+  .hero-meta { gap: 18px; }
+  .artwork-grid {
+    grid-template-columns: 1fr;
+  }
+  .artwork.wide {
+    grid-column: auto;
+  }
+  .contact-panel { padding: 23px; }
   .footer-main {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-
   .footer-brand { grid-column: auto; }
-
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
@@ -357,12 +467,9 @@ footer {
 }
 </style>
 </head>
-
 <body>
-
 <header>
   <a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
-
   <nav>
     <a href="index.html">HOME</a>
     <a href="index.html#games">GAMES</a>
@@ -372,65 +479,68 @@ footer {
     <a class="active" href="press-kit.html">PRESS KIT</a>
   </nav>
 </header>
-
 <main>
-
   <section class="hero">
     <div class="hero-content">
-      <div class="eyebrow">MEDIA & PRESS RESOURCES</div>
+      <div class="eyebrow">WITHERBLOOM STUDIOS / MEDIA RESOURCES</div>
       <h1>PRESS KIT</h1>
       <p>
-        Official studio information, project descriptions,
-        available artwork, and contact details for press,
-        media, creators, and industry professionals.
+        Studio information, project descriptions, official artwork,
+        and media contact details for journalists, creators,
+        partners, and industry professionals.
       </p>
+      <div class="hero-meta">
+        <span><strong>STUDIO</strong>Witherbloom Studios</span>
+        <span><strong>PORTFOLIO</strong>Three Original Projects</span>
+        <span><strong>MEDIA</strong>Press & Business Inquiries</span>
+      </div>
     </div>
   </section>
-
   <section>
-    <div class="section-label">STUDIO PROFILE</div>
-    <h2 class="section-title">Witherbloom Studios.</h2>
-    <p class="intro">
-      Witherbloom Studios is an independent game development studio
-      creating original interactive experiences across a variety
-      of genres. Its projects explore distinctive worlds, imaginative
-      concepts, and different approaches to gameplay.
-    </p>
-
+    <div class="section-heading">
+      <div class="section-label">01 / STUDIO PROFILE</div>
+      <h2 class="section-title">Independent by design.</h2>
+      <p class="intro">
+        Witherbloom Studios is an independent game development studio
+        creating original interactive experiences across a variety
+        of genres. Its projects explore distinctive worlds, imaginative
+        concepts, and different approaches to gameplay.
+      </p>
+    </div>
     <div class="info-grid">
-
       <div class="info-card">
         <small>STUDIO</small>
         <strong>Witherbloom Studios</strong>
       </div>
-
       <div class="info-card">
         <small>INDUSTRY</small>
         <strong>Video Game Development</strong>
       </div>
-
       <div class="info-card">
         <small>PORTFOLIO</small>
         <strong>Original Game Projects</strong>
       </div>
-
     </div>
   </section>
-
   <section class="highlight">
-    <div class="section-label">GAME PORTFOLIO</div>
-    <h2 class="section-title">Projects in Development.</h2>
-
+    <div class="section-heading">
+      <div class="section-label">02 / GAME PORTFOLIO</div>
+      <h2 class="section-title">Three worlds. Three directions.</h2>
+      <p class="intro">
+        Each project takes a different creative path, from rural
+        survival horror to experimental science fiction and
+        competitive farmyard sports.
+      </p>
+    </div>
     <div class="game-list">
-
       <article class="game-card">
         <div>
-          <small>PROJECT 001 · SURVIVAL HORROR</small>
+          <span class="game-number">001</span>
+          <small>SURVIVAL HORROR</small>
           <h3>EXIT 13</h3>
-          <p>Ravenwood Valley has a way of keeping people around.</p>
+          <p class="game-tagline">Ravenwood Valley has a way of keeping people around.</p>
         </div>
-
-        <div>
+        <div class="game-description">
           <p>
             Exit 13 is a survival horror game set in an isolated rural
             valley. After taking a job at a local convenience store,
@@ -439,19 +549,18 @@ footer {
             dangerous journeys home turn an ordinary workday into
             something far more sinister.
           </p>
-          <p><strong>Status:</strong> In Development</p>
-          <a class="game-link" href="exit-13.html">PROJECT PAGE →</a>
+          <span class="status">In Development</span><br>
+          <a class="game-link" href="exit-13.html">VIEW PROJECT PAGE →</a>
         </div>
       </article>
-
       <article class="game-card">
         <div>
-          <small>PROJECT 002 · SCI-FI ACTION HORROR</small>
+          <span class="game-number">002</span>
+          <small>SCI-FI ACTION HORROR</small>
           <h3>GENESIS PROTOCOL</h3>
-          <p>Created in secret. Designed to survive.</p>
+          <p class="game-tagline">Created in secret. Designed to survive.</p>
         </div>
-
-        <div>
+        <div class="game-description">
           <p>
             Genesis Protocol follows a hybrid superhuman created inside
             an underground research facility conducting forbidden
@@ -459,19 +568,18 @@ footer {
             experiment as it fights to escape, facing guards, scientists,
             and other creatures born from the facility's research.
           </p>
-          <p><strong>Status:</strong> In Development</p>
-          <a class="game-link" href="genesis-protocol.html">PROJECT PAGE →</a>
+          <span class="status">In Development</span><br>
+          <a class="game-link" href="genesis-protocol.html">VIEW PROJECT PAGE →</a>
         </div>
       </article>
-
       <article class="game-card">
         <div>
-          <small>PROJECT 003 · FARM SPORTS</small>
+          <span class="game-number">003</span>
+          <small>FARM SPORTS</small>
           <h3>CHICK BALL</h3>
-          <p>Big hits. Little chicks. Farmyard competition.</p>
+          <p class="game-tagline">Big hits. Little chicks. Farmyard competition.</p>
         </div>
-
-        <div>
+        <div class="game-description">
           <p>
             Chick Ball is a competitive farm-inspired sports game
             with the feel of backyard baseball and kickball. Players
@@ -479,78 +587,73 @@ footer {
             teammates, earn points through home runs, and use special
             ability eggs to add another dimension to the match.
           </p>
-          <p><strong>Status:</strong> In Development</p>
-          <a class="game-link" href="chick-ball.html">PROJECT PAGE →</a>
+          <span class="status">In Development</span><br>
+          <a class="game-link" href="chick-ball.html">VIEW PROJECT PAGE →</a>
         </div>
       </article>
-
     </div>
   </section>
-
   <section>
-    <div class="section-label">AVAILABLE MEDIA</div>
-    <h2 class="section-title">Studio Artwork.</h2>
-    <p class="intro">
-      The following artwork is currently featured on the
-      Witherbloom Studios website.
-    </p>
-
+    <div class="section-heading">
+      <div class="section-label">03 / AVAILABLE MEDIA</div>
+      <h2 class="section-title">Official studio artwork.</h2>
+      <p class="intro">
+        A selection of artwork currently featured across the
+        Witherbloom Studios website.
+      </p>
+    </div>
     <div class="artwork-grid">
-
       <div class="artwork">
         <img src="E8F64D77-7DED-4490-B2E3-26435452F7D7.png"
              alt="Witherbloom Studios lotus artwork">
-        <p>Witherbloom Studios · Main Website Artwork</p>
+        <p>WITHERBLOOM STUDIOS / MAIN WEBSITE ARTWORK</p>
       </div>
-
       <div class="artwork">
         <img src="267E686C-5FA5-4943-9802-4F81BD138C5B.png"
              alt="Witherbloom Studios identity artwork">
-        <p>Witherbloom Studios · Studio Identity Artwork</p>
+        <p>WITHERBLOOM STUDIOS / STUDIO IDENTITY ARTWORK</p>
       </div>
-
-      <div class="artwork">
+      <div class="artwork wide">
         <img src="A4D191F7-B72D-42C4-B4E3-C29616498119.png"
              alt="Genesis Protocol concept artwork">
-        <p>Genesis Protocol · Concept Artwork</p>
+        <p>GENESIS PROTOCOL / CONCEPT ARTWORK</p>
       </div>
-
     </div>
-  </section>
-
-  <section class="highlight">
-    <div class="section-label">MEDIA CONTACT</div>
-    <h2 class="section-title">Press & Business Inquiries.</h2>
-    <p class="intro">
-      For interviews, media coverage, creator inquiries,
-      collaboration opportunities, or additional studio information,
-      please contact Witherbloom Studios directly.
+    <p class="media-note">
+      For additional media assets or artwork inquiries, contact the studio directly.
     </p>
-
-    <div class="contact-panel">
-      <p>OFFICIAL STUDIO CONTACT</p>
-      <a href="mailto:witherbloomstudios@gmail.com">
-        witherbloomstudios@gmail.com
-      </a>
+  </section>
+  <section class="highlight">
+    <div class="section-label">04 / MEDIA CONTACT</div>
+    <div class="contact-layout">
+      <div>
+        <h2 class="section-title">Press & business inquiries.</h2>
+        <p class="contact-copy">
+          For interviews, media coverage, creator inquiries,
+          collaboration opportunities, or additional studio
+          information, please contact Witherbloom Studios directly.
+        </p>
+      </div>
+      <div class="contact-panel">
+        <small>OFFICIAL STUDIO CONTACT</small>
+        <a href="mailto:witherbloomstudios@gmail.com">
+          witherbloomstudios@gmail.com
+        </a>
+      </div>
     </div>
   </section>
-
   <section class="cta">
     <div class="section-label">WITHERBLOOM STUDIOS</div>
-    <h2 class="section-title">Explore Our Worlds.</h2>
+    <h2 class="section-title">Explore our worlds.</h2>
     <p>
       Discover our current projects and follow the studio
       as development continues.
     </p>
     <a class="button" href="index.html#games">EXPLORE OUR GAMES</a>
   </section>
-
 </main>
-
 <footer>
-
   <div class="footer-main">
-
     <div class="footer-brand">
       <h3>WITHERBLOOM STUDIOS</h3>
       <p>
@@ -559,7 +662,6 @@ footer {
         that stay with players long after they leave.
       </p>
     </div>
-
     <div>
       <div class="footer-heading">EXPLORE</div>
       <div class="footer-links">
@@ -570,7 +672,6 @@ footer {
         <a href="about.html">About the Studio</a>
       </div>
     </div>
-
     <div>
       <div class="footer-heading">GET IN TOUCH</div>
       <div class="footer-links">
@@ -580,15 +681,11 @@ footer {
         <a href="contact.html">Contact the Studio</a>
       </div>
     </div>
-
   </div>
-
   <div class="footer-bottom">
     <div>© 2026 WITHERBLOOM STUDIOS. ALL RIGHTS RESERVED.</div>
     <div class="footer-tagline">INDEPENDENT GAMES. UNFORGETTABLE WORLDS.</div>
   </div>
-
 </footer>
-
 </body>
 </html>
