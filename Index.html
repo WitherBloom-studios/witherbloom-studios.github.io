@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Witherbloom Studios | We Create Worlds</title>
+<meta name="description" content="Witherbloom Studios creates immersive worlds, unforgettable stories, and games that stay with you.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --green:#a0bd83;
+  --deep:#08100c;
+  --panel:#101a13;
+  --muted:#a0a99e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:#f1f1e9;font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#080e0a;border-bottom:1px solid #263629;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{font-family:Cinzel,serif;color:var(--green);font-size:35px}
+.brand-name{font-family:Cinzel,serif;font-size:14px;letter-spacing:3px}
+.brand-name small{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:5px;color:var(--green);margin-top:5px}
+nav{display:flex;gap:28px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c2c9bf}
+nav a:hover{color:var(--green)}
+.hero{min-height:650px;display:flex;align-items:center;padding:90px 9%;position:relative;background:linear-gradient(90deg,rgba(4,10,7,.96),rgba(4,10,7,.65) 48%,rgba(4,10,7,.18)),linear-gradient(0deg,#08100c 0%,transparent 35%),url('E8F64D77-7DED-4490-B2E3-26435452F7D7.png') center/cover}
+.hero-content{max-width:650px}
+.eyebrow{color:var(--green);font-size:11px;letter-spacing:5px;text-transform:uppercase;margin-bottom:25px}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:500}
+h1{font-size:clamp(38px,6vw,76px);line-height:1.12;margin:0 0 25px}
+h1 span{color:var(--green)}
+.hero p{color:#c2c9bf;line-height:1.9;max-width:480px;font-size:14px}
+.cta{display:inline-block;margin-top:25px;padding:16px 27px;border:1px solid var(--green);color:var(--green);font-size:11px;letter-spacing:3px;text-transform:uppercase;transition:.2s}
+.cta:hover{background:var(--green);color:#08100c}
+section{padding:85px 8%}
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading h2{font-size:32px;margin:0 0 12px}
+.section-heading p{color:var(--muted);font-size:13px;letter-spacing:1px}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.game{min-height:280px;background:linear-gradient(145deg,#1c2b20,#0c130e);border:1px solid #29392b;padding:25px;display:flex;flex-direction:column;justify-content:flex-end;transition:.25s}
+.game:hover{transform:translateY(-6px);border-color:var(--green)}
+.game .number{color:var(--green);font-size:11px;letter-spacing:3px}
+.game h3{font-size:22px;margin:12px 0}
+.game p{font-size:12px;line-height:1.7;color:#aeb9ad}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:0}
+.info-panel{background:var(--panel);border:1px solid #263629;padding:38px}
+.info-panel h2{font-size:25px;margin-top:0}
+.info-panel p{font-size:13px;color:#b2bdb0;line-height:1.9}
+.info-panel .eyebrow{margin-bottom:15px}
+footer{padding:40px 8%;border-top:1px solid #263629;text-align:center;background:#070c08}
+footer .brand{justify-content:center}
+footer p{font-size:10px;color:#899487;letter-spacing:3px;margin-top:25px}
+footer .copyright{font-size:10px;letter-spacing:1px;color:#647064;margin-top:20px}
+@media(max-width:850px){
+ header{padding:0 5%;height:auto;min-height:75px;flex-wrap:wrap;gap:12px;padding-top:12px;padding-bottom:12px}
+ nav{width:100%;justify-content:center;gap:17px;font-size:9px;flex-wrap:wrap}
+ .hero{min-height:570px;padding:75px 7%;background-position:center}
+ .games{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:540px){
+ .brand-name{font-size:12px}
+ .hero{min-height:540px}
+ section{padding:65px 6%}
+ .games{grid-template-columns:1fr}
+ .game{min-height:210px}
+ .info-grid{grid-template-columns:1fr;padding-top:0}
+ .info-panel{padding:27px}
+}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#">
+  <span class="brand-mark">W</span>
+  <span class="brand-name">WITHERBLOOM<small>STUDIOS</small></span>
+ </a>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#games">Games</a>
+  <a href="#about">About</a>
+  <a href="#news">News</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">Independent Game Development Studio</div>
+  <h1>WE CREATE WORLDS.<br><span>YOU SURVIVE THEM.</span></h1>
+  <p>Worlds waiting to be discovered. Stories waiting to unfold. Experiences designed to stay with you long after the screen goes dark.</p>
+  <a class="cta" href="#games">Explore Our Games</a>
+ </div>
+</section>
+
+<section id="games">
+ <div class="section-heading">
+  <div class="eyebrow">Our Projects</div>
+  <h2>Worlds in Development</h2>
+  <p>Every world has a story. Not every story has an escape.</p>
+ </div>
+ <div class="games">
+  <a class="game" href="#about">
+   <span class="number">PROJECT 001</span>
+   <h3>EXIT 13</h3>
+   <p>A quiet valley. A strange town. A shift you may never finish.</p>
+  </a>
+  <a class="game" href="#about">
+   <span class="number">PROJECT 002</span>
+   <h3>CHICK BALL</h3>
+   <p>A farmyard competition where the little things make a big difference.</p>
+  </a>
+  <a class="game" href="#about">
+   <span class="number">PROJECT 003</span>
+   <h3>GENESIS PROTOCOL</h3>
+   <p>A new world. Unknown possibilities. A story waiting to be uncovered.</p>
+  </a>
+  <a class="game" href="#news">
+   <span class="number">MORE TO COME</span>
+   <h3>AND MORE</h3>
+   <p>Our worlds are growing. This is only the beginning.</p>
+  </a>
+ </div>
+</section>
+
+<section class="info-grid">
+ <div class="info-panel" id="about">
+  <div class="eyebrow">Who We Are</div>
+  <h2>Witherbloom Studios</h2>
+  <p>We are an independent game development studio focused on creating immersive worlds, memorable experiences, and stories that blur the line between familiar and unknown.</p>
+  <p>From unsettling horror to unexpected adventures, every project begins with an idea worth exploring.</p>
+ </div>
+ <div class="info-panel" id="news">
+  <div class="eyebrow">Studio Updates</div>
+  <h2>Latest News</h2>
+  <p>Our worlds are taking shape. Follow the development of our games as we build, experiment, and bring new experiences to life.</p>
+  <p>More announcements and development updates coming soon.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="brand">
+  <span class="brand-mark">W</span>
+  <span class="brand-name">WITHERBLOOM<small>STUDIOS</small></span>
+ </div>
+ <p>DREAM &bull; DEVELOP &bull; SURVIVE</p>
+ <div class="copyright">© 2026 Witherbloom Studios. All rights reserved.</div>
+</footer>
+</body>
+</html>
