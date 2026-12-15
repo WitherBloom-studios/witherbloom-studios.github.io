@@ -178,7 +178,7 @@ nav a:hover{color:var(--green-bright)}
 .featured-content{
  position:relative;
  z-index:1;
- max-width:740px;
+ max-width:850px;
 }
 
 .eyebrow{
@@ -213,11 +213,64 @@ nav a:hover{color:var(--green-bright)}
  line-height:2;
 }
 
+/* FEATURED TRAILER */
+
+.trailer-heading{
+ margin:38px 0 15px;
+ color:#c5d8bc;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+
+.featured-trailer{
+ width:100%;
+ overflow:hidden;
+ border:1px solid #536b50;
+ background:#050805;
+ box-shadow:0 15px 40px #00000035;
+}
+
+.featured-trailer video{
+ display:block;
+ width:100%;
+ aspect-ratio:16/9;
+ object-fit:contain;
+ background:#050805;
+}
+
+.trailer-caption{
+ margin:12px 0 0;
+ color:#829581;
+ font-size:10px;
+ letter-spacing:1.5px;
+}
+
+.alpha-disclaimer{
+ max-width:740px;
+ margin:18px 0 0;
+ padding:15px 18px;
+ border-left:2px solid #8b9d67;
+ background:#111b12;
+ color:#aebbaa;
+ font-size:12px;
+ line-height:1.9;
+}
+
+.alpha-disclaimer strong{
+ display:block;
+ margin-bottom:5px;
+ color:#d2dcbf;
+ font-size:9px;
+ letter-spacing:2px;
+}
+
 .featured-meta{
  display:flex;
  align-items:center;
- gap:17px;
+ gap:12px;
  flex-wrap:wrap;
+ margin-top:27px;
 }
 
 .featured-status{
@@ -228,6 +281,12 @@ nav a:hover{color:var(--green-bright)}
  font-size:9px;
  font-weight:bold;
  letter-spacing:2px;
+}
+
+.alpha-status{
+ border-color:#817b4b;
+ color:#d7cc91;
+ background:#302e1b;
 }
 
 .featured-button{
@@ -288,9 +347,7 @@ section{
 
 /* GAME COLLECTION */
 
-.game-intro{
- margin-bottom:37px;
-}
+.game-intro{margin-bottom:37px}
 
 .game-grid{
  display:grid;
@@ -311,9 +368,7 @@ section{
  transition:transform .25s,border-color .25s;
 }
 
-.game-card:hover{
- transform:translateY(-5px);
-}
+.game-card:hover{transform:translateY(-5px)}
 
 .game-card-content{position:relative;z-index:1}
 
@@ -529,9 +584,7 @@ footer{
 }
 
 .footer-links a:hover,
-.footer-contact a:hover{
- color:#c5dfb9;
-}
+.footer-contact a:hover{color:#c5dfb9}
 
 .footer-contact p{
  margin:0 0 12px;
@@ -608,6 +661,10 @@ footer{
  .featured h2{font-size:62px}
  .featured-subtitle{font-size:9px;letter-spacing:2px}
  .featured-description{font-size:13px}
+ .trailer-heading{font-size:9px;letter-spacing:2px}
+ .trailer-caption{font-size:9px;line-height:1.7}
+ .alpha-disclaimer{font-size:11px;padding:13px 14px}
+ .featured-status{font-size:8px;letter-spacing:1.5px}
 
  section{padding:65px 7%}
 
@@ -635,10 +692,7 @@ footer{
 
  .footer-brand-column{grid-column:1/-1}
 
- .footer-bottom{
-  padding:20px 7%;
- }
-
+ .footer-bottom{padding:20px 7%}
  .footer-bottom p{width:100%}
 }
 
@@ -689,8 +743,25 @@ A quiet valley. An ordinary job. A road that should lead home.
 In Exit 13, your new life in a small rural town takes a terrifying turn when a tunnel collapses, cutting off your only way out. Work your shifts at the local convenience store, navigate the strange encounters around town, and discover what waits beyond the familiar roads after dark.
 </p>
 
+<div class="trailer-heading">OFFICIAL GAMEPLAY TRAILER</div>
+
+<div class="featured-trailer">
+<video controls preload="metadata" playsinline>
+<source src="Exit13_Trailer_small.mp4" type="video/mp4">
+Your browser does not support HTML5 video.
+</video>
+</div>
+
+<p class="trailer-caption">EXIT 13 · OFFICIAL TRAILER · WITHERBLOOM STUDIOS</p>
+
+<div class="alpha-disclaimer">
+<strong>EARLY DEVELOPMENT NOTICE</strong>
+This footage showcases a very early alpha build of Exit 13. Visuals, gameplay, features, and performance are actively being developed and are subject to change as development continues.
+</div>
+
 <div class="featured-meta">
 <span class="featured-status">IN DEVELOPMENT</span>
+<span class="featured-status alpha-status">VERY EARLY ALPHA BUILD</span>
 </div>
 
 <a class="featured-button" href="exit-13.html">DISCOVER EXIT 13 <span>→</span></a>
