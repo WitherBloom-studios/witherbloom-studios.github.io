@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact | Witherbloom Studios</title>
-<meta name="description" content="Contact Witherbloom Studios for general inquiries, game feedback, press, and business opportunities.">
+<meta name="description" content="Contact Witherbloom Studios for general inquiries, game feedback, press, business opportunities, and playtesting.">
 
 <style>
 :root {
@@ -292,6 +292,64 @@ section { padding: 85px 8%; }
   font-size: 13px;
 }
 
+/* PLAYTEST */
+
+.playtest-section {
+  background: #141c15;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.playtest-panel {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 35px;
+  align-items: center;
+  padding: 42px;
+  margin-top: 35px;
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(117,148,96,.13), transparent 48%),
+    var(--surface);
+  border: 1px solid var(--line);
+}
+
+.playtest-panel h3 {
+  margin: 12px 0;
+  color: var(--pale);
+  font-size: clamp(25px, 4vw, 35px);
+  line-height: 1.2;
+}
+
+.playtest-panel p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.playtest-status {
+  padding: 25px;
+  border-left: 1px solid var(--line);
+}
+
+.playtest-status span {
+  display: block;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.playtest-status strong {
+  display: block;
+  margin: 10px 0;
+  color: var(--pale);
+  font-size: 21px;
+}
+
+.playtest-status p {
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
 /* CTA */
 
 .cta {
@@ -318,6 +376,22 @@ section { padding: 85px 8%; }
 }
 
 .button:hover { background: var(--pale); }
+
+.button-outline {
+  display: inline-block;
+  padding: 13px 23px;
+  border: 1px solid var(--green);
+  color: var(--pale);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  transition: background .2s, color .2s;
+}
+
+.button-outline:hover {
+  background: var(--green);
+  color: #101510;
+}
 
 /* FOOTER */
 
@@ -412,12 +486,19 @@ footer {
   nav { gap: 12px 17px; }
 
   .contact-layout,
-  .guidance {
+  .guidance,
+  .playtest-panel {
     grid-template-columns: 1fr;
     gap: 20px;
   }
 
   .guidance { gap: 25px; }
+
+  .playtest-status {
+    padding: 22px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 
   section { padding: 70px 7%; }
   .hero { padding: 85px 7%; }
@@ -436,6 +517,7 @@ footer {
   .inquiry-grid { grid-template-columns: 1fr; }
 
   .contact-card { padding: 27px; }
+  .playtest-panel { padding: 27px; }
 
   .footer-main { grid-template-columns: 1fr; }
   .footer-brand-column { grid-column: auto; }
@@ -458,6 +540,7 @@ footer {
     <a href="index.html#games">GAMES</a>
     <a href="about.html">ABOUT</a>
     <a href="news.html">NEWS</a>
+    <a href="playtest.html">PLAYTEST</a>
     <a class="active" href="contact.html">CONTACT</a>
     <a href="press-kit.html">PRESS KIT</a>
   </nav>
@@ -573,6 +656,40 @@ footer {
     </div>
   </section>
 
+  <section class="playtest-section">
+    <div class="section-label">HELP SHAPE OUR GAMES</div>
+    <h2 class="section-title">Become a Playtester.</h2>
+    <p class="intro">
+      Playtesting gives players an opportunity to experience our games
+      during development, report bugs, share feedback, and help us
+      improve the experience before release.
+    </p>
+
+    <div class="playtest-panel">
+      <div>
+        <div class="section-label">CURRENTLY ACCEPTING APPLICATIONS</div>
+        <h3>Exit 13 Needs Your Feedback.</h3>
+        <p>
+          We're currently welcoming playtest applications for Exit 13.
+          Explore the game, report issues, and share your experience
+          to help us make Ravenwood Valley a better place to get lost.
+        </p>
+        <a class="button" href="playtest.html">EXPLORE PLAYTESTING</a>
+      </div>
+
+      <div class="playtest-status">
+        <span>CURRENT PLAYTEST AVAILABILITY</span>
+        <strong>Exit 13</strong>
+        <p>
+          Applications are currently open for Exit 13 only.
+          Future playtesting opportunities for Genesis Protocol
+          and Chick Ball will be announced when available.
+        </p>
+        <a class="button-outline" href="playtest.html">VIEW DETAILS & APPLY</a>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="guidance">
 
@@ -642,6 +759,7 @@ footer {
         <a href="genesis-protocol.html">Genesis Protocol</a>
         <a href="chick-ball.html">Chick Ball</a>
         <a href="about.html">About the Studio</a>
+        <a href="playtest.html">Playtesting</a>
       </div>
     </div>
 
