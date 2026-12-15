@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -341,6 +342,38 @@ section { padding: 90px 8%; }
   transition: background .2s;
 }
 .button:hover { background: #ebcb8b; }
+
+/* PLAYTEST NOTICE */
+.playtest-notice {
+  max-width: 760px;
+  margin: 35px auto 0;
+  padding: 25px 28px;
+  text-align: left;
+  background: #292d20;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+}
+.playtest-notice h3 {
+  margin: 0 0 9px;
+  color: var(--cream);
+  font-size: 20px;
+}
+.playtest-notice p {
+  margin: 0 0 17px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.playtest-notice a {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+.playtest-notice a:hover {
+  color: #ebcb8b;
+}
+
 /* FOOTER */
 footer {
   padding: 55px 8% 25px;
@@ -448,11 +481,12 @@ footer {
 <body>
 <header>
   <a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
-  <nav>
+  <nav aria-label="Main navigation">
     <a href="index.html">HOME</a>
     <a href="index.html#games">GAMES</a>
     <a href="about.html">ABOUT</a>
     <a href="news.html">NEWS</a>
+    <a href="playtest.html">PLAYTEST</a>
     <a href="contact.html">CONTACT</a>
     <a href="press-kit.html">PRESS KIT</a>
   </nav>
@@ -482,13 +516,13 @@ footer {
           to play, step onto the field, and get ready to compete.
         </p>
       </div>
-  <div class="opening-note">
-    <strong>YOUR CHICK. YOUR GAME.</strong>
-    You choose your player. Your AI teammates are randomly assigned,
-    giving every match a different lineup and a new combination
-    of players on the field.
-  </div>
-</div>
+      <div class="opening-note">
+        <strong>YOUR CHICK. YOUR GAME.</strong>
+        You choose your player. Your AI teammates are randomly assigned,
+        giving every match a different lineup and a new combination
+        of players on the field.
+      </div>
+    </div>
   </section>
   <section class="field-section">
     <div class="field-layout">
@@ -505,13 +539,13 @@ footer {
           than just showing up to the farm.
         </p>
       </div>
-  <div class="field-art">
-    <div class="field-art-content">
-      <strong>OUT OF<br>THE PARK.</strong>
-      <span>EVERY RUN COUNTS</span>
+      <div class="field-art">
+        <div class="field-art-content">
+          <strong>OUT OF<br>THE PARK.</strong>
+          <span>EVERY RUN COUNTS</span>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
   </section>
   <section>
     <div class="section-label">BUILT FOR THE GAME</div>
@@ -520,34 +554,34 @@ footer {
       Choose your player, discover the ability system, and put points
       on the board. The field is yours to play.
     </p>
-<div class="grid">
-  <article class="card">
-    <div class="card-number">01 / YOUR PLAYER</div>
-    <h3>Choose Your Chick</h3>
-    <p>
-      Select the chick you want to take into the game. Your AI
-      teammates are randomly assigned, so your lineup can change
-      from match to match.
-    </p>
-  </article>
-  <article class="card">
-    <div class="card-number">02 / THE ABILITY SYSTEM</div>
-    <h3>Visit the Egg Nest</h3>
-    <p>
-      Access the in-game Egg Nest shop and explore special eggs
-      connected to abilities. There is more to the game than
-      simply swinging for the fence.
-    </p>
-  </article>
-  <article class="card">
-    <div class="card-number">03 / THE SCOREBOARD</div>
-    <h3>Play to Win</h3>
-    <p>
-      Earn points by hitting home runs beyond the fence and
-      compete against the opposing team for the final victory.
-    </p>
-  </article>
-</div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-number">01 / YOUR PLAYER</div>
+        <h3>Choose Your Chick</h3>
+        <p>
+          Select the chick you want to take into the game. Your AI
+          teammates are randomly assigned, so your lineup can change
+          from match to match.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-number">02 / THE ABILITY SYSTEM</div>
+        <h3>Visit the Egg Nest</h3>
+        <p>
+          Access the in-game Egg Nest shop and explore special eggs
+          connected to abilities. There is more to the game than
+          simply swinging for the fence.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-number">03 / THE SCOREBOARD</div>
+        <h3>Play to Win</h3>
+        <p>
+          Earn points by hitting home runs beyond the fence and
+          compete against the opposing team for the final victory.
+        </p>
+      </article>
+    </div>
   </section>
   <section class="nest-section">
     <div class="nest-layout">
@@ -557,50 +591,50 @@ footer {
           <span>MORE THAN MEETS THE SHELL</span>
         </div>
       </div>
-  <div class="nest-copy">
-    <div class="section-label">SPECIAL ABILITIES</div>
-    <h2 class="section-title">There's Something in the Egg.</h2>
-    <p>
-      The Egg Nest is Chick Ball's in-game shop. Players can open
-      the menu during a match and explore special eggs tied to
-      abilities.
-    </p>
-    <p>
-      It adds another layer to the competition, giving the game
-      an identity beyond a traditional backyard ball game.
-    </p>
-  </div>
-</div>
+      <div class="nest-copy">
+        <div class="section-label">SPECIAL ABILITIES</div>
+        <h2 class="section-title">There's Something in the Egg.</h2>
+        <p>
+          The Egg Nest is Chick Ball's in-game shop. Players can open
+          the menu during a match and explore special eggs tied to
+          abilities.
+        </p>
+        <p>
+          It adds another layer to the competition, giving the game
+          an identity beyond a traditional backyard ball game.
+        </p>
+      </div>
+    </div>
   </section>
   <section>
     <div class="section-label">PROJECT DETAILS</div>
     <h2 class="section-title">The Details.</h2>
-<div class="project-info">
-  <div class="info-box">
-    <small>GENRE</small>
-    <strong>Farm Sports / Competitive</strong>
-  </div>
-  <div class="info-box">
-    <small>PLATFORM</small>
-    <strong>PC</strong>
-  </div>
-  <div class="info-box">
-    <small>DEVELOPER</small>
-    <strong>Witherbloom Studios</strong>
-  </div>
-  <div class="info-box">
-    <small>PROJECT NUMBER</small>
-    <strong>003</strong>
-  </div>
-  <div class="info-box">
-    <small>DEVELOPMENT</small>
-    <strong>In Development</strong>
-  </div>
-  <div class="info-box">
-    <small>MULTIPLAYER</small>
-    <strong>Planned for Future Development</strong>
-  </div>
-</div>
+    <div class="project-info">
+      <div class="info-box">
+        <small>GENRE</small>
+        <strong>Farm Sports / Competitive</strong>
+      </div>
+      <div class="info-box">
+        <small>PLATFORM</small>
+        <strong>PC</strong>
+      </div>
+      <div class="info-box">
+        <small>DEVELOPER</small>
+        <strong>Witherbloom Studios</strong>
+      </div>
+      <div class="info-box">
+        <small>PROJECT NUMBER</small>
+        <strong>003</strong>
+      </div>
+      <div class="info-box">
+        <small>DEVELOPMENT</small>
+        <strong>In Development</strong>
+      </div>
+      <div class="info-box">
+        <small>MULTIPLAYER</small>
+        <strong>Planned for Future Development</strong>
+      </div>
+    </div>
   </section>
   <section class="cta">
     <div class="section-label">SEE WHAT'S NEXT</div>
@@ -610,37 +644,49 @@ footer {
       for future updates, project announcements, and news from the farm.
     </p>
     <a class="button" href="news.html">STUDIO UPDATES</a>
+
+    <div class="playtest-notice">
+      <h3>FUTURE PLAYTESTING</h3>
+      <p>
+        Chick Ball is not currently accepting playtesters. We plan to
+        expand playtesting opportunities to more Witherbloom Studios
+        games as development progresses. Exit 13 is currently the only
+        project available for playtesting.
+      </p>
+      <a href="playtest.html">VISIT THE PLAYTESTING PAGE →</a>
+    </div>
   </section>
 </main>
 <footer>
   <div class="footer-main">
-<div class="footer-brand-column">
-  <p class="footer-brand">WITHERBLOOM STUDIOS</p>
-  <p class="footer-description">
-    Independent game development focused on distinctive worlds,
-    immersive experiences, and stories worth exploring.
-  </p>
-</div>
-<div>
-  <h3 class="footer-heading">EXPLORE</h3>
-  <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="exit-13.html">Exit 13</a>
-    <a href="genesis-protocol.html">Genesis Protocol</a>
-    <a href="chick-ball.html">Chick Ball</a>
-    <a href="about.html">About the Studio</a>
-  </div>
-</div>
-<div class="footer-contact">
-  <h3 class="footer-heading">GET IN TOUCH</h3>
-  <p>For press, business, and general inquiries:</p>
-  <a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
-  <div class="footer-links" style="margin-top:18px">
-    <a href="news.html">News &amp; Updates</a>
-    <a href="press-kit.html">Press &amp; Media</a>
-    <a href="contact.html">Contact</a>
-  </div>
-</div>
+    <div class="footer-brand-column">
+      <p class="footer-brand">WITHERBLOOM STUDIOS</p>
+      <p class="footer-description">
+        Independent game development focused on distinctive worlds,
+        immersive experiences, and stories worth exploring.
+      </p>
+    </div>
+    <div>
+      <h3 class="footer-heading">EXPLORE</h3>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="exit-13.html">Exit 13</a>
+        <a href="genesis-protocol.html">Genesis Protocol</a>
+        <a href="chick-ball.html">Chick Ball</a>
+        <a href="about.html">About the Studio</a>
+        <a href="playtest.html">Playtesting</a>
+      </div>
+    </div>
+    <div class="footer-contact">
+      <h3 class="footer-heading">GET IN TOUCH</h3>
+      <p>For press, business, and general inquiries:</p>
+      <a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
+      <div class="footer-links" style="margin-top:18px">
+        <a href="news.html">News &amp; Updates</a>
+        <a href="press-kit.html">Press &amp; Media</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
   </div>
   <div class="footer-bottom">
     <p>© 2026 Witherbloom Studios. All rights reserved.</p>
