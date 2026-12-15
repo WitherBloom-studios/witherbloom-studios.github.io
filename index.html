@@ -545,28 +545,27 @@ section{
 .chick-card p{color:#d0c9a9}
 .chick-card .button{background:#78652d;border-color:#a08b4a}
 
-/* ABOUT */
+/* ABOUT: TEXT-ONLY STUDIO INTRODUCTION */
 
-.about-layout{
- display:grid;
- grid-template-columns:1fr 1fr;
- align-items:center;
- gap:55px;
+#about{
+ padding-top:95px;
+ padding-bottom:100px;
 }
 
-.about-image{
- display:block;
- width:100%;
- max-height:390px;
- object-fit:cover;
- border:1px solid var(--border);
+.about-copy{
+ max-width:760px;
+}
+
+.about-copy .section-heading{
+ margin-bottom:25px;
 }
 
 .about-copy p{
- max-width:520px;
+ max-width:680px;
  color:var(--muted);
  font-size:14px;
  line-height:2;
+ margin:0 0 18px;
 }
 
 .text-link{
@@ -753,26 +752,21 @@ footer{
   gap:14px;
  }
 
- .title-artwork img{
-  max-height:300px;
- }
-
- .gallery-caption{
-  font-size:9px;
- }
+ .title-artwork img{max-height:300px}
+ .gallery-caption{font-size:9px}
 
  section{padding:65px 7%}
+
+ #about{
+  padding-top:75px;
+  padding-bottom:80px;
+ }
+
+ .about-copy p{font-size:13px}
 
  .game-grid{grid-template-columns:1fr;gap:16px}
  .game-card{min-height:350px}
  .chick-card{grid-column:auto}
-
- .about-layout{
-  grid-template-columns:1fr;
-  gap:25px;
- }
-
- .about-image{max-height:280px}
 
  .info-grid{
   grid-template-columns:1fr;
@@ -946,26 +940,24 @@ Step onto the farmyard field. Choose your chick, swing for the fences, and unlea
 </div>
 </section>
 
-<!-- ABOUT -->
+<!-- ABOUT: TEXT ONLY -->
 
 <section id="about">
-<div class="about-layout">
-
-<div>
-<img class="about-image" src="267E686C-5FA5-4943-9802-4F81BD138C5B.png" alt="Witherbloom Studios artwork">
-</div>
-
 <div class="about-copy">
+
 <span class="section-kicker">BEHIND THE WORLDS</span>
+
 <h2 class="section-heading">WHO WE ARE</h2>
+
 <p>
 Witherbloom Studios is an independent game development studio focused on creating immersive experiences, memorable worlds, and games with their own identity.
 </p>
+
 <p>
 From unsettling horror environments to imaginative worlds, every project begins with a distinct idea and a desire to create something worth exploring.
 </p>
+
 <a class="text-link" href="about.html">MEET THE STUDIO <span>→</span></a>
-</div>
 
 </div>
 </section>
