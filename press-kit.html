@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b100c">
 <title>Press Kit | Witherbloom Studios</title>
-<meta name="description" content="Official press kit for Witherbloom Studios, including studio information, game descriptions, artwork, and media contact details.">
+<meta name="description" content="Official Witherbloom Studios press kit featuring studio information, Exit 13, Genesis Protocol, Chick Ball, official artwork, playtesting information, and media contact details.">
+
 <style>
 :root {
   --green: #9aaf7d;
@@ -287,6 +290,60 @@ h2.section-title {
   font-size: 11px;
   margin-top: 20px;
 }
+
+/* PLAYTESTING */
+
+.playtest-section {
+  background: #141c15;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.playtest-panel {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 45px;
+  align-items: center;
+  margin-top: 38px;
+  padding: 38px;
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(120,151,91,.12), transparent 45%),
+    var(--panel);
+  border: 1px solid var(--line);
+}
+.playtest-panel h3 {
+  color: var(--light);
+  font-size: clamp(25px, 4vw, 35px);
+  line-height: 1.2;
+  margin: 13px 0;
+}
+.playtest-panel p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.playtest-status {
+  padding: 25px;
+  border-left: 1px solid var(--line);
+}
+.playtest-status small {
+  display: block;
+  color: var(--green);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+.playtest-status strong {
+  display: block;
+  color: var(--light);
+  font-size: 22px;
+  margin: 12px 0;
+}
+.playtest-status p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* CONTACT */
+
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -344,7 +401,23 @@ h2.section-title {
 .button:hover {
   background: var(--light);
 }
+.button-outline {
+  display: inline-block;
+  padding: 13px 23px;
+  border: 1px solid var(--green);
+  color: var(--light);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  transition: background .2s, color .2s;
+}
+.button-outline:hover {
+  background: var(--green);
+  color: #101510;
+}
+
 /* FOOTER */
+
 footer {
   padding: 65px 8% 25px;
   background: #080c09;
@@ -433,9 +506,15 @@ footer {
     font-size: 35px;
     margin-bottom: 14px;
   }
-  .contact-layout {
+  .contact-layout,
+  .playtest-panel {
     grid-template-columns: 1fr;
     gap: 25px;
+  }
+  .playtest-status {
+    padding: 22px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--line);
   }
   .footer-main {
     grid-template-columns: 1fr 1fr;
@@ -454,7 +533,8 @@ footer {
   .artwork.wide {
     grid-column: auto;
   }
-  .contact-panel { padding: 23px; }
+  .contact-panel,
+  .playtest-panel { padding: 23px; }
   .footer-main {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -467,7 +547,9 @@ footer {
 }
 </style>
 </head>
+
 <body>
+
 <header>
   <a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
   <nav>
@@ -475,27 +557,31 @@ footer {
     <a href="index.html#games">GAMES</a>
     <a href="about.html">ABOUT</a>
     <a href="news.html">NEWS</a>
+    <a href="playtest.html">PLAYTEST</a>
     <a href="contact.html">CONTACT</a>
     <a class="active" href="press-kit.html">PRESS KIT</a>
   </nav>
 </header>
+
 <main>
+
   <section class="hero">
     <div class="hero-content">
       <div class="eyebrow">WITHERBLOOM STUDIOS / MEDIA RESOURCES</div>
       <h1>PRESS KIT</h1>
       <p>
         Studio information, project descriptions, official artwork,
-        and media contact details for journalists, creators,
-        partners, and industry professionals.
+        development information, and media contact details for
+        journalists, creators, partners, and industry professionals.
       </p>
       <div class="hero-meta">
         <span><strong>STUDIO</strong>Witherbloom Studios</span>
         <span><strong>PORTFOLIO</strong>Three Original Projects</span>
-        <span><strong>MEDIA</strong>Press & Business Inquiries</span>
+        <span><strong>PLAYTESTING</strong>Exit 13 Applications Open</span>
       </div>
     </div>
   </section>
+
   <section>
     <div class="section-heading">
       <div class="section-label">01 / STUDIO PROFILE</div>
@@ -506,7 +592,14 @@ footer {
         of genres. Its projects explore distinctive worlds, imaginative
         concepts, and different approaches to gameplay.
       </p>
+      <p class="intro">
+        The studio's portfolio spans atmospheric survival horror,
+        science-fiction action horror, and competitive sports.
+        Each project is developed with its own identity, setting,
+        and creative direction.
+      </p>
     </div>
+
     <div class="info-grid">
       <div class="info-card">
         <small>STUDIO</small>
@@ -518,10 +611,11 @@ footer {
       </div>
       <div class="info-card">
         <small>PORTFOLIO</small>
-        <strong>Original Game Projects</strong>
+        <strong>Three Original Game Projects</strong>
       </div>
     </div>
   </section>
+
   <section class="highlight">
     <div class="section-heading">
       <div class="section-label">02 / GAME PORTFOLIO</div>
@@ -532,7 +626,9 @@ footer {
         competitive farmyard sports.
       </p>
     </div>
+
     <div class="game-list">
+
       <article class="game-card">
         <div>
           <span class="game-number">001</span>
@@ -542,17 +638,26 @@ footer {
         </div>
         <div class="game-description">
           <p>
-            Exit 13 is a survival horror game set in an isolated rural
-            valley. After taking a job at a local convenience store,
-            the player becomes trapped when the only road out is cut off.
-            Strange customers, unsettling encounters, and increasingly
-            dangerous journeys home turn an ordinary workday into
-            something far more sinister.
+            Exit 13 is a story-driven survival horror game set in
+            the isolated Ravenwood Valley. The player arrives in
+            town and takes a job at a rural convenience store.
+            What begins as an ordinary work routine gradually
+            becomes something far more disturbing as strange
+            encounters and dangerous events unfold beyond the
+            store's doors.
           </p>
-          <span class="status">In Development</span><br>
-          <a class="game-link" href="exit-13.html">VIEW PROJECT PAGE →</a>
+          <p>
+            With an unsettling rural atmosphere, mysterious
+            characters, and a world that grows increasingly
+            unpredictable, Exit 13 explores the horror of being
+            trapped somewhere that does not want to let you leave.
+          </p>
+          <span class="status">In Development / Playtest Applications Open</span><br>
+          <a class="game-link" href="exit-13.html">VIEW PROJECT PAGE →</a><br>
+          <a class="game-link" href="playtest.html">PLAYTEST EXIT 13 →</a>
         </div>
       </article>
+
       <article class="game-card">
         <div>
           <span class="game-number">002</span>
@@ -562,37 +667,50 @@ footer {
         </div>
         <div class="game-description">
           <p>
-            Genesis Protocol follows a hybrid superhuman created inside
-            an underground research facility conducting forbidden
-            bioengineering experiments. Players take control of the
-            experiment as it fights to escape, facing guards, scientists,
-            and other creatures born from the facility's research.
+            Genesis Protocol follows a hybrid superhuman created
+            inside an underground research facility conducting
+            forbidden bioengineering experiments. Players take
+            control of the experiment as it fights to escape,
+            facing guards, scientists, and other creatures born
+            from the facility's research.
           </p>
-          <span class="status">In Development</span><br>
+          <p>
+            The project blends science-fiction themes with
+            action-horror encounters and a mysterious research
+            environment.
+          </p>
+          <span class="status">In Development / Future Playtesting</span><br>
           <a class="game-link" href="genesis-protocol.html">VIEW PROJECT PAGE →</a>
         </div>
       </article>
+
       <article class="game-card">
         <div>
           <span class="game-number">003</span>
-          <small>FARM SPORTS</small>
+          <small>COMPETITIVE FARM SPORTS</small>
           <h3>CHICK BALL</h3>
           <p class="game-tagline">Big hits. Little chicks. Farmyard competition.</p>
         </div>
         <div class="game-description">
           <p>
-            Chick Ball is a competitive farm-inspired sports game
-            with the feel of backyard baseball and kickball. Players
-            choose their chick, compete with randomly assigned AI
-            teammates, earn points through home runs, and use special
-            ability eggs to add another dimension to the match.
+            Chick Ball is a PC sports game inspired by backyard
+            baseball and kickball, set in a playful farmyard world.
+            Players choose their chick and take to the field with
+            randomly assigned AI teammates.
           </p>
-          <span class="status">In Development</span><br>
+          <p>
+            Home runs, match victories, and special ability eggs
+            bring an extra layer of competition to the game.
+            Multiplayer is planned as a future development goal.
+          </p>
+          <span class="status">In Development / Future Playtesting</span><br>
           <a class="game-link" href="chick-ball.html">VIEW PROJECT PAGE →</a>
         </div>
       </article>
+
     </div>
   </section>
+
   <section>
     <div class="section-heading">
       <div class="section-label">03 / AVAILABLE MEDIA</div>
@@ -602,29 +720,73 @@ footer {
         Witherbloom Studios website.
       </p>
     </div>
+
     <div class="artwork-grid">
       <div class="artwork">
         <img src="E8F64D77-7DED-4490-B2E3-26435452F7D7.png"
              alt="Witherbloom Studios lotus artwork">
         <p>WITHERBLOOM STUDIOS / MAIN WEBSITE ARTWORK</p>
       </div>
+
       <div class="artwork">
         <img src="267E686C-5FA5-4943-9802-4F81BD138C5B.png"
              alt="Witherbloom Studios identity artwork">
         <p>WITHERBLOOM STUDIOS / STUDIO IDENTITY ARTWORK</p>
       </div>
+
       <div class="artwork wide">
         <img src="A4D191F7-B72D-42C4-B4E3-C29616498119.png"
              alt="Genesis Protocol concept artwork">
         <p>GENESIS PROTOCOL / CONCEPT ARTWORK</p>
       </div>
     </div>
+
     <p class="media-note">
-      For additional media assets or artwork inquiries, contact the studio directly.
+      For additional media assets, artwork, or usage inquiries,
+      contact the studio directly.
     </p>
   </section>
+
+  <section class="playtest-section">
+    <div class="section-heading">
+      <div class="section-label">04 / PLAYTESTING</div>
+      <h2 class="section-title">Help shape what's next.</h2>
+      <p class="intro">
+        Witherbloom Studios welcomes player feedback during
+        development. Playtesting helps identify bugs, evaluate
+        gameplay, and improve the experience before release.
+      </p>
+    </div>
+
+    <div class="playtest-panel">
+      <div>
+        <div class="section-label">CURRENTLY ACCEPTING APPLICATIONS</div>
+        <h3>Exit 13 Playtesting</h3>
+        <p>
+          Exit 13 is currently the only Witherbloom Studios project
+          accepting playtest applications. Players can experience
+          the game during development and provide feedback that
+          helps identify issues and improve the experience.
+        </p>
+        <a class="button" href="playtest.html">VIEW PLAYTEST INFORMATION</a>
+      </div>
+
+      <div class="playtest-status">
+        <small>PLAYTEST AVAILABILITY</small>
+        <strong>Exit 13</strong>
+        <p>
+          Applications are open for Exit 13. Genesis Protocol
+          and Chick Ball are not currently accepting playtesters.
+          Future opportunities will be announced through the
+          studio website.
+        </p>
+        <a class="game-link" href="playtest.html">APPLICATION DETAILS →</a>
+      </div>
+    </div>
+  </section>
+
   <section class="highlight">
-    <div class="section-label">04 / MEDIA CONTACT</div>
+    <div class="section-label">05 / MEDIA CONTACT</div>
     <div class="contact-layout">
       <div>
         <h2 class="section-title">Press & business inquiries.</h2>
@@ -632,8 +794,11 @@ footer {
           For interviews, media coverage, creator inquiries,
           collaboration opportunities, or additional studio
           information, please contact Witherbloom Studios directly.
+          Please include the relevant project name and details
+          when possible.
         </p>
       </div>
+
       <div class="contact-panel">
         <small>OFFICIAL STUDIO CONTACT</small>
         <a href="mailto:witherbloomstudios@gmail.com">
@@ -642,18 +807,24 @@ footer {
       </div>
     </div>
   </section>
+
   <section class="cta">
     <div class="section-label">WITHERBLOOM STUDIOS</div>
     <h2 class="section-title">Explore our worlds.</h2>
     <p>
-      Discover our current projects and follow the studio
-      as development continues.
+      Discover our current projects, learn more about the studio,
+      and follow development as our games continue to grow.
     </p>
     <a class="button" href="index.html#games">EXPLORE OUR GAMES</a>
+    <br><br>
+    <a class="button-outline" href="playtest.html">EXPLORE PLAYTESTING</a>
   </section>
+
 </main>
+
 <footer>
   <div class="footer-main">
+
     <div class="footer-brand">
       <h3>WITHERBLOOM STUDIOS</h3>
       <p>
@@ -662,6 +833,7 @@ footer {
         that stay with players long after they leave.
       </p>
     </div>
+
     <div>
       <div class="footer-heading">EXPLORE</div>
       <div class="footer-links">
@@ -670,22 +842,27 @@ footer {
         <a href="genesis-protocol.html">Genesis Protocol</a>
         <a href="chick-ball.html">Chick Ball</a>
         <a href="about.html">About the Studio</a>
-      </div>
-    </div>
-    <div>
-      <div class="footer-heading">GET IN TOUCH</div>
-      <div class="footer-links">
-        <a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
         <a href="news.html">News & Updates</a>
-        <a href="press-kit.html">Press & Media</a>
-        <a href="contact.html">Contact the Studio</a>
       </div>
     </div>
+
+    <div>
+      <div class="footer-heading">STUDIO</div>
+      <div class="footer-links">
+        <a href="playtest.html">Playtesting</a>
+        <a href="press-kit.html">Press Kit</a>
+        <a href="contact.html">Contact the Studio</a>
+        <a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
+      </div>
+    </div>
+
   </div>
+
   <div class="footer-bottom">
     <div>© 2026 WITHERBLOOM STUDIOS. ALL RIGHTS RESERVED.</div>
     <div class="footer-tagline">INDEPENDENT GAMES. UNFORGETTABLE WORLDS.</div>
   </div>
 </footer>
+
 </body>
 </html>
