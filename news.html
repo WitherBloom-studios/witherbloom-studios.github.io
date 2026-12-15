@@ -233,6 +233,39 @@ section { padding: 85px 8%; }
 
 .text-link:hover { color: var(--pale); }
 
+.playtest-notice {
+  margin-top: 24px;
+  padding: 21px 23px;
+  background: rgba(145,167,122,.055);
+  border-left: 2px solid var(--green);
+}
+
+.playtest-notice small {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.playtest-notice p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.playtest-notice a {
+  display: inline-block;
+  margin-top: 13px;
+  color: var(--pale);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.playtest-notice a:hover { color: var(--green); }
+
 /* PROJECT JOURNAL */
 
 .projects-section {
@@ -377,6 +410,18 @@ section { padding: 85px 8%; }
 
 .button:hover { background: var(--pale); }
 
+.button.secondary {
+  margin-left: 10px;
+  background: transparent;
+  color: var(--pale);
+  border: 1px solid var(--green);
+}
+
+.button.secondary:hover {
+  background: var(--green);
+  color: #101510;
+}
+
 /* FOOTER */
 
 footer {
@@ -510,6 +555,10 @@ footer {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .button.secondary {
+    margin: 12px 0 0;
+  }
 }
 </style>
 </head>
@@ -524,6 +573,7 @@ footer {
     <a href="index.html#games">GAMES</a>
     <a href="about.html">ABOUT</a>
     <a class="active" href="news.html">NEWS</a>
+    <a href="playtest.html">PLAYTEST</a>
     <a href="contact.html">CONTACT</a>
     <a href="press-kit.html">PRESS KIT</a>
   </nav>
@@ -566,6 +616,17 @@ footer {
 
         <span class="status">IN DEVELOPMENT</span><br>
         <a class="text-link" href="exit-13.html">EXPLORE EXIT 13 →</a>
+
+        <div class="playtest-notice">
+          <small>EXIT 13 / PLAYTEST APPLICATIONS</small>
+          <p>
+            Want to experience Ravenwood Valley while the game is
+            still being developed? Exit 13 is currently accepting
+            playtest applications. Help us identify bugs, test
+            gameplay, and improve the experience.
+          </p>
+          <a href="playtest.html">APPLY TO PLAYTEST →</a>
+        </div>
       </div>
 
       <div class="featured-art">
@@ -692,8 +753,11 @@ footer {
     <p>
       For questions, press inquiries, business opportunities,
       or general correspondence, contact Witherbloom Studios.
+      Players interested in helping test Exit 13 can also apply
+      through our playtesting page.
     </p>
-    <a class="button" href="contact.html">CONTACT THE STUDIO</a>
+    <a class="button" href="playtest.html">APPLY TO PLAYTEST</a>
+    <a class="button secondary" href="contact.html">CONTACT THE STUDIO</a>
   </section>
 
 </main>
@@ -717,6 +781,7 @@ footer {
         <a href="genesis-protocol.html">Genesis Protocol</a>
         <a href="chick-ball.html">Chick Ball</a>
         <a href="about.html">About the Studio</a>
+        <a href="playtest.html">Playtesting</a>
       </div>
     </div>
 
