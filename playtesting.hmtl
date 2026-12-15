@@ -28,7 +28,10 @@
   padding:0;
 }
 
-html { scroll-behavior:smooth; }
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
 
 body {
   background:var(--background);
@@ -37,7 +40,10 @@ body {
   line-height:1.7;
 }
 
-a { color:inherit; text-decoration:none; }
+a {
+  color:inherit;
+  text-decoration:none;
+}
 
 header {
   min-height:76px;
@@ -58,15 +64,17 @@ header {
 
 nav {
   display:flex;
-  gap:25px;
+  gap:23px;
   align-items:center;
+  flex-wrap:wrap;
 }
 
 nav a {
   color:var(--muted);
-  font-size:11px;
+  font-size:10px;
+  font-weight:bold;
   letter-spacing:1.5px;
-  transition:.2s;
+  transition:color .2s;
 }
 
 nav a:hover,
@@ -335,13 +343,29 @@ footer {
 
 footer a {
   color:var(--green);
+  transition:color .2s;
+}
+
+footer a:hover {
+  color:var(--green-light);
+}
+
+@media(max-width:900px) {
+  header {
+    padding:20px 5%;
+    flex-direction:column;
+    gap:17px;
+  }
+
+  nav {
+    justify-content:center;
+    gap:15px 20px;
+  }
 }
 
 @media(max-width:700px) {
   header {
     padding:20px;
-    flex-direction:column;
-    gap:17px;
   }
 
   nav {
@@ -375,6 +399,16 @@ footer a {
     padding:65px 22px;
   }
 }
+
+@media(max-width:380px) {
+  nav {
+    gap:11px;
+  }
+
+  .logo {
+    font-size:17px;
+  }
+}
 </style>
 </head>
 
@@ -383,11 +417,12 @@ footer a {
 <header>
   <a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
 
-  <nav>
+  <nav aria-label="Main navigation">
     <a href="index.html">HOME</a>
     <a href="index.html#games">GAMES</a>
     <a href="about.html">ABOUT</a>
     <a href="news.html">NEWS</a>
+    <a href="https://witherbloom-studios.github.io/playtest.html" class="active" aria-current="page">PLAYTEST</a>
     <a href="contact.html">CONTACT</a>
     <a href="press-kit.html">PRESS KIT</a>
   </nav>
@@ -605,7 +640,7 @@ footer a {
 <footer>
   <p>© 2026 WITHERBLOOM STUDIOS. ALL RIGHTS RESERVED.</p>
   <p style="margin-top:8px">
-    <a href="index.html">RETURN TO HOME</a>
+    <a href="https://witherbloom-studios.github.io/">RETURN TO HOME</a>
   </p>
 </footer>
 
