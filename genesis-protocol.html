@@ -102,7 +102,7 @@ nav a:hover{color:var(--bright)}
 /* HERO */
 
 .hero{
- min-height:570px;
+ min-height:650px;
  padding:120px 22px 110px;
  display:flex;
  flex-direction:column;
@@ -112,27 +112,17 @@ nav a:hover{color:var(--bright)}
  position:relative;
  overflow:hidden;
  background:
- radial-gradient(ellipse at 50% 25%,#24505a 0%,#163039 34%,#0b171c 72%,#080d10 100%);
+ linear-gradient(180deg,#080d1070 0%,#080d1099 55%,#080d10 100%),
+ linear-gradient(90deg,#080d1088,#080d1033 50%,#080d1088),
+ url('93D9D77D-1EAE-48CA-8F82-B377CF623437.png') center 43%/cover no-repeat;
  border-bottom:1px solid #29434a;
-}
-
-.hero:before{
- content:"";
- position:absolute;
- inset:0;
- background:
- linear-gradient(90deg,transparent 49.9%,#9edce008 50%,transparent 50.1%),
- linear-gradient(0deg,transparent 49.9%,#9edce008 50%,transparent 50.1%);
- background-size:80px 80px;
- opacity:.35;
- pointer-events:none;
 }
 
 .hero:after{
  content:"";
  position:absolute;
  inset:0;
- background:linear-gradient(180deg,transparent 50%,#080d10 100%);
+ background:linear-gradient(180deg,transparent 55%,#080d10 100%);
  pointer-events:none;
 }
 
@@ -151,17 +141,18 @@ nav a:hover{color:var(--bright)}
 .hero h1{
  max-width:1000px;
  margin:20px auto 0;
- color:#c7e9eb;
+ color:#d0edef;
  font-family:var(--sans);
  font-size:clamp(38px,8vw,83px);
  font-weight:normal;
  line-height:1.12;
  letter-spacing:clamp(2px,.7vw,7px);
+ text-shadow:0 3px 25px #000;
 }
 
 .hero h2{
  margin:18px 0 0;
- color:#91b8bd;
+ color:#b2d7db;
  font-size:10px;
  font-weight:normal;
  letter-spacing:4px;
@@ -170,14 +161,15 @@ nav a:hover{color:var(--bright)}
 .hero p{
  max-width:680px;
  margin:26px auto 28px;
- color:#c0d3d5;
+ color:#d0dfe0;
  font-family:var(--serif);
  font-size:clamp(17px,2.5vw,21px);
+ text-shadow:0 2px 15px #000;
 }
 
 .hero-reference{
  margin-top:45px;
- color:#779398;
+ color:#9ab9bd;
  font-size:9px;
  letter-spacing:3px;
 }
@@ -610,8 +602,9 @@ footer{
  nav a{font-size:9px;letter-spacing:1.2px}
 
  .hero{
-  min-height:460px;
+  min-height:500px;
   padding:90px 20px;
+  background-position:center center;
  }
 
  .hero h1{letter-spacing:2px}
@@ -649,10 +642,7 @@ footer{
 
  .footer-brand-column{grid-column:1/-1}
 
- .footer-bottom{
-  padding:20px 7%;
- }
-
+ .footer-bottom{padding:20px 7%}
  .footer-bottom p{width:100%}
 
  .detail-row{align-items:flex-start}
@@ -710,13 +700,9 @@ footer{
 
 <div class="story-copy">
 <p>Deep beneath the surface, an underground research facility has been conducting forbidden bioengineering experiments on humans and animals.</p>
-
 <p>Behind locked doors and classified research files, scientists have crossed every ethical boundary in pursuit of a new form of life.</p>
-
 <p>Their greatest creation is a hybrid superhuman: something stronger, faster, and more capable than anything they have encountered before.</p>
-
 <p class="story-emphasis">You are that creation.</p>
-
 <p>Now the facility is no longer your prison. It is your battlefield. Escape the complex and face the guards, scientists, and other experimental creatures standing between you and freedom.</p>
 </div>
 
@@ -767,12 +753,8 @@ Explore a hidden research complex where every corridor holds evidence of the exp
 <div class="classified-copy">
 <span class="section-kicker">INTERNAL RESEARCH ARCHIVE</span>
 <h2 class="section-heading">THE COST OF CREATION.</h2>
-<p>
-Behind the facility's controlled environment lies a history of experimentation that pushed beyond accepted scientific and ethical boundaries.
-</p>
-<p>
-The project was designed to create something extraordinary. What it created may be impossible to contain.
-</p>
+<p>Behind the facility's controlled environment lies a history of experimentation that pushed beyond accepted scientific and ethical boundaries.</p>
+<p>The project was designed to create something extraordinary. What it created may be impossible to contain.</p>
 </div>
 
 <div class="classified-quote">
@@ -790,9 +772,7 @@ The project was designed to create something extraordinary. What it created may 
 <div class="gameplay-intro">
 <span class="section-kicker">THE EXPERIENCE</span>
 <h2 class="section-heading">YOU ARE THE EXPERIMENT.</h2>
-<p class="section-intro">
-You were created inside the facility. Now you must find a way out.
-</p>
+<p class="section-intro">You were created inside the facility. Now you must find a way out.</p>
 </div>
 
 <div class="gameplay-grid">
@@ -854,12 +834,8 @@ You were created inside the facility. Now you must find a way out.
 <div class="project-copy">
 <span class="section-kicker">FOLLOW THE PROJECT</span>
 <h2 class="section-heading">THE PROTOCOL HAS BEGUN.</h2>
-<p>
-Follow the development of Genesis Protocol and keep up with the latest updates from Witherbloom Studios.
-</p>
-<p>
-For questions, feedback, or business inquiries, get in touch with the studio.
-</p>
+<p>Follow the development of Genesis Protocol and keep up with the latest updates from Witherbloom Studios.</p>
+<p>For questions, feedback, or business inquiries, get in touch with the studio.</p>
 
 <div class="project-actions">
 <a class="button" href="news.html">DEVELOPMENT UPDATES</a>
@@ -898,7 +874,6 @@ Independent game development focused on distinctive worlds, immersive experience
 <h3 class="footer-heading">GET IN TOUCH</h3>
 <p>For press, business, and general inquiries:</p>
 <a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
-
 <div class="footer-links" style="margin-top:18px">
 <a href="news.html">News & Updates</a>
 <a href="press-kit.html">Press & Media</a>
