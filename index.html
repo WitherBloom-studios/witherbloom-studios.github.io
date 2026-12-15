@@ -23,7 +23,6 @@
  --serif:Georgia,"Times New Roman",serif;
  --sans:Arial,Helvetica,sans-serif;
 
- /* EXIT 13 BRAND COLORS */
  --exit-bg:#10090a;
  --exit-surface:#181011;
  --exit-surface-light:#211416;
@@ -275,9 +274,7 @@ nav a:hover{color:var(--green-bright)}
  transition:transform .35s;
 }
 
-.gallery-card:hover img{
- transform:scale(1.025);
-}
+.gallery-card:hover img{transform:scale(1.025)}
 
 .gallery-caption{
  padding:13px 15px;
@@ -483,6 +480,18 @@ section{
  font-size:9px;
 }
 
+/* GAME CARD ARTWORK */
+
+.game-art{
+ display:block;
+ width:100%;
+ height:145px;
+ margin:0 0 20px;
+ object-fit:cover;
+ object-position:center;
+ border:1px solid #47717a;
+}
+
 /* EXIT 13 GAME CARD */
 
 .exit-card{
@@ -496,13 +505,23 @@ section{
 .exit-card .game-category{color:#d18b8f}
 .exit-card h3{color:#f0d9da}
 .exit-card p{color:#c4b4b5}
+
 .exit-card .button{
  background:#782c34;
  border-color:#a64b53;
 }
+
 .exit-card .button:hover{
  background:#a13b43;
  border-color:#c05a60;
+}
+
+.exit-card .game-art{
+ height:145px;
+ object-fit:contain;
+ object-position:center;
+ background:#050304;
+ border:1px solid #674044;
 }
 
 /* GENESIS PROTOCOL */
@@ -520,16 +539,6 @@ section{
 .genesis-card p{color:#b4cdd0}
 .genesis-card .button{background:#28616a;border-color:#3b7c85}
 
-.game-art{
- display:block;
- width:100%;
- height:145px;
- margin:0 0 20px;
- object-fit:cover;
- object-position:center;
- border:1px solid #47717a;
-}
-
 /* CHICK BALL */
 
 .chick-card{
@@ -545,20 +554,16 @@ section{
 .chick-card p{color:#d0c9a9}
 .chick-card .button{background:#78652d;border-color:#a08b4a}
 
-/* ABOUT: TEXT-ONLY STUDIO INTRODUCTION */
+/* ABOUT */
 
 #about{
  padding-top:95px;
  padding-bottom:100px;
 }
 
-.about-copy{
- max-width:760px;
-}
+.about-copy{max-width:760px}
 
-.about-copy .section-heading{
- margin-bottom:25px;
-}
+.about-copy .section-heading{margin-bottom:25px}
 
 .about-copy p{
  max-width:680px;
@@ -833,10 +838,7 @@ A quiet valley. An ordinary job. A road that should lead home.
 In Exit 13, your new life in a small rural town takes a terrifying turn when a tunnel collapses, cutting off your only way out. Work your shifts at the local convenience store, navigate the strange encounters around town, and discover what waits beyond the familiar roads after dark.
 </p>
 
-<!-- EXIT 13 IMAGE GALLERY -->
-
 <div class="exit-gallery">
-
 <div class="gallery-heading">A FIRST LOOK AT RAVENWOOD VALLEY</div>
 
 <div class="title-artwork">
@@ -857,8 +859,6 @@ In Exit 13, your new life in a small rural town takes a terrifying turn when a t
 
 </div>
 </div>
-
-<!-- EXIT 13 TRAILER -->
 
 <div class="trailer-heading">OFFICIAL GAMEPLAY TRAILER</div>
 
@@ -904,6 +904,7 @@ Three different worlds. Three different experiences. Discover what Witherbloom S
 <div class="game-card-content">
 <div class="game-number">PROJECT 001</div>
 <div class="game-category">SURVIVAL HORROR</div>
+<img class="game-art" src="Exit13_Title.png" alt="Exit 13 title artwork">
 <h3>EXIT 13</h3>
 <p>
 Welcome to Ravenwood Valley. Work at a quiet rural convenience store, uncover unsettling secrets, and survive a town that may have no way out.
@@ -944,9 +945,7 @@ Step onto the farmyard field. Choose your chick, swing for the fences, and unlea
 
 <section id="about">
 <div class="about-copy">
-
 <span class="section-kicker">BEHIND THE WORLDS</span>
-
 <h2 class="section-heading">WHO WE ARE</h2>
 
 <p>
@@ -958,7 +957,6 @@ From unsettling horror environments to imaginative worlds, every project begins 
 </p>
 
 <a class="text-link" href="about.html">MEET THE STUDIO <span>→</span></a>
-
 </div>
 </section>
 
