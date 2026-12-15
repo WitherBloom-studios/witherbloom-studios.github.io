@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d09">
+<meta name="description" content="Help shape the future of Witherbloom Studios games. Apply to become an early playtester for Exit 13.">
+<link rel="icon" type="image/png" href="DDBC48D9-8A93-4B95-B9CB-DB2A1D3E04D7.png">
+<title>Playtesting | Witherbloom Studios</title>
+
+<style>
+:root {
+  --background:#080d09;
+  --surface:#101711;
+  --surface-light:#172019;
+  --green:#8eaa72;
+  --green-light:#b2c894;
+  --text:#eeefe9;
+  --muted:#a4aca0;
+  --border:#29352a;
+  --red:#a13b43;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  background:var(--background);
+  color:var(--text);
+  font-family:Arial, Helvetica, sans-serif;
+  line-height:1.7;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+header {
+  min-height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:#080d09;
+}
+
+.logo {
+  color:var(--green-light);
+  font-family:Georgia,serif;
+  font-size:19px;
+  letter-spacing:1px;
+}
+
+nav {
+  display:flex;
+  gap:23px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+nav a {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  transition:color .2s;
+}
+
+nav a:hover,
+nav a.active {
+  color:var(--green-light);
+}
+
+.hero {
+  min-height:440px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:90px 20px;
+  background:
+    linear-gradient(180deg,#080d0966,#080d09 100%),
+    radial-gradient(ellipse at center,#263526 0%,#101711 48%,#080d09 80%);
+}
+
+.hero-content {
+  max-width:850px;
+}
+
+.eyebrow {
+  color:var(--green);
+  font-size:11px;
+  letter-spacing:4px;
+  margin-bottom:20px;
+}
+
+h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(42px,7vw,76px);
+  font-weight:400;
+  line-height:1.1;
+  margin-bottom:25px;
+}
+
+.hero p {
+  max-width:650px;
+  margin:auto;
+  color:var(--muted);
+  font-size:15px;
+}
+
+.section {
+  max-width:1120px;
+  margin:auto;
+  padding:75px 30px;
+}
+
+.section-label {
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:13px;
+}
+
+h2 {
+  font-family:Georgia,serif;
+  font-size:34px;
+  font-weight:400;
+  margin-bottom:18px;
+}
+
+p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.game-card {
+  margin-top:32px;
+  padding:35px;
+  background:var(--surface);
+  border:1px solid #43282b;
+  border-left:3px solid var(--red);
+}
+
+.game-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:18px;
+}
+
+.game-title {
+  font-family:Georgia,serif;
+  font-size:32px;
+}
+
+.status {
+  color:#e6a1a3;
+  border:1px solid #74363c;
+  padding:6px 12px;
+  font-size:10px;
+  letter-spacing:1.5px;
+}
+
+.game-card p {
+  max-width:760px;
+}
+
+.game-details {
+  display:flex;
+  flex-wrap:wrap;
+  gap:25px;
+  margin-top:25px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+}
+
+.detail {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.detail strong {
+  display:block;
+  color:var(--text);
+  font-size:13px;
+  font-weight:400;
+}
+
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  margin-top:30px;
+}
+
+.info-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:25px;
+}
+
+.info-card h3 {
+  font-family:Georgia,serif;
+  font-size:20px;
+  font-weight:400;
+  margin-bottom:10px;
+}
+
+.info-card p {
+  font-size:13px;
+}
+
+.application {
+  background:#0d140e;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.form-container {
+  max-width:850px;
+  margin:auto;
+  padding:85px 30px;
+}
+
+.form-intro {
+  margin-bottom:35px;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.field.full {
+  grid-column:1/-1;
+}
+
+label {
+  color:var(--text);
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
+input,
+select,
+textarea {
+  width:100%;
+  padding:14px;
+  color:var(--text);
+  background:#101711;
+  border:1px solid var(--border);
+  border-radius:0;
+  outline:none;
+  font:13px Arial,sans-serif;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color:var(--green);
+}
+
+textarea {
+  min-height:125px;
+  resize:vertical;
+}
+
+select option {
+  background:#101711;
+}
+
+.checkbox-row {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin-top:25px;
+}
+
+.checkbox-row input {
+  width:16px;
+  height:16px;
+  margin-top:4px;
+  accent-color:var(--green);
+  flex-shrink:0;
+}
+
+.checkbox-row label {
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.submit-button {
+  margin-top:30px;
+  padding:15px 30px;
+  background:var(--green);
+  color:#10170f;
+  border:1px solid var(--green);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.submit-button:hover {
+  background:var(--green-light);
+}
+
+.disclaimer {
+  margin-top:22px;
+  font-size:11px;
+  color:#929b8e;
+}
+
+footer {
+  padding:35px 20px;
+  text-align:center;
+  color:#788176;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+footer a {
+  color:var(--green);
+  transition:color .2s;
+}
+
+footer a:hover {
+  color:var(--green-light);
+}
+
+@media(max-width:900px) {
+  header {
+    padding:20px 5%;
+    flex-direction:column;
+    gap:17px;
+  }
+
+  nav {
+    justify-content:center;
+    gap:15px 20px;
+  }
+}
+
+@media(max-width:700px) {
+  header {
+    padding:20px;
+  }
+
+  nav {
+    gap:13px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  nav a {
+    font-size:9px;
+  }
+
+  .section {
+    padding:60px 22px;
+  }
+
+  .info-grid,
+  .form-grid {
+    grid-template-columns:1fr;
+  }
+
+  .field.full {
+    grid-column:auto;
+  }
+
+  .game-card {
+    padding:25px;
+  }
+
+  .form-container {
+    padding:65px 22px;
+  }
+}
+
+@media(max-width:380px) {
+  nav {
+    gap:11px;
+  }
+
+  .logo {
+    font-size:17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
+
+  <nav aria-label="Main navigation">
+    <a href="index.html">HOME</a>
+    <a href="index.html#games">GAMES</a>
+    <a href="about.html">ABOUT</a>
+    <a href="news.html">NEWS</a>
+    <a href="https://witherbloom-studios.github.io/playtest.html" class="active" aria-current="page">PLAYTEST</a>
+    <a href="contact.html">CONTACT</a>
+    <a href="press-kit.html">PRESS KIT</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">WITHERBLOOM STUDIOS · COMMUNITY</div>
+    <h1>Help Shape What's Next.</h1>
+    <p>
+      Every game gets better through testing, feedback, and the people
+      willing to explore what hasn't been finished yet.
+      Join our playtesting community and help us find what needs work.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">CURRENT OPPORTUNITY</div>
+  <h2>Available Playtests</h2>
+  <p>
+    Our playtesting opportunities will expand as development progresses.
+    Currently, one project is accepting applications.
+  </p>
+
+  <div class="game-card">
+    <div class="game-top">
+      <div class="game-title">Exit 13</div>
+      <div class="status">PLAYTEST APPLICATIONS OPEN</div>
+    </div>
+
+    <p>
+      Enter Ravenwood Valley. Exit 13 is an atmospheric horror experience
+      currently in very early alpha development. We're looking for players
+      willing to explore the experience, identify problems, and provide
+      honest feedback as development continues.
+    </p>
+
+    <div class="game-details">
+      <div class="detail">
+        <strong>Development Stage</strong>
+        Very Early Alpha
+      </div>
+      <div class="detail">
+        <strong>Platform</strong>
+        PC
+      </div>
+      <div class="detail">
+        <strong>Testing Focus</strong>
+        Bugs, Gameplay & Performance
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">YOUR CONTRIBUTION</div>
+  <h2>What We're Looking For</h2>
+  <p>
+    You don't need professional game-testing experience.
+    We want curious players who are willing to explore, experiment,
+    and tell us when something isn't working.
+  </p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Bug Discovery</h3>
+      <p>Find glitches, broken interactions, visual issues, and unexpected behavior.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Performance Testing</h3>
+      <p>Identify crashes, frame-rate problems, loading issues, and hardware compatibility concerns.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Gameplay Feedback</h3>
+      <p>Tell us what feels confusing, frustrating, enjoyable, or unfinished.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Honest Reporting</h3>
+      <p>Share clear descriptions of problems so our development team can investigate them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">THE PROCESS</div>
+  <h2>How Playtesting Works</h2>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>01. Apply</h3>
+      <p>Submit your application and tell us a little about your gaming experience and PC.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>02. Review</h3>
+      <p>We'll review applications and contact selected testers with further information.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>03. Play</h3>
+      <p>Explore the available build and test the experience. Try things, investigate, and take notes.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>04. Report</h3>
+      <p>Send us bugs, feedback, and observations to help improve the game.</p>
+    </div>
+  </div>
+</section>
+
+<section class="application" id="apply">
+  <div class="form-container">
+    <div class="form-intro">
+      <div class="section-label">JOIN THE TESTING COMMUNITY</div>
+      <h2>Apply to Become a Playtester</h2>
+      <p>
+        Interested in helping us develop Exit 13?
+        Complete the application below. Applications are reviewed by
+        Witherbloom Studios.
+      </p>
+    </div>
+
+    <form action="https://formsubmit.co/witherbloomstudios@gmail.com"
+          method="POST">
+
+      <input type="hidden" name="_subject" value="New Witherbloom Studios Playtester Application">
+      <input type="hidden" name="_template" value="table">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="name">Name *</label>
+          <input id="name" type="text" name="Name" required maxlength="100" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address *</label>
+          <input id="email" type="email" name="Email" required maxlength="254" autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="age">Age Range *</label>
+          <select id="age" name="Age Range" required>
+            <option value="">Select an age range</option>
+            <option>Under 18</option>
+            <option>18–24</option>
+            <option>25–34</option>
+            <option>35–44</option>
+            <option>45+</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="experience">Game Testing Experience *</label>
+          <select id="experience" name="Testing Experience" required>
+            <option value="">Select experience</option>
+            <option>No previous experience</option>
+            <option>Casual game testing</option>
+            <option>Beta testing experience</option>
+            <option>Professional QA experience</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="pc">PC Specifications *</label>
+          <textarea id="pc" name="PC Specifications"
+            placeholder="Include your CPU, GPU, RAM, and Windows version."
+            required maxlength="1500"></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="experience-details">What games do you usually play?</label>
+          <textarea id="experience-details" name="Gaming Experience"
+            placeholder="Tell us about the types of games you enjoy."
+            maxlength="1500"></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="reason">Why would you like to playtest Exit 13? *</label>
+          <textarea id="reason" name="Why I Want to Playtest"
+            placeholder="Tell us why you're interested and what you can contribute."
+            required maxlength="2000"></textarea>
+        </div>
+
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="agreement" name="Early Alpha Agreement"
+          value="Agreed" required>
+        <label for="agreement">
+          I understand that Exit 13 is a very early alpha build.
+          It may contain bugs, crashes, unfinished features, performance
+          issues, and content that may change during development. *
+        </label>
+      </div>
+
+      <button class="submit-button" type="submit">
+        SUBMIT APPLICATION
+      </button>
+
+      <p class="disclaimer">
+        Submitting an application does not guarantee selection.
+        Selected applicants will be contacted by email.
+        Please do not include passwords or other sensitive information.
+      </p>
+
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 WITHERBLOOM STUDIOS. ALL RIGHTS RESERVED.</p>
+  <p style="margin-top:8px">
+    <a href="https://witherbloom-studios.github.io/">RETURN TO HOME</a>
+  </p>
+</footer>
+
+</body>
+</html>
