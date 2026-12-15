@@ -336,6 +336,63 @@ nav a:hover{color:var(--green-bright)}
  letter-spacing:2px;
 }
 
+/* PLAYTEST FEATURE */
+
+.playtest-feature{
+ max-width:740px;
+ margin-top:20px;
+ padding:22px 23px;
+ border:1px solid #654047;
+ background:linear-gradient(120deg,#261719,#171011);
+}
+
+.playtest-feature-label{
+ display:block;
+ margin-bottom:9px;
+ color:#d58a8e;
+ font-size:9px;
+ font-weight:bold;
+ letter-spacing:2.5px;
+}
+
+.playtest-feature h3{
+ margin:0 0 9px;
+ color:#f0d9da;
+ font-family:var(--serif);
+ font-size:25px;
+ font-weight:normal;
+}
+
+.playtest-feature p{
+ margin:0;
+ color:#c4b4b5;
+ font-size:12px;
+ line-height:1.9;
+}
+
+.playtest-button{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ margin-top:17px;
+ min-height:42px;
+ padding:11px 17px;
+ background:#782c34;
+ border:1px solid #a64b53;
+ color:#fff;
+ text-decoration:none;
+ font-size:9px;
+ font-weight:bold;
+ letter-spacing:1.7px;
+ transition:background .2s,border-color .2s,transform .2s;
+}
+
+.playtest-button:hover{
+ background:#a13b43;
+ border-color:#c05a60;
+ transform:translateY(-2px);
+}
+
 .featured-meta{
  display:flex;
  align-items:center;
@@ -752,6 +809,10 @@ footer{
  .alpha-disclaimer{font-size:11px;padding:13px 14px}
  .featured-status{font-size:8px;letter-spacing:1.5px}
 
+ .playtest-feature{padding:19px 17px}
+ .playtest-feature h3{font-size:23px}
+ .playtest-button{width:100%}
+
  .gallery-grid{
   grid-template-columns:1fr;
   gap:14px;
@@ -808,7 +869,7 @@ footer{
 <a href="#games">GAMES</a>
 <a href="about.html">ABOUT</a>
 <a href="news.html">NEWS</a>
-<a href="playtesting.html">PLAYTESTING</a>
+<a href="playtest.html">PLAYTEST</a>
 <a href="contact.html">CONTACT</a>
 <a href="press-kit.html">PRESS KIT</a>
 </nav>
@@ -875,6 +936,15 @@ Your browser does not support HTML5 video.
 <div class="alpha-disclaimer">
 <strong>EARLY DEVELOPMENT NOTICE</strong>
 This footage showcases a very early alpha build of Exit 13. Visuals, gameplay, features, and performance are actively being developed and are subject to change as development continues.
+</div>
+
+<div class="playtest-feature">
+<span class="playtest-feature-label">NOW ACCEPTING PLAYTEST APPLICATIONS</span>
+<h3>HELP SHAPE THE FUTURE OF EXIT 13.</h3>
+<p>
+Exit 13 is currently available for early alpha playtesting. Help us identify bugs, test gameplay systems, and improve the experience as development continues. Your feedback can make a difference in shaping Ravenwood Valley.
+</p>
+<a class="playtest-button" href="playtest.html">APPLY TO PLAYTEST <span>→</span></a>
 </div>
 
 <div class="featured-meta">
@@ -1019,7 +1089,7 @@ Independent game development focused on distinctive worlds, immersive experience
 <a href="exit-13.html">Exit 13</a>
 <a href="genesis-protocol.html">Genesis Protocol</a>
 <a href="chick-ball.html">Chick Ball</a>
-<a href="playtesting.html">Playtesting</a>
+<a href="playtest.html">Playtesting</a>
 <a href="about.html">About the Studio</a>
 </div>
 </div>
