@@ -1,1 +1,823 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d09">
+<meta name="description" content="Explore creative opportunities and apply to join Witherbloom Studios, an independent game development studio.">
+<title>Join Our Studio | Witherbloom Studios</title>
+
+<style>
+:root{
+ --background:#080d09;
+ --surface:#101811;
+ --surface-light:#172319;
+ --green:#b9d4a9;
+ --green-bright:#c9dfba;
+ --text:#e8eee8;
+ --muted:#a2afa1;
+ --border:#2a3b2c;
+ --serif:Georgia,"Times New Roman",serif;
+ --sans:Arial,Helvetica,sans-serif;
+}
+
+*{box-sizing:border-box}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
+body{
+ margin:0;
+ background:var(--background);
+ color:var(--text);
+ font-family:var(--sans);
+ line-height:1.7;
+}
+
+a{color:inherit}
+
+.site-header{
+ padding:19px 7%;
+ background:#0d160f;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:25px;
+}
+
+.logo{
+ color:var(--green);
+ text-decoration:none;
+ font-size:17px;
+ font-weight:bold;
+ letter-spacing:3px;
+ white-space:nowrap;
+}
+
+nav{
+ display:flex;
+ align-items:center;
+ justify-content:flex-end;
+ gap:24px;
+ flex-wrap:wrap;
+}
+
+nav a{
+ color:#b5c1b4;
+ text-decoration:none;
+ font-size:10px;
+ letter-spacing:1.5px;
+ font-weight:bold;
+ transition:color .2s;
+}
+
+nav a:hover,
+nav a.active{color:var(--green-bright)}
+
+.hero{
+ padding:100px 22px 90px;
+ text-align:center;
+ background:
+ radial-gradient(ellipse at 50% 0%,#1c3020 0%,transparent 65%),
+ linear-gradient(180deg,#0d180f,#080d09);
+ border-bottom:1px solid var(--border);
+}
+
+.hero-eyebrow{
+ color:#a9c49c;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:4px;
+}
+
+.hero h1{
+ margin:18px 0;
+ color:#d4e4cb;
+ font-family:var(--serif);
+ font-weight:normal;
+ font-size:clamp(38px,7vw,66px);
+ line-height:1.15;
+ letter-spacing:2px;
+}
+
+.hero p{
+ max-width:650px;
+ margin:0 auto;
+ color:#b4c1b1;
+ font-family:var(--serif);
+ font-size:18px;
+}
+
+.button{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:44px;
+ padding:12px 21px;
+ border:1px solid #587450;
+ background:#405d3d;
+ color:#f0f5ed;
+ text-decoration:none;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:1.7px;
+ transition:.2s;
+}
+
+.button:hover{
+ background:#58784f;
+ border-color:#8eaa82;
+ transform:translateY(-2px);
+}
+
+main{
+ max-width:1150px;
+ margin:auto;
+ padding:75px 35px 100px;
+}
+
+.section-kicker{
+ display:block;
+ margin-bottom:12px;
+ color:#81977d;
+ font-size:9px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+
+.section-heading{
+ margin:0 0 16px;
+ color:var(--green);
+ font-family:var(--serif);
+ font-size:34px;
+ font-weight:normal;
+}
+
+.intro{
+ max-width:760px;
+ margin-bottom:55px;
+}
+
+.intro p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:2;
+}
+
+/* OPPORTUNITIES */
+
+.role-heading{
+ margin-bottom:25px;
+}
+
+.role-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:17px;
+}
+
+.role-card{
+ padding:25px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ transition:border-color .2s,transform .2s;
+}
+
+.role-card:hover{
+ border-color:#63805b;
+ transform:translateY(-3px);
+}
+
+.role-number{
+ color:#82977d;
+ font-size:9px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+
+.role-card h3{
+ margin:12px 0 10px;
+ color:#d0e0c7;
+ font-family:var(--serif);
+ font-size:25px;
+ font-weight:normal;
+}
+
+.role-card p{
+ margin:0;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.role-tags{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ margin-top:17px;
+}
+
+.role-tags span{
+ padding:5px 9px;
+ border:1px solid #344936;
+ color:#b8c9b0;
+ font-size:9px;
+ letter-spacing:.5px;
+}
+
+/* TEAM EXPECTATIONS */
+
+.expectations{
+ margin-top:65px;
+ padding:32px;
+ background:#101a12;
+ border:1px solid #344735;
+}
+
+.expectations h2{
+ margin:0 0 15px;
+ color:#d1e1c8;
+ font-family:var(--serif);
+ font-size:27px;
+ font-weight:normal;
+}
+
+.expectations p,
+.expectations li{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+}
+
+.expectations ul{
+ padding-left:20px;
+ margin-bottom:0;
+}
+
+.compensation{
+ margin-top:22px;
+ padding:18px;
+ border-left:3px solid #a08b4a;
+ background:#1a1a11;
+}
+
+.compensation strong{
+ display:block;
+ margin-bottom:6px;
+ color:#e0d09a;
+ font-size:10px;
+ letter-spacing:1.5px;
+}
+
+.compensation p{
+ margin:0;
+ color:#c5bda3;
+}
+
+/* APPLICATION FORM */
+
+.application-section{
+ margin-top:85px;
+ padding:40px;
+ background:var(--surface);
+ border:1px solid #344735;
+}
+
+.application-section h2{
+ margin:0 0 12px;
+ color:#d3e3ca;
+ font-family:var(--serif);
+ font-size:36px;
+ font-weight:normal;
+}
+
+.application-intro{
+ max-width:700px;
+ margin-bottom:30px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+}
+
+.form-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+
+.form-group{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+
+.form-group.full{
+ grid-column:1/-1;
+}
+
+label{
+ color:#c8d8c0;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+input,
+select,
+textarea{
+ width:100%;
+ min-height:45px;
+ padding:12px 13px;
+ border:1px solid #344535;
+ border-radius:0;
+ outline:none;
+ background:#0b120d;
+ color:#e8eee8;
+ font-family:var(--sans);
+ font-size:13px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+ border-color:#91ae82;
+}
+
+input::placeholder,
+textarea::placeholder{
+ color:#788578;
+}
+
+textarea{
+ min-height:125px;
+ resize:vertical;
+}
+
+select{
+ cursor:pointer;
+}
+
+.field-help{
+ color:#819080;
+ font-size:10px;
+ line-height:1.6;
+}
+
+.checkbox-group{
+ display:flex;
+ align-items:flex-start;
+ gap:12px;
+ padding:17px;
+ background:#0b120d;
+ border:1px solid #344535;
+}
+
+.checkbox-group input{
+ width:17px;
+ min-height:17px;
+ margin:3px 0 0;
+ accent-color:#78966b;
+ flex-shrink:0;
+}
+
+.checkbox-group label{
+ color:#c0cbbd;
+ font-size:11px;
+ font-weight:normal;
+ letter-spacing:0;
+ line-height:1.8;
+}
+
+.submit-button{
+ width:100%;
+ min-height:49px;
+ margin-top:25px;
+ border:1px solid #78946d;
+ background:#405d3d;
+ color:white;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:2px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.submit-button:hover{
+ background:#58784f;
+ border-color:#a5c096;
+}
+
+.privacy-note{
+ margin-top:17px;
+ color:#819080;
+ font-size:10px;
+ line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+ background:#0d150f;
+ border-top:1px solid #344636;
+}
+
+.footer-inner{
+ max-width:1150px;
+ margin:auto;
+ padding:35px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ flex-wrap:wrap;
+}
+
+.footer-inner p{
+ margin:0;
+ color:#899889;
+ font-size:11px;
+}
+
+.footer-inner a{
+ color:#b9d4a9;
+ text-decoration:none;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+ .site-header{
+  flex-direction:column;
+  padding:19px 15px;
+ }
+ nav{justify-content:center;gap:15px}
+}
+
+@media(max-width:600px){
+ .logo{font-size:14px;letter-spacing:2px}
+ nav{gap:12px}
+ nav a{font-size:9px}
+ .hero{padding:75px 20px}
+ main{padding:55px 18px 75px}
+ .role-grid{grid-template-columns:1fr}
+ .application-section{padding:25px 18px}
+ .application-section h2{font-size:30px}
+ .form-grid{grid-template-columns:1fr}
+ .form-group.full{grid-column:auto}
+ .expectations{padding:23px}
+ .footer-inner{padding:30px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+<a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
+
+<nav aria-label="Main navigation">
+<a href="index.html">HOME</a>
+<a href="index.html#games">GAMES</a>
+<a href="about.html">ABOUT</a>
+<a href="news.html">NEWS</a>
+<a href="careers.html" class="active">JOIN OUR STUDIO</a>
+<a href="https://witherbloom-studios.github.io/playtest.html">PLAYTEST</a>
+<a href="contact.html">CONTACT</a>
+</nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+<div class="hero-eyebrow">BUILD SOMETHING WORTH EXPLORING</div>
+<h1>JOIN OUR STUDIO</h1>
+<p>Bring your creativity, your skills, and your ideas. Help us create worlds players won't forget.</p>
+</div>
+
+<main>
+
+<!-- INTRODUCTION -->
+
+<div class="intro">
+<span class="section-kicker">BECOME PART OF WITHERBLOOM</span>
+<h2 class="section-heading">CREATE WITH US.</h2>
+
+<p>
+Witherbloom Studios is an independent game development studio working to bring original games and imaginative worlds to life. As our projects grow, we're looking to connect with creative individuals who want to contribute their talents and become part of our development journey.
+</p>
+
+<p>
+We're interested in people who are passionate about games, willing to collaborate, open to learning, and excited about helping build something from the ground up. Whether you have years of experience or are developing your skills, we'd like to learn more about what you can bring to the team.
+</p>
+</div>
+
+<!-- OPEN POSITIONS -->
+
+<div class="role-heading">
+<span class="section-kicker">CURRENT OPPORTUNITIES</span>
+<h2 class="section-heading">FIND YOUR PLACE.</h2>
+</div>
+
+<div class="role-grid">
+
+<div class="role-card">
+<div class="role-number">POSITION 001</div>
+<h3>Sound Designer</h3>
+<p>
+Help create the atmosphere of our games through sound effects, environmental audio, creature sounds, ambient effects, and immersive audio experiences. Work alongside developers to make each environment feel alive.
+</p>
+<div class="role-tags">
+<span>Sound Effects</span>
+<span>Audio Editing</span>
+<span>Game Audio</span>
+</div>
+</div>
+
+<div class="role-card">
+<div class="role-number">POSITION 002</div>
+<h3>Voice Actor</h3>
+<p>
+Bring characters and stories to life through voice performances. Help record dialogue, character reactions, creature voices, narration, and other audio needed throughout our projects.
+</p>
+<div class="role-tags">
+<span>Voice Acting</span>
+<span>Character Performance</span>
+<span>Dialogue</span>
+</div>
+</div>
+
+<div class="role-card">
+<div class="role-number">POSITION 003</div>
+<h3>Animator</h3>
+<p>
+Create movement and personality for characters, creatures, and environments. Help develop animations that make our games feel believable, expressive, and engaging.
+</p>
+<div class="role-tags">
+<span>3D Animation</span>
+<span>Character Animation</span>
+<span>Motion</span>
+</div>
+</div>
+
+<div class="role-card">
+<div class="role-number">POSITION 004</div>
+<h3>Story Writer</h3>
+<p>
+Help develop original stories, character backgrounds, dialogue, missions, environmental storytelling, and lore. Work with the development team to create memorable worlds and meaningful experiences.
+</p>
+<div class="role-tags">
+<span>Worldbuilding</span>
+<span>Dialogue</span>
+<span>Storytelling</span>
+</div>
+</div>
+
+<div class="role-card">
+<div class="role-number">POSITION 005</div>
+<h3>3D Asset Creator</h3>
+<p>
+Help create the objects, props, environments, and visual assets that make our game worlds unique. Contribute models and assets that can be used throughout our projects.
+</p>
+<div class="role-tags">
+<span>3D Modeling</span>
+<span>Texturing</span>
+<span>Environment Art</span>
+</div>
+</div>
+
+<div class="role-card">
+<div class="role-number">POSITION 006</div>
+<h3>Streamer & Content Creator</h3>
+<p>
+Help introduce our games to new audiences through gameplay videos, livestreams, social media content, development coverage, and community engagement.
+</p>
+<div class="role-tags">
+<span>Streaming</span>
+<span>Video Content</span>
+<span>Community</span>
+</div>
+</div>
+
+</div>
+
+<!-- EXPECTATIONS -->
+
+<div class="expectations">
+<span class="section-kicker">BEFORE YOU APPLY</span>
+<h2>What It's Like Working With Us</h2>
+
+<p>
+We're an independent studio that is still growing. Joining at this stage means contributing to projects that are actively being developed and helping shape how the studio evolves.
+</p>
+
+<ul>
+<li>Team members should communicate regularly and work respectfully with others.</li>
+<li>Contributors should be willing to collaborate, share ideas, and receive constructive feedback.</li>
+<li>Some projects may have deadlines or agreed-upon milestones.</li>
+<li>Applicants should be honest about their experience, availability, and the amount of time they can contribute.</li>
+<li>Work expectations, responsibilities, ownership, and project arrangements should be discussed and agreed upon before any work begins.</li>
+</ul>
+
+<div class="compensation">
+<strong>IMPORTANT: CURRENT COMPENSATION STATUS</strong>
+<p>
+All positions currently listed are unpaid, voluntary opportunities. Witherbloom Studios hopes to introduce compensation as projects launch successfully and funding becomes available. However, future payment is not guaranteed. Any future compensation, responsibilities, or work arrangements will need to be discussed and agreed upon separately. Applying does not create an employment relationship or guarantee a position.
+</p>
+</div>
+</div>
+
+<!-- APPLICATION FORM -->
+
+<div class="application-section" id="application">
+
+<span class="section-kicker">TAKE THE FIRST STEP</span>
+<h2>APPLY TO JOIN THE TEAM.</h2>
+
+<p class="application-intro">
+Tell us a little about yourself, which role interests you, and what you could bring to Witherbloom Studios. We review applications and will contact you using the email address you provide.
+</p>
+
+<form action="https://formsubmit.co/witherbloomstudios@gmail.com" method="POST">
+
+<input type="hidden" name="_subject" value="New Witherbloom Studios Team Application">
+<input type="hidden" name="_template" value="table">
+
+<!-- Spam prevention -->
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label for="name">FULL NAME *</label>
+<input
+ type="text"
+ id="name"
+ name="Full Name"
+ placeholder="Your name"
+ autocomplete="name"
+ required>
+</div>
+
+<div class="form-group">
+<label for="email">EMAIL ADDRESS *</label>
+<input
+ type="email"
+ id="email"
+ name="email"
+ placeholder="you@example.com"
+ autocomplete="email"
+ required>
+</div>
+
+<div class="form-group">
+<label for="position">POSITION YOU'RE APPLYING FOR *</label>
+<select id="position" name="Position Applying For" required>
+<option value="">Select a position</option>
+<option>Sound Designer</option>
+<option>Voice Actor</option>
+<option>Animator</option>
+<option>Story Writer</option>
+<option>3D Asset Creator</option>
+<option>Streamer / Content Creator</option>
+<option>Multiple Positions</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="experience">EXPERIENCE LEVEL *</label>
+<select id="experience" name="Experience Level" required>
+<option value="">Select your experience</option>
+<option>Beginner / Learning</option>
+<option>Some Experience</option>
+<option>Intermediate</option>
+<option>Experienced</option>
+<option>Professional</option>
+</select>
+</div>
+
+<div class="form-group full">
+<label for="skills">SKILLS, SOFTWARE & TOOLS</label>
+<input
+ type="text"
+ id="skills"
+ name="Skills and Software"
+ placeholder="Example: Blender, Unreal Engine, Maya, Photoshop, Audacity...">
+<span class="field-help">List the tools, programs, and skills you are comfortable using.</span>
+</div>
+
+<div class="form-group full">
+<label for="portfolio">PORTFOLIO, WEBSITE, OR DEMO REEL</label>
+<input
+ type="url"
+ id="portfolio"
+ name="Portfolio or Demo Reel"
+ placeholder="https://">
+<span class="field-help">Share examples of your previous work if available. This is optional for beginners.</span>
+</div>
+
+<div class="form-group">
+<label for="availability">WEEKLY AVAILABILITY *</label>
+<select id="availability" name="Weekly Availability" required>
+<option value="">Select availability</option>
+<option>1–5 hours</option>
+<option>5–10 hours</option>
+<option>10–15 hours</option>
+<option>15–20 hours</option>
+<option>20+ hours</option>
+<option>Varies week to week</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="location">COUNTRY / TIME ZONE</label>
+<input
+ type="text"
+ id="location"
+ name="Country and Time Zone"
+ placeholder="Example: United States / Central Time">
+</div>
+
+<div class="form-group full">
+<label for="about">TELL US ABOUT YOURSELF *</label>
+<textarea
+ id="about"
+ name="About Yourself"
+ placeholder="Tell us about your background, interests, and experience..."
+ required></textarea>
+</div>
+
+<div class="form-group full">
+<label for="motivation">WHY WOULD YOU LIKE TO JOIN WITHERBLOOM STUDIOS? *</label>
+<textarea
+ id="motivation"
+ name="Why You Want to Join"
+ placeholder="What interests you about our studio? What would you like to contribute?"
+ required></textarea>
+</div>
+
+<div class="form-group full">
+<label for="additional">ANYTHING ELSE YOU'D LIKE US TO KNOW?</label>
+<textarea
+ id="additional"
+ name="Additional Information"
+ placeholder="Additional details, questions, or ideas..."></textarea>
+</div>
+
+<div class="form-group full">
+<div class="checkbox-group">
+<input
+ type="checkbox"
+ id="unpaid"
+ name="Unpaid Position Acknowledgment"
+ value="Acknowledged"
+ required>
+<label for="unpaid">
+I understand that these are currently unpaid, voluntary opportunities. I understand that future compensation is not guaranteed and would depend on project success, available funding, and separate agreements.
+</label>
+</div>
+</div>
+
+<div class="form-group full">
+<div class="checkbox-group">
+<input
+ type="checkbox"
+ id="accuracy"
+ name="Application Accuracy Confirmation"
+ value="Confirmed"
+ required>
+<label for="accuracy">
+I confirm that the information I provided is accurate and that Witherbloom Studios may contact me regarding this application.
+</label>
+</div>
+</div>
+
+</div>
+
+<button class="submit-button" type="submit">
+SUBMIT MY APPLICATION →
+</button>
+
+<p class="privacy-note">
+Your application will be submitted to Witherbloom Studios for review. Please do not include passwords, financial information, or other sensitive personal information.
+</p>
+
+</form>
+</div>
+
+</main>
+
+<footer>
+<div class="footer-inner">
+<p>© 2026 Witherbloom Studios. All rights reserved.</p>
+<a href="index.html">BACK TO WITHERBLOOM STUDIOS →</a>
+</div>
+</footer>
+
+</body>
+</html>
