@@ -226,9 +226,7 @@ nav a:hover{color:var(--green-bright)}
 
 /* EXIT 13 IMAGE GALLERY */
 
-.exit-gallery{
- margin:38px 0 0;
-}
+.exit-gallery{margin:38px 0 0}
 
 .gallery-heading{
  margin:0 0 15px;
@@ -537,8 +535,6 @@ section{
  font-size:9px;
 }
 
-/* GAME CARD ARTWORK */
-
 .game-art{
  display:block;
  width:100%;
@@ -619,7 +615,6 @@ section{
 }
 
 .about-copy{max-width:760px}
-
 .about-copy .section-heading{margin-bottom:25px}
 
 .about-copy p{
@@ -646,6 +641,82 @@ section{
 }
 
 .text-link:hover{color:white}
+
+/* JOIN OUR STUDIO */
+
+.join-section{
+ max-width:none;
+ padding:85px 8%;
+ background:
+ radial-gradient(ellipse at 90% 20%,#1b3020 0%,transparent 48%),
+ linear-gradient(120deg,#101a12,#0b120d);
+ border-top:1px solid #2a3b2c;
+ border-bottom:1px solid #2a3b2c;
+}
+
+.join-inner{
+ max-width:1000px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ gap:55px;
+ align-items:center;
+}
+
+.join-copy{max-width:620px}
+
+.join-copy p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:2;
+}
+
+.join-roles{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:23px;
+}
+
+.join-role{
+ padding:12px 14px;
+ border:1px solid #304432;
+ background:#111d14;
+ color:#c9d9c2;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+.join-note{
+ padding:25px;
+ border:1px solid #405640;
+ background:#111b13;
+}
+
+.join-note h3{
+ margin:0 0 12px;
+ color:#c9dfba;
+ font-family:var(--serif);
+ font-size:24px;
+ font-weight:normal;
+}
+
+.join-note p{
+ margin:0 0 17px;
+ color:#aebcab;
+ font-size:12px;
+ line-height:1.9;
+}
+
+.join-disclaimer{
+ padding-top:14px;
+ margin-top:14px;
+ border-top:1px solid #344535;
+ color:#899889;
+ font-size:10px;
+ line-height:1.8;
+}
 
 /* STUDIO UPDATES */
 
@@ -777,6 +848,7 @@ footer{
  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .chick-card{grid-column:1/-1;min-height:350px}
  .footer-main{gap:30px}
+ .join-inner{grid-template-columns:1fr;gap:30px}
 }
 
 /* MOBILE */
@@ -834,6 +906,10 @@ footer{
  .game-card{min-height:350px}
  .chick-card{grid-column:auto}
 
+ .join-section{padding:65px 7%}
+ .join-roles{grid-template-columns:1fr}
+ .join-note{padding:20px}
+
  .info-grid{
   grid-template-columns:1fr;
   gap:40px;
@@ -869,6 +945,7 @@ footer{
 <a href="#games">GAMES</a>
 <a href="about.html">ABOUT</a>
 <a href="news.html">NEWS</a>
+<a href="careers.html">JOIN OUR STUDIO</a>
 <a href="https://witherbloom-studios.github.io/playtest.html">PLAYTEST</a>
 <a href="contact.html">CONTACT</a>
 <a href="press-kit.html">PRESS KIT</a>
@@ -908,7 +985,6 @@ In Exit 13, your new life in a small rural town takes a terrifying turn when a t
 </div>
 
 <div class="gallery-grid">
-
 <div class="gallery-card">
 <img src="Exit13_GasStation.png" alt="The gas station in Exit 13">
 <div class="gallery-caption">THE GAS STATION</div>
@@ -918,7 +994,6 @@ In Exit 13, your new life in a small rural town takes a terrifying turn when a t
 <img src="Exit13_TheHollow.png" alt="The Hollow monster from Exit 13">
 <div class="gallery-caption">THE HOLLOW</div>
 </div>
-
 </div>
 </div>
 
@@ -1012,7 +1087,7 @@ Step onto the farmyard field. Choose your chick, swing for the fences, and unlea
 </div>
 </section>
 
-<!-- ABOUT: TEXT ONLY -->
+<!-- ABOUT -->
 
 <section id="about">
 <div class="about-copy">
@@ -1030,6 +1105,50 @@ From unsettling horror environments to imaginative worlds, every project begins 
 <a class="text-link" href="about.html">MEET THE STUDIO <span>→</span></a>
 </div>
 </section>
+
+<!-- JOIN OUR STUDIO -->
+
+<div class="join-section" id="join">
+<div class="join-inner">
+
+<div class="join-copy">
+<span class="section-kicker">BECOME PART OF SOMETHING NEW</span>
+<h2 class="section-heading">JOIN OUR STUDIO</h2>
+
+<p>
+Great games are built by people with different skills, ideas, and creative perspectives. Witherbloom Studios is looking to connect with passionate individuals interested in helping bring original game worlds and experiences to life.
+</p>
+
+<p>
+Whether your strengths are in sound, animation, storytelling, 3D creation, voice acting, or content creation, there may be a place for you on our team.
+</p>
+
+<div class="join-roles">
+<div class="join-role">SOUND DESIGNERS</div>
+<div class="join-role">VOICE ACTORS</div>
+<div class="join-role">ANIMATORS</div>
+<div class="join-role">STORY WRITERS</div>
+<div class="join-role">3D ASSET CREATORS</div>
+<div class="join-role">STREAMERS & CONTENT CREATORS</div>
+</div>
+</div>
+
+<div class="join-note">
+<h3>Help Build What's Next.</h3>
+<p>
+We're building a creative team as our studio and projects grow. If you're interested in contributing your skills, learning alongside other creators, and helping develop independent games, we'd like to hear from you.
+</p>
+
+<a class="button" href="careers.html">VIEW OPPORTUNITIES & APPLY</a>
+
+<div class="join-disclaimer">
+<strong>IMPORTANT COMPENSATION INFORMATION</strong>
+Positions are currently unpaid, and participation is voluntary. We hope to introduce compensation as projects launch successfully and funding becomes available. Future payment is not guaranteed, and any compensation arrangements would be discussed and agreed upon separately.
+</div>
+</div>
+
+</div>
+</div>
 
 <!-- NEWS AND CONTACT -->
 
@@ -1091,6 +1210,7 @@ Independent game development focused on distinctive worlds, immersive experience
 <a href="chick-ball.html">Chick Ball</a>
 <a href="https://witherbloom-studios.github.io/playtest.html">Playtesting</a>
 <a href="about.html">About the Studio</a>
+<a href="careers.html">Join Our Studio</a>
 </div>
 </div>
 
