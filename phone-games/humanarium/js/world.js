@@ -78,7 +78,7 @@ class Sleeve {
   constructor(m, r0, r1) { this.N = 18; this.S = 14; this.r0 = r0; this.r1 = r1; const n = (this.N + 1) * (this.S + 1), g = new T.BufferGeometry(), ix = []; g.setAttribute('position', new T.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(n * 3), 3)); for (let i = 0; i < this.N; i++) for (let j = 0; j < this.S; j++) { const a = i * (this.S + 1) + j, b = a + this.S + 1; ix.push(a, a + 1, b, b, a + 1, b + 1); } g.setIndex(ix); this.m = new T.Mesh(g, m); this.m.castShadow = this.m.receiveShadow = true; this.m.frustumCulled = false; }
   set(a, e, b) {
     const P = this.m.geometry.attributes.position, Q = this.m.geometry.attributes.normal, p = V3(), d = V3(), u = V3(), v = V3(); let k = 0;
-    for (let i = 0; i <= this.N; i++) { const t = i / this.N, s = 1 - t; p.set(0, 0, 0).addScaledVector(a, s * s).addScaledVector(e, 2 * s * t).addScaledVector(b, t * t); d.set(0, 0, 0).addScaledVector(a, -2 * s).addScaledVector(e, 2 * s - 2 * t).addScaledVector(b, 2 * t).normalize(); u.set(0, .25, 1).cross(d).normalize(); v.crossVectors(d, u); const fold = Math.exp(-((t - .52) ** 2) * 26) * sin(t * 62) * .035 + (t > .8 ? sin(t * 95) * .018 : 0), r = lerp(this.r0, this.r1, t) + sin(t * PI) * .06 + fold; for (let j = 0; j <= this.S; j++, k++) { const g = j / this.S * PI * 2, c = cos(g), z = sin(g); P.setXYZ(k, p.x + (u.x * c + v.x * z) * r, p.y + (u.y * c + v.y * z) * r, p.z + (u.z * c + v.z * z) * r); Q.setXYZ(k, u.x * c + v.x * z, u.y * c + v.y * z, u.z * c + v.z * z); } }
+    for (let i = 0; i <= this.N; i++) { const t = i / this.N, s = 1 - t; p.set(0, 0, 0).addScaledVector(a, s * s).addScaledVector(e, 2 * s * t).addScaledVector(b, t * t); d.set(0, 0, 0).addScaledVector(a, -2 * s).addScaledVector(e, 2 * s - 2 * t).addScaledVector(b, 2 * t).normalize(); u.set(0, .25, 1).cross(d).normalize(); v.crossVectors(d, u); const fold = Math.exp(-((t - .52) ** 2) * 26) * sin(t * 62) * .035 + (t > .8 ? sin(t * 95) * .018 : 0), r = lerp(this.r0, this.r1, t) + (this.r0 < .1 ? 0 : sin(t * PI) * .06 + fold); for (let j = 0; j <= this.S; j++, k++) { const g = j / this.S * PI * 2, c = cos(g), z = sin(g); P.setXYZ(k, p.x + (u.x * c + v.x * z) * r, p.y + (u.y * c + v.y * z) * r, p.z + (u.z * c + v.z * z) * r); Q.setXYZ(k, u.x * c + v.x * z, u.y * c + v.y * z, u.z * c + v.z * z); } }
     P.needsUpdate = Q.needsUpdate = true;
   }
 }
@@ -260,7 +260,7 @@ W.light = t => {
   W.sky.material.color.copy(cA.set(a[1])).lerp(cB.set(b[1]), u); W.amb.color.copy(cA.set(a[2])).lerp(cB.set(b[2]), u); W.sun.color.copy(cA.set(a[3])).lerp(cB.set(b[3]), u);
   W.amb.intensity = lerp(a[4], b[4], u) * PI; W.sun.intensity = lerp(a[5], b[5], u) * PI;
   W.night = t > .66 && t < .76 ? (t - .66) / .1 : t >= .76 && t < .94 ? 1 : t >= .94 ? 1 - (t - .94) / .06 : 0;
-  W.stars.material.opacity = W.night; W.earth.material.opacity = W.night; W.moons.forEach(m => m.material.opacity = .25 + .75 * W.night); W.scene.background = W.bgDark ? (W.darkC || (W.darkC = new T.Color(0x39424f))) : W.sky.material.color; if (W.bedHalo) W.bedHalo.material.opacity = .12 + W.night * .5;
+  W.stars.material.opacity = W.night; W.earth.material.opacity = W.night; W.moons.forEach(m => m.material.opacity = .25 + .75 * W.night); W.scene.background = W.bgDark ? W.bgC || (W.darkC || (W.darkC = new T.Color(0x39424f))) : W.sky.material.color; if (W.bedHalo) W.bedHalo.material.opacity = .12 + W.night * .5;
   W.halos.forEach(h => h.material.opacity = W.night * .34);
 };
 
