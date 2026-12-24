@@ -60,6 +60,7 @@ W.resize = () => { const w = innerWidth, h = innerHeight; W.ren.setSize(w, h, fa
 
 /* ---- the world moves a little ---- */
 W.live = (dt, t) => {
+  W.matTick(dt);
   W.sway.forEach(q => { q[0].rotation.x = q[1] + sin(t * 1.1 + q[3]) * .05; q[0].rotation.z = q[2] + sin(t * .9 + q[3] * 1.7) * .06; });
   W.clouds.forEach((c, i) => { c.position.x += dt * (.22 + i * .06); if (c.position.x > 48) c.position.x = -48; });
   W.curt.forEach((c, i) => { c.rotation.z = sin(t * .55 + i * 2) * .012; c.scale.x = 1 + sin(t * .8 + i) * .02; });
@@ -182,6 +183,20 @@ W.buildHab = (tier, rooms) => {
   if (tier === 0 && rooms > 1) [2.5, -2.5].slice(rooms > 2 ? 0 : 1).forEach(x => g.add(noCast(box(.6, .02, .5, 0xe9e2c6, x, L.H + .03, -HALF - .03)), noCast(box(.55, .4, .015, 0xe9e2c6, x, .3, HALF + .125))));
   const cx = (W.minX + W.maxX) / 2, cz = (W.frontZ - HALF) / 2; W.cx = cx; W.cz = cz;
   const sc = W.sun.shadow.camera, e = 5.5 + rooms * .95; sc.left = -e - 1; sc.right = e + 1; sc.top = e; sc.bottom = -e; sc.near = 1; sc.far = 60; sc.updateProjectionMatrix(); W.sun.target.position.set(cx, 0, cz); W.sun.position.set(cx - 9, 19, cz + 10);
+};
+
+/* the selling mat, and the neighbours who buy things */
+W.mat = (on, hot) => {
+  if (!W.matG) { const g = W.matG = new T.Group(), q = new T.Group(); q.add(noCast(box(9.6, .03, 3.5, C.teal, 0, 0, 0)), noCast(box(9.2, .034, 3.1, 0xf3e3bd, 0, .002, 0))); for (let i = 0; i < 17; i++) q.add(noCast(box(.26, .036, 3.1, i % 2 ? 0xeed39a : 0xf3e3bd, -4.45 + i * .556, .004, 0))); for (let i = 0; i < 24; i++) [-1, 1].forEach(k => q.add(noCast(box(.16, .02, .16, C.teal, -4.65 + i * .404, 0, k * 1.82)))); bake(q);
+    const c = document.createElement('canvas'); c.width = 384; c.height = 160; const x = c.getContext('2d'); x.fillStyle = '#fbf3d9'; x.fillRect(0, 0, 384, 160); x.strokeStyle = '#c9573f'; x.lineWidth = 12; x.strokeRect(14, 14, 356, 132); x.fillStyle = '#c9573f'; x.font = '900 76px ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('FOR SALE', 192, 84, 316); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace;
+    const sg = grp(box(.1, .95, .1, C.woodD, 0, .45, -.05), box(1.75, .78, .09, C.woodL, 0, 1.0, 0)), f = noCast(new T.Mesh(new T.PlaneGeometry(1.6, .667), new T.MeshToonMaterial({ map: t, gradientMap: softRamp }))); f.position.set(0, 1.0, .052); f.receiveShadow = true; sg.add(f); W.sign = sg; g.add(q, sg); W.scene.add(g); }
+  W.matG.position.set(W.cx, -.108, W.frontZ + 2.45); W.sign.position.set(W.cam.aspect < .8 ? 0 : -5.45, 0, W.cam.aspect < .8 ? -1.98 : -.6); W.sign.rotation.set(-.1, W.cam.aspect < .8 ? 0 : .2, .03); W.matOn = on; W.matHot = !!hot; if (on) W.matG.visible = true;
+};
+W.matTick = dt => { const g = W.matG; if (!g) return; W.matS = clamp((W.matS || 0) + (W.matOn ? dt * 4 : -dt * 4), 0, 1); const e = ss(0, 1, W.matS), h = W.matH = lerp(W.matH || 0, W.matHot && W.matOn ? 1 : 0, Math.min(1, dt * 12)); g.visible = W.matS > .01; g.scale.set((.6 + .4 * e) * (1 + h * .025), e || .001, (e || .001) * (1 + h * .05)); W.matHot = false; };
+W.buyer = side => {
+  const [c, d, k, k2] = [[0xf0b48a, 0xd9926a, 0x86608a, 0xf3e3bd], [0x9fd3b4, 0x7ab795, 0xc9573f, 0xf6ecd2], [0xf2cf7a, 0xd8ae52, 0x3b6a72, 0xf3e3bd], [0xe9a6b8, 0xcf8299, 0x4d5a90, 0xf2c35a]][Math.floor(Math.random() * 4)], sk = SM(c), sd2 = SM(d), H = new T.Group();
+  H.add(sph(1, sk, 0, 1.45, 0, .74, .68, .55, 20), cyl(.62, .7, .5, M(k2), 0, 2.35, 0, 20)); [[-.2, 1.6, .5], [.25, 1.75, .44], [0, 1.95, .4]].forEach(p => H.add(noCast(sph(.09, sd2, p[0], p[1], p[2], 1, 1, .4, 8)))); const F = [[-.42, .28], [0, .36], [.42, .28], [0, -.4]].map((p, i) => { const f = new T.Group(); f.position.set(p[0], 1.15, p[1]); f.add(cap(.2, .62, sk, 0, -.4, 0), noCast(sph(.13, sd2, 0, -.8, i === 3 ? -.12 : .12, .8, .6, .6, 8))); bake(f); H.add(f); return f; }); bake(H, 0, F); const sl = new Sleeve(M(k), .95, .6); W.scene.add(H, sl.m); const last = V3(); let init = 0;
+  return { set(p, g, dt) { if (!init) { last.copy(p); init = 1; } const vx = clamp((p.x - last.x) / Math.max(dt, .005) * -.02, -.4, .4); last.copy(p); H.position.set(p.x, p.y - .35, p.z); H.rotation.z = lerp(H.rotation.z, vx, .2); F.forEach((f, i) => { const o = 1 - g; f.rotation.x = i === 3 ? .55 * o - .12 * g : -.5 * o + .12 * g; f.rotation.z = (i === 3 ? 0 : i - 1) * (.3 * o); }); sl.set(V3(W.cx + side * 19, 7.5, p.z + 3), V3(p.x + side * 6, p.y + 6.5, p.z + 1), V3(p.x - sin(H.rotation.z) * 2.2, p.y + 2.1, p.z)); }, done() { W.scene.remove(H, sl.m); unbake(H); sl.m.geometry.dispose(); } };
 };
 
 /* pictures, shelves and hooks, so walls are not just walls */
