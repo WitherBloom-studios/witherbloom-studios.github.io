@@ -144,6 +144,7 @@ faces.grin = faces.joy; faces.frown = faces.sad;
 const SITL = { seat: 1, L: -1.45, r: -1.45, Lk: 1.4, rk: 1.4, Lo: .1, rO: .1 };
 const sitY = -.44;
 const poses = {
+  jog: (t, h) => { h.wp = t * 11.5; return { ...poses.walk(t, h), tx: .2, hx: -.12, le: -1.4, Re: -1.4, k: 28, nolook: 1, f: t % 7 > 4 ? 'pant' : 'strain' }; },
   /* breaking out */
   paraglide: t => ({ free: 1, lx: -2.9, Rx: -2.9, lo: .35, ro: .35, le: -.1, Re: -.1, lg: 1, rg: 1, L: -.5 + sin(t * 5) * .25, r: -.5 - sin(t * 5) * .25, Lk: .8, rk: .8, tz: sin(t * 2.4) * .12, k: 14, f: 'joy' }),
   hoist: t => ({ L: -.32, r: -.32, Lk: .6, rk: .6, Lo: .16, rO: .16, tx: .05, bx: sin(t * 3) * .025, lx: -2.7, Rx: -2.7, lo: .45, ro: .45, le: -1.2, Re: -1.2, lg: .7, rg: .7, hx: -.12, nolook: 1, k: 15, f: 'strain' }),

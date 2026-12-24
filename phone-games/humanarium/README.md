@@ -19,6 +19,8 @@ It starts in an empty cardboard box. Watch what it does, work out what it needs,
 - Once you have two pets they each get **missions**, and they start plotting **breakouts**. Catch them, tap **Fix** on the damage, and buy security in Habitat.
 - Add rooms one at a time, then move up: Cardboard Box, Wooden Pen, Little House, Humanarium.
 
+- Finish all nine rooms and the alien moves them to **the Wall**: forty empty rooms behind glass to unlock, look into, pull out onto the table, furnish, paint and rearrange.
+
 Computer keys: `W` or `Space` watch, `G` give, `B` guide, `S` shop, `H` habitat. Drag to look around, scroll to zoom.
 
 The game saves by itself in your browser.
@@ -27,6 +29,6 @@ The game saves by itself in your browser.
 
 - `js/data.js`: every need, clue, item, room, price and habit. The easiest place to add your own.
 - `js/models.js`: item models. `js/human.js`: humans and their animations.
-- `js/world.js`: the alien, the room and the habitats. `js/game.js`: the game itself.
+- `js/world.js`: the alien, the room and the habitats. `js/wall.js`: the Wall. `js/game.js`: the game itself.
 
 A Witherbloom Studios game. Concept inspired by the "pet human" animations of @papermoonclips. All characters, art, sound and writing here are original. 3D drawing uses [three.js](https://threejs.org) (MIT license, see `js/three-LICENSE.txt`).

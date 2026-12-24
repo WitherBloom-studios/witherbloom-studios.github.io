@@ -118,6 +118,22 @@ D.items = {
   snail:{decor:1,n:'Pet Snail',t:'A pet for your pet',cost:120,f:[.8,.8],use:{x:0,z:.8,yaw:Math.PI,pose:'petSnail',d:7}},
   matchbox:{decor:1,friend:1,n:'Matchbox Bed',t:'For the second human',cost:60,f:[1.4,2.1],use:{x:0,z:.12,yaw:0,pose:'sleep',d:20,on:1,y:.36}},
   tramp:{decor:1,n:'Jam Lid Trampoline',t:'Ceiling not included',cost:110,f:[1.5,1.5],use:{x:0,z:0,yaw:0,pose:'bounce',d:8,on:1,y:.35}},
+  /* furniture for the Wall */
+  sofa:{decor:1,wall:1,n:'Squashy Sofa',t:'Seats one human, sideways',cost:110,f:[2.3,1.1],use:{x:0,z:.16,yaw:0,pose:'sitArm',d:11,on:1,y:.46}},
+  beanbag:{decor:1,wall:1,n:'Beanbag',t:'Eats humans slowly',cost:70,f:[1.2,1.2],use:{x:0,z:.1,yaw:0,pose:'sitArm',d:10,on:1,y:.3}},
+  arcade:{decor:1,wall:1,fun:1,n:'Arcade Machine',t:'It shouts INSERT COIN at me',cost:190,f:[1,.9],use:{x:0,z:.85,yaw:Math.PI,pose:'piano',d:10}},
+  tank:{decor:1,wall:1,n:'Fish Tank',t:'Pets in a tank. How strange',cost:150,f:[1.7,.8],use:{x:0,z:.85,yaw:Math.PI,pose:'gaze',d:9}},
+  tent:{decor:1,wall:1,n:'Tiny Tent',t:'A house inside the house',cost:130,f:[1.8,1.6],use:{x:0,z:.35,yaw:0,pose:'sockSit',d:11,on:1,y:.03}},
+  disco:{decor:1,wall:1,fun:1,n:'Dance Floor',t:'It lights up. So do they',cost:210,f:[2,2],use:{x:0,z:0,yaw:0,pose:'dance',d:11,on:1,y:.1}},
+  tv:{decor:1,wall:1,fun:1,n:'Television',t:'A box of even smaller humans',cost:170,f:[1.6,.7],use:{x:0,z:1.1,yaw:Math.PI,pose:'conduct',d:9}},
+  guitar:{decor:1,wall:1,fun:1,n:'Guitar on a Stand',t:'Six rubber bands, but posh',cost:120,f:[.8,.6],use:{x:0,z:.7,yaw:0,pose:'pluck',d:9}},
+  mill:{decor:1,wall:1,n:'Running Belt',t:'It runs and stays here. Genius',cost:160,f:[1.1,1.9],use:{x:0,z:.1,yaw:Math.PI,pose:'jog',d:9,on:1,y:.2}},
+  paint:{decor:1,wall:1,fun:1,n:'Paint Easel',t:'It only paints me',cost:95,f:[1.1,.7],use:{x:0,z:.85,yaw:Math.PI,pose:'scribble',d:10}},
+  soda:{decor:1,wall:1,n:'Soda Machine',t:'Wet, but with bubbles',cost:180,f:[1.1,.8],use:{x:0,z:.8,yaw:Math.PI,pose:'drink',d:6}},
+  palm:{decor:1,wall:1,n:'Potted Palm',t:'Pretends to be a holiday',cost:75,f:[1,1]},
+  statue:{decor:1,wall:1,n:'Statue of Me',t:'They asked for it. I think',cost:140,f:[1,1]},
+  lava:{decor:1,wall:1,n:'Blob Lamp',t:'Very slow weather',cost:85,f:[.6,.6]},
+  shelfy:{decor:1,wall:1,n:'Trinket Shelf',t:'Holds small important things',cost:80,f:[1.5,.5]},
   /* things that are almost never the answer */
   battery:{decoy:1,n:'Battery',t:'Maybe it ran out?'}, button:{decoy:1,n:'Coat Button',t:'Round. Has holes'}, comb:{decoy:1,n:'Comb',t:'For its fluff'},
   pepper:{decoy:1,n:'Pepper Pot',t:'Adds zing'}, icecube:{decoy:1,n:'Ice Cube',t:'Refreshing'}, magnet:{decoy:1,n:'Magnet',t:'Science'},
@@ -179,6 +195,7 @@ D.useNotes = {
   sleep:'It makes a tiny engine noise when it is off.', fun:'Same game, forty times. It is delighted every time.', sit:'It said "oof" going down AND coming up.',
   clean:'It sings in there. The songs have only one word.', loo:'I looked away. I am a professional.', cook:'It set off a small alarm and called it "done".',
   books:'It laughed at the paper. The paper is flat.', nature:'It told a tomato it was doing a great job.', build:'It built a chair for me. It is the size of my fingernail. I love it.',
+  sofa:'It lies on it sideways. There is a correct way and it refuses.', beanbag:'It has been swallowed. It seems happy.', arcade:'It shouted at the box. The box won.', tank:'It is telling the fish about me.', tent:'It went inside something that was already inside.', disco:'The floor told it to dance and it obeyed.', tv:'It cried at a dog. The dog was fine.', guitar:'Three notes. The same three notes. For an hour.', mill:'It ran a very long way to nowhere.', paint:'It painted my portrait. I have never looked better.', soda:'It drank the bubbles and then made a noise about it.',
   music:'My chest feels strange. Make it play the song again.', stars:'It found the small blue one and went very quiet.', radio:'The box made noise and its legs could not help it.',
   snail:'It named the snail after me.', tramp:'Up. Down. Up. Joy is very simple.'
 };
