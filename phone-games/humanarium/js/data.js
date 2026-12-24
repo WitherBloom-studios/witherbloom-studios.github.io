@@ -63,7 +63,7 @@ D.needs = [
     clues:['There are wavy lines coming off it.','It sniffed its own arm and looked betrayed.','It is scratching everywhere and avoiding my eyes.'],
     learned:'Wet goes ON them too. In a big cup. They sing while it happens.',
     wrong:[['pepper','I seasoned it. It did not want to be seasoned.'],['comb','Tidier. Still wavy lines.'],['flower','It smells like flower AND human now. Worse, somehow.']] },
-  { id:'loo', r:4, meter:'Loo', rate:100/270, word:'TOILET', pose:'hop', name:'The Private Matter',
+  { id:'loo', r:4, meter:'Toilet', rate:100/270, word:'TOILET', pose:'hop', name:'The Private Matter',
     clues:['It is doing a dance with its knees together.','It asked me something urgently. I waved. It did not wave back.','It is looking at the plant pot in a way I do not trust.'],
     learned:'They need a special chair with a hole. You must NOT watch. I have been told.',
     wrong:[['bell','I thought it was dancing, so I gave it music. This made things worse.'],['spool','It sat on the wrong chair. I do not want to talk about it.'],['key','It crossed its legs harder.']] },
