@@ -1,21 +1,28 @@
 /* HUMANARIUM: turning furniture around, and everybody having an opinion about new things */
 'use strict';
-const TDEF = {}, QT = PI / 2;
+const TDEF = {}, QT = PI / 2; Object.keys(D.items).forEach(k => { D.items[k].id0 = k; });
 function turned(id, r) { // the same item facing another way: footprint, and where a human stands or sits
-  const d = D.items[id]; r = ((r || 0) % 4 + 4) % 4; if (!r) return d; const k = id + '|' + r; if (TDEF[k]) return TDEF[k];
+  const d = D.items[id]; d.id0 = id; r = ((r || 0) % 4 + 4) % 4; if (!r) return d; const k = id + '|' + r; if (TDEF[k]) return TDEF[k];
   const c = [1, 0, -1, 0][r], s = [0, 1, 0, -1][r], n = Object.assign({}, d, { r, f: r % 2 ? [d.f[1], d.f[0]] : d.f }); if (d.use) { const u = d.use; n.use = Object.assign({}, u, { x: u.x * c + u.z * s, z: -u.x * s + u.z * c, yaw: (u.yaw || 0) + r * QT }); } return TDEF[k] = n;
 }
 const front = (s, d, side = 0) => { const a = (s.def.r || 0) * QT; return [s.x + sin(a) * d + cos(a) * side, s.z + cos(a) * d - sin(a) * side]; }, deep = s => (s.def.r % 2 ? s.def.f[0] : s.def.f[1]) / 2; // a spot in front of an item, wherever its front is
+function useSpot(s) { // where to stand to use it: its front, or the nearest side that is not against a wall or another item
+  const u = s.def.use, base = D.items[s.id], b = base.use, r0 = s.def.r || 0, gap = b.z - base.f[1] / 2, rm = roomAt(s.x, s.z), c = rm < 0 ? null : rc(rm), hw = W.big ? 4.8 : 2.32;
+  const clear = (x, z) => (!c || abs(x - c.x) < hw && abs(z - c.z) < 2.32) && !Object.values(slots).some(o => o !== s && !o.out && !o.def.flat && abs(x - o.x) < o.def.f[0] / 2 + .12 && abs(z - o.z) < o.def.f[1] / 2 + .12);
+  if (b.z <= 0 || clear(s.x + u.x, s.z + u.z)) return [s.x + u.x, s.z + u.z, u.yaw];
+  for (const q of [1, 3, 2]) { const a = (r0 + q) * QT, d = base.f[q % 2 ? 0 : 1] / 2 + gap, x = s.x + sin(a) * d, z = s.z + cos(a) * d; if (clear(x, z)) return [x, z, (b.yaw || 0) + a]; }
+  return [s.x + u.x, s.z + u.z, u.yaw];
+}
 const Turn = {
   s: null, t: 0,
   show(s, t = 6) { this.s = s; this.t = t; if (!s.out && !S.tips.turn && S.tips.sell) { S.tips.turn = 1; think('I can turn furniture to face another way. The button is right above it.'); } },
   go(s) {
     if (!s || !slots[s.key] || s.sold || G0.mode !== 'play' || G0.modal || G0.mini) return; const k = rec(s.key), held = press && press.drag && press.drag.s === s; this.show(s);
     if (all().some(a => a.task && a.task.slot === s.key && a.task.started && (a.task.pose.includes('leep') || a.task.kind === 'bath'))) return think('Somebody is using that. I will turn it when they get out.', 1);
-    const r0 = k.r || 0; let done = 0;
+    const r0 = k.r || 0, rm = roomAt(s.x, s.z), was = rm < 0 || s.out ? null : span(s.def, rm).map((v, i) => abs((i < 2 ? s.x : s.z) - v) < .06); let done = 0;
     for (let i = 1; i < 4 && !done; i++) {
       const r = (r0 + i) % 4, d = turned(s.id, r); let p = [s.x, s.z];
-      if (!held && !s.out) { if (!fits(d, s.x, s.z, s.key)) { p = findSpot(d, s.x, s.z, s.key); if (!p || Math.hypot(p[0] - s.x, p[1] - s.z) > 1.8) continue; } }
+      if (!held && !s.out) { if (was) { const v = span(d, rm); p = [was[0] ? v[0] : was[1] ? v[1] : s.x, was[2] ? v[2] : was[3] ? v[3] : s.z]; } if (!fits(d, p[0], p[1], s.key)) { p = findSpot(d, p[0], p[1], s.key); if (!p || Math.hypot(p[0] - s.x, p[1] - s.z) > 1.8) continue; } }
       all().forEach(a => { if (a.task && a.task.slot === s.key) a.endTask(); }); k.r = r; s.def = d; done = i; if (!held && !s.out) { s.x = k.x = p[0]; s.z = k.z = p[1]; }
     }
     if (!done) return think('There is no room to turn it here. I should move it first.', 1);
@@ -23,7 +30,7 @@ const Turn = {
     if (s.out && !held) { const p = tableSpot(s, s.x, s.z); s.x = k.x = p[0]; s.z = k.z = p[1]; } if (!held) { rebuildGrid(); store.set(); }
   },
   tick(dt) {
-    Object.values(slots).forEach(s => { if (s.ry === undefined) return; const g = s.g, q = 1 - Math.exp(-dt * 13); g.rotation.y = lerp(g.rotation.y, s.ry, q); if (!(press && press.drag && press.drag.s === s)) { g.position.x = lerp(g.position.x, s.x, q); g.position.z = lerp(g.position.z, s.z, q); } if (abs(g.rotation.y - s.ry) < .004) { g.rotation.y = (s.def.r || 0) * QT; if (!(press && press.drag && press.drag.s === s)) { g.position.x = s.x; g.position.z = s.z; } s.ry = undefined; } });
+    Object.values(slots).forEach(s => { if (s.ry === undefined) return; const g = s.g, q = 1 - Math.exp(-dt * 13); g.rotation.y = lerp(g.rotation.y, s.ry, q); if (!(press && press.drag && press.drag.s === s)) { g.position.x = lerp(g.position.x, s.x, q); g.position.z = lerp(g.position.z, s.z, q); } if (abs(g.rotation.y - s.ry) < .004 && (press && press.drag && press.drag.s === s || Math.hypot(g.position.x - s.x, g.position.z - s.z) < .01)) { g.rotation.y = (s.def.r || 0) * QT; if (!(press && press.drag && press.drag.s === s)) { g.position.x = s.x; g.position.z = s.z; } s.ry = undefined; } });
     if (this.s) { this.t -= dt; if (this.t <= 0 || slots[this.s.key] !== this.s || this.s.sold) this.s = null; }
   },
   draw() { // the button floats over the item
