@@ -121,7 +121,7 @@ function tubeOut(a, t) { a.mode = 'tube'; a.tube = { t, out: 1 }; a.h.root.visib
 function tubeGo(a, id) { // pop next door to use something this room does not have
   a.go(-4.2, 0, { pose: 'idle', dur: .2, kind: 'idle', yaw: -PI / 2, end: () => { dust(a.h.pos); Snd.boop(); a.mode = 'tube'; a.h.root.visible = false; a.tube = { t: 7, out: 1, id }; } });
 }
-const elsewhere = id => W.big && S.wall.rooms.some((r, i) => i !== S.wall.cur && r.own && r.items[id] && (r.items[id].supply === undefined || !D.items[id + r.items[id].lv].supply || r.items[id].supply > 0));
+const elsewhere = id => W.big && S.wall.rooms.some((r, i) => i !== S.wall.cur && r.own && (id === 'sleep' && r.decor.dbl && !r.items.sleep || r.items[id] && (r.items[id].supply === undefined || !D.items[id + r.items[id].lv].supply || r.items[id].supply > 0)));
 function tubeTick(a, dt) { const t = a.tube; t.t -= dt; if (t.t > 0) return; a.h.root.visible = true; a.mode = 'free'; a.rest = 1; const p = pathTo(-4.2, 0, -3.7, 0).pop(); a.h.pos.set(-4.55, .25, 0); a.h.yaw = PI / 2; a.exit = { a: a.h.pos.clone(), b: [p[0], p[1]], t: 0 }; Snd.boop(); if (t.id) { S.meters[t.id] = 100; const r = S.wall.rooms.find((r, i) => i !== S.wall.cur && r.own && r.items[t.id]), it = r && r.items[t.id]; if (it && it.supply) it.supply--; if (!S.tips.next) { S.tips.next = 1; think('It went through the tube and used something in another room. Clever.'); } } }
 function showWall(first) { Visit.end(1); guests.forEach(g => g.dispose()); guests = []; if ((G0.sel || 0) > 1) G0.sel = 0; if (W.minis) { W.minis.forEach(m => W.scene.remove(m.root)); W.minis = null; }  saveRoomPic(); putAway(); if (G0.watch) stopWatch(); cancelBreakout(); wipeDamage(); env('wall'); layCells(1); S.wall.sel = S.wall.cur; G0.wq = S.wall.rooms.map((r, i) => i); G0.hop = 24; wallBar(); goal(); if (!first && !S.tips.wall) { S.tips.wall = 1; think('Tap a room to choose it. Hold and drag a room to move it somewhere else on the wall.'); } store.set(); }
 const goWall = () => fade(() => showWall()), goIn = i => { const k = W.cells && W.cells[i]; if (G0.view === 'wall' && k) G0.zoomTo = k; Snd.tap(); fade(() => { G0.zoomTo = null; enterRoom(i, 'in'); }); };
@@ -177,7 +177,7 @@ function loadWall() { // coming back to a saved wall
   const w = S.wall; w.rooms.forEach((r, i) => { r.dmg = r.dmg || []; if (!r.st) r.st = defStyle(i); }); Object.keys(CT).forEach(stale); [0, 1].forEach(i => { const f = i ? S.friend : { def: S.def, name: S.name }; if (f) agents[i] = new Agent(D.humans.find(h => h.id === f.def), f.name, !i); }); $('#meters').innerHTML = ''; w.pets = Math.min(w.pets || 0, w.rooms.length - 1); w.cur = w.pets; enterRoom(w.cur, 'in'); agents.forEach(a => { if (a.mode === 'tube') { a.mode = 'free'; a.h.root.visible = true; } }); showWall(1); hud();
 }
 
-const ownsAnywhere = id => live(id) || (!!S.wall && S.wall.rooms.some(r => r.items[id] || r.decor[id]));
+const ownsAnywhere = id => live(id) || (id === 'sleep' && (live('dbl') || !!S.wall && S.wall.rooms.some(r => r.decor.dbl))) || (!!S.wall && S.wall.rooms.some(r => r.items[id] || r.decor[id]));
 
 /* ---------- more humans on the Wall ---------- */
 function openResidents(i) {
