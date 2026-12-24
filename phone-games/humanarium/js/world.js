@@ -70,7 +70,7 @@ W.live = (dt, t) => {
 };
 
 /* ---- you ---- */
-const AL = {};
+const AL = { face: V3(0, 4.6, -5) };
 /* a bendy sleeve that curves from shoulder to wrist */
 class Sleeve {
   constructor(m, r0, r1) { this.N = 18; this.S = 14; this.r0 = r0; this.r1 = r1; const n = (this.N + 1) * (this.S + 1), g = new T.BufferGeometry(), ix = []; g.setAttribute('position', new T.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(n * 3), 3)); for (let i = 0; i < this.N; i++) for (let j = 0; j < this.S; j++) { const a = i * (this.S + 1) + j, b = a + this.S + 1; ix.push(a, a + 1, b, b, a + 1, b + 1); } g.setIndex(ix); this.m = new T.Mesh(g, m); this.m.castShadow = this.m.receiveShadow = true; this.m.frustumCulled = false; }
@@ -114,10 +114,11 @@ AL.update = (dt, t, focus) => {
   AL.gt -= dt; if (AL.gt < 0) { AL.gt = .8 + Math.random() * 2; AL.jx = (Math.random() - .5) * .14; AL.jy = (Math.random() - .5) * .08; } const gx = clamp((lx - AL.g.position.x) * .045 - hd.rotation.y * .25, -.3, .3) + (AL.jx || 0), gy = -.1 + clamp(AL.look.z * -.015, -.12, .05) + (AL.jy || 0); AL.gx += (gx - AL.gx) * Math.min(1, dt * 14); AL.gy += (gy - AL.gy) * Math.min(1, dt * 14);
   AL.eyes.forEach((e, i) => { const bt = (t + i * .035) % 4.6, bl = bt < .2 ? 1 - sin(bt / .2 * PI) : 1, op = Math.max(.06, F.h * bl), x = e.x + AL.gx, y = e.y + AL.gy; e.r.set(x, y, e.w * (1 + (1 - Math.min(1, op)) * .2), e.hh * op, (F.ar || 0) * .28, .09, .02); const G = (o, dx, dy) => { const px = x + dx, py = y + dy * op; o.visible = op > .5; o.position.set(px, py, 2.2 * Math.sqrt(Math.max(.05, 1 - (px / 3.35) ** 2 - ((py - 1.75) / 2.15) ** 2)) + .05); }; G(e.gl[0], -.1, .17); G(e.gl[1], .1, -.14); });
   AL.brows.forEach((b, i) => { const s = i ? 1 : -1; b.set(b.x + AL.gx * .4, 2.72 + F.by, .36, 0, .05, .13, .02, -s * F.b * -1); }); const my = .86; AL.lips.set((F.mx || 0) + AL.gx * .3, my + F.mc * .4, F.mw, F.mo, -F.mc, .085, .03, F.mx ? .12 : 0); AL.tong.m.visible = F.mo > .1; if (F.mo > .1) AL.tong.set(AL.gx * .3, my - F.mc * .5 - F.mo * .6, F.mw * .55, F.mo * .3, 0, .02, .045);
+  hd.updateWorldMatrix(true, false); hd.localToWorld(AL.face.set(0, 1.9, 1.8));
   AL.hands.forEach(h => {
     const s = h.s; if (!h.busy) { h.tap += dt; const u = h.tap % 11, dr = u < 1.5; h.tgt.set(s * W.restX, W.restY - .38 + br * .03 - ln * .1, -2.72); h.grip = .12; h.dr = dr ? sin(u / 1.5 * PI) : 0; } else h.dr = 0;
     const w = (h.spd || 7) * 1.75, n = Math.max(1, Math.ceil(dt * w / .4)), dd = dt / n; for (let i = 0; i < n; i++) { _a.subVectors(h.tgt, h.pos).multiplyScalar(w * w).addScaledVector(h.vel, -2 * .82 * w); h.vel.addScaledVector(_a, dd); h.pos.addScaledVector(h.vel, dd); } const gw = 22, gn = Math.max(1, Math.ceil(dt * gw / .4)); for (let i = 0; i < gn; i++) { h.gv += ((h.grip - h.g) * gw * gw - 2 * .55 * gw * h.gv) * dt / gn; h.g += h.gv * dt / gn; }
-    h.rx = lerp(h.rx, (h.busy ? .12 : .28) + clamp(h.vel.z * .02, -.3, .3), Math.min(1, dt * 10)); h.rz = lerp(h.rz, clamp(-h.vel.x * .025, -.35, .35), Math.min(1, dt * 10)); h.H.position.copy(h.pos); h.H.rotation.set(h.rx, s * .12, h.rz);
+    h.up = lerp(h.up || 0, h.wave ? 1 : 0, Math.min(1, dt * 7)); h.rx = lerp(h.rx, (h.busy ? .12 : .28) + clamp(h.vel.z * .02, -.3, .3), Math.min(1, dt * 10)); h.rz = lerp(h.rz, clamp(-h.vel.x * .025, -.35, .35), Math.min(1, dt * 10)); h.H.position.copy(h.pos); h.H.rotation.set(h.rx + h.up * .2, s * .12, h.rz * (1 + h.up) + h.up * PI * .93 * s);
     h.fing.forEach((f, i) => { const r = sin(h.tap * 9 - i * 1.1 * s) * .5 + .5; f.rotation.x = .08 - h.g * .5 - h.dr * r * .45 + (h.busy ? 0 : sin(t * .9 + i) * .04); f.k.rotation.x = .12 + h.g * .75 + h.dr * r * .25; f.rotation.z = (i - 1) * .16 * (1 - h.g); }); h.th.rotation.set(-.1 + h.g * .2, 0, -s * (.45 - h.g * .85));
     _a.set(AL.g.position.x + s * 2.7, 1.5 + br * .03, AL.g.position.z + .1); _b.copy(h.pos).add(_e.set(0, 2.42, -.1).applyEuler(h.H.rotation)); const d = _b.distanceTo(_a); _e.addVectors(_a, _b).multiplyScalar(.5); _e.x += s * Math.max(.7, 4.4 - d * .28); _e.y += Math.max(.8, 2.6 - d * .12); h.sl.set(_a, _e, _b);
   });
