@@ -10,6 +10,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .bub{background:#fffaf0;padding:7px 13px;border-radius:16px;font-style:italic;color:var(--soft);max-width:230px;text-align:center;white-space:nowrap}
 .bub b{font-style:normal;color:var(--coral);letter-spacing:.02em}
 .badge{width:38px;height:38px;border-radius:50% 50% 50% 8px;background:var(--sun);display:grid;place-items:center;font-size:19px}
+.tag-price{position:absolute;left:0;top:0;pointer-events:auto;background:var(--sun);border-radius:10px;padding:4px 11px 4px 8px;min-height:32px;font-weight:800;font-size:16px;display:flex;align-items:center;gap:4px;transition:opacity .15s}
+.tag-price::after{content:'';position:absolute;inset:-6px}
 .plus{position:absolute;font-weight:800;font-size:24px;color:#fffaf0;-webkit-text-stroke:5px #7d5521;paint-order:stroke fill;animation:rise 1.2s ease-out forwards;transform:translate(-50%,-50%)}
 @keyframes rise{to{transform:translate(-50%,-90px);opacity:0}}
 .hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 12px);display:flex;flex-direction:column}
@@ -28,6 +30,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .meter i{width:46px;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.meter i b{display:block;height:100%;background:var(--teal);border-radius:9px;transition:width .4s}
 .meter.low{color:var(--coral)}.meter.low i b{background:var(--coral)}
 .grow{flex:1}
+#b-table{align-self:center;background:var(--sun);border-radius:14px;min-height:44px;padding:0 16px;margin-bottom:10px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:7px}#b-table[hidden]{display:none}.mini #b-table{visibility:hidden}
 #think{align-self:center;max-width:min(480px,100%);background:#fffaf0;border-radius:18px;padding:11px 16px;margin-bottom:12px;font-size:16px;opacity:0;transform:translateY(12px);transition:.25s;text-align:center;text-wrap:balance}
 #think.on{opacity:1;transform:none}
 .dock{align-self:center;display:flex;align-items:flex-end;gap:7px;width:100%;max-width:440px;justify-content:space-between}
