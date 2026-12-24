@@ -6,7 +6,7 @@ const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math
 const need = id => D.needs.find(n => n.id === id), KEY = 'humanarium-save-1', DAY = 300;
 const icon = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 let S = null, agents = [], slots = {}, G0 = { mode: 'title', focus: null, watch: null, modal: 0 }, clock = 0, saveT = 0;
-const fresh = () => ({ v: 1, def: 'juniper', name: '', friend: null, coins: 10, trust: 6, solved: [], quirks: [], uses: [], mystery: null, wait: 5, rooms: 1, tier: 0, items: {}, decor: {}, meters: {}, t: .06, day: 1, stash: 0, ev: 110, ended: false, tips: {}, snd: true });
+const fresh = () => ({ v: 1, def: 'juniper', name: '', friend: null, coins: 10, trust: 6, solved: [], quirks: [], duos: [], uses: [], mystery: null, wait: 5, rooms: 1, tier: 0, items: {}, decor: {}, meters: {}, t: .06, day: 1, stash: 0, ev: 110, ended: false, tips: {}, snd: true });
 const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }, set() { if (!S || !S.name) return; S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }, clear() { try { localStorage.removeItem(KEY); } catch (e) { } } };
 const has = id => S.solved.includes(id), lvl = id => (S.items[id] ? S.items[id].lv : 0), itemId = id => id + lvl(id);
 
@@ -124,20 +124,22 @@ class Agent {
       return this.use(n.id);
     }
     const my = S.mystery; if (my && Math.random() < .68) { const n = need(my.id), [x, z] = this.randomSpot(); return this.go(x, z, { pose: n.pose, dur: 11, kind: 'mystery', id: my.id, yaw: rnd(-.5, .5), words: ['ME', 'WANT', n.word] }); }
+    if (agents[1] && Math.random() < (D.duos.some(d => !S.duos.includes(d.id)) ? .36 : .24) && startDuo()) return;
     const r = Math.random();
     if (r < .42) { const own = Object.keys(slots).filter(k => live(k) && slots[k].def.use && !['food', 'water', 'sleep', 'loo'].includes(k)); const unseen = own.filter(k => !S.uses.includes(k)); if (own.length) return this.use(m.fun < 55 && live('fun') ? pick(['fun', live('tramp') ? 'tramp' : 'fun', live('radio') ? 'radio' : 'fun']) : pick(unseen.length ? unseen : own)); }
     if (r < .8) { const ok = D.quirks.filter(q => (!q.need || has(q.need)) && (!q.trust || S.trust >= q.trust)), un = ok.filter(q => !S.quirks.includes(q.id)), q = pick(un.length && Math.random() < .7 ? un : ok), [x, z] = this.randomSpot(); return this.go(x, z, { pose: q.p, dur: 9, kind: 'quirk', id: q.id, you: TO_YOU.includes(q.p), yaw: rnd(-.6, .6), words: Math.random() < .4 ? [pick(['THIS', 'MY', 'THE', 'WHAT']), pick(['BIG', 'GOOD', 'HAND', 'IS'])] : null }); }
     const [x, z] = this.randomSpot(); this.go(x, z, { pose: 'idle', dur: rnd(2, 4), kind: 'idle', yaw: rnd(-1, 1) });
   }
   chooseFriend() {
-    if (W.night > .6) { const b = agents[0].h.pos; return this.go(b.x + 1.6, b.z + 1.2, { pose: 'floorSleep', dur: 999, kind: 'idle', yaw: .4 }); }
-    const a = agents[0]; const r = Math.random();
+    if (W.night > .6) { const b = agents[0].h.pos; if (live('matchbox')) return this.use('matchbox', { dur: 999 }); return this.go(b.x + 1.6, b.z + 1.2, { pose: 'floorSleep', dur: 999, kind: 'idle', yaw: .4 }); }
+    const a = agents[0]; const r = Math.random(); this.meal = (this.meal === undefined ? 4 : this.meal) - 1;
+    if (this.meal <= 0) { this.meal = 9; const k = pick(['food', 'water']), busy = a.task && a.task.slot === k; if (live(k) && S.items[k].supply > 0 && !busy) return this.use(k); }
     if (r < .4 && a.mode === 'free') return this.go(a.h.pos.x + .8, a.h.pos.z + .3, { pose: pick(['chat', 'dance', 'chat', 'wave']), dur: 7, kind: 'idle', faceOther: 1, words: [pick(['GOOD', 'THIS', 'MY']), pick(['TOAST', 'FRIEND', 'HAND', 'SONG'])] });
     const own = Object.keys(slots).filter(k => live(k) && slots[k].def.use && !['food', 'water', 'sleep', 'loo'].includes(k) && !(a.task && a.task.slot === k)); if (r < .75 && own.length) return this.use(pick(own)); const q = pick(D.quirks), [x, z] = this.randomSpot(); this.go(x, z, { pose: q.p, dur: 7, kind: 'idle', you: TO_YOU.includes(q.p), yaw: rnd(-.6, .6) });
   }
-  isNew() { const t = this.task; if (!this.main || !t || !t.started || t.seen) return false; if (t.kind === 'mystery') return S.mystery && S.mystery.clues < 3; if (t.kind === 'quirk') return !S.quirks.includes(t.id); if (t.kind === 'use') return !S.uses.includes(t.id); return t.kind === 'gift'; }
+  isNew() { const t = this.task; if (!this.main || !t || !t.started || t.seen) return false; if (t.kind === 'mystery') return S.mystery && S.mystery.clues < 3; if (t.kind === 'quirk') return !S.quirks.includes(t.id); if (t.kind === 'duo') return t.duo.go && !S.duos.includes(t.id); if (t.kind === 'use') return !S.uses.includes(t.id); return t.kind === 'gift'; }
   update(dt) {
-    const h = this.h, p = h.pos, w = G0.watch && G0.watch.a === this, carry = AL.hands.find(q => q.carry); const tk = this.task, yours = tk && tk.started && (tk.you || tk.kind === 'beg' || tk.kind === 'gift' || (tk.kind === 'mystery' && tk.t % 5 > 2.2) || (tk.id === 'sweep' && tk.t % 5 > 3.2)), eye = !carry && (yours || this.react || this.mode === 'held' || (this.mode === 'show' && this.main)); h.lookK = eye ? .95 : .62; h.lookAt = carry && this.main ? carry.pos : eye ? AL.face : agents[1] && this.mode === 'free' && agents[1 - agents.indexOf(this)].h.pos.distanceTo(p) < 2.2 ? headPos(agents[1 - agents.indexOf(this)]) : null;
+    const h = this.h, p = h.pos, w = G0.watch && G0.watch.a === this, carry = AL.hands.find(q => q.carry); const tk = this.task, yours = tk && tk.started && (tk.you || tk.kind === 'beg' || tk.kind === 'gift' || (tk.kind === 'mystery' && tk.t % 5 > 2.2) || (tk.id === 'sweep' && tk.t % 5 > 3.2)), eye = !carry && (yours || this.react || this.mode === 'held' || (this.mode === 'show' && this.main)); h.lookK = eye ? .95 : .62; h.lookAt = carry && this.main ? carry.pos : tk && tk.duo && tk.started ? headPos(agents[this.main ? 1 : 0] || this) : eye ? AL.face : agents[1] && this.mode === 'free' && agents[1 - agents.indexOf(this)].h.pos.distanceTo(p) < 2.2 ? headPos(agents[1 - agents.indexOf(this)]) : null;
     if (this.mode === 'free' && this.exit) { // getting off furniture
       const e = this.exit; e.t += dt / (e.seat ? .55 : .5); const u = Math.min(1, e.t), m = ss(e.seat ? .25 : .12, 1, u); p.x = lerp(e.a.x, e.b[0], m); p.z = lerp(e.a.z, e.b[1], m); p.y = e.a.y * (1 - ss(.15, .95, u)) + (e.seat ? 0 : sin(m * PI) * .32); h.set(e.seat ? 'idle' : u < .2 ? 'sit' : 'climb'); if (u >= 1) { this.exit = null; p.y = 0; h.bump(e.seat ? -.6 : -1.7); if (!e.seat) dust(p); }
     } else if (this.mode === 'free' && this.task) {
@@ -152,10 +154,14 @@ class Agent {
           const seat = SEATS.includes(t.pose); t.hop = Math.min(1, t.hop + dt * (seat ? 1.15 : 1.5)); const u = t.hop;
           if (seat) { const ty = t.yaw || 0; if (u < .3) { this.turn(ty, dt, 13); h.set('idle'); } else { h.yaw = ty; const m = ss(.3, .72, u); p.x = lerp(t.back[0], t.on[0], m); p.z = lerp(t.back[1], t.on[1], m); p.y = t.on[2] * ss(.42, .85, u); if (u < .5) { h.wp -= dt * 7; h.set('walk'); } else h.set(t.pose); } if (u >= 1) { h.bump(-1.3); const s = slots[t.slot]; if (s) s.wobv = -2.2; } }
           else { const m = ss(.26, .82, u), low = u < .26; if (low && !t.dip) { t.dip = 1; h.bump(-2.1); } p.x = lerp(t.back[0], t.on[0], m); p.z = lerp(t.back[1], t.on[1], m); p.y = t.on[2] * m + sin(m * PI) * .62; h.set(low ? 'squat0' : u < .85 ? 'climb' : t.pose); if (u >= .82 && !t.land) { t.land = 1; h.bump(-2.4); const s = slots[t.slot]; if (s) s.wobv = -3; if (t.pose === 'bathe') { Snd.splash(); for (let i = 0; i < 9; i++) W.puff('drip', V3(p.x + rnd(-.5, .5), .8, p.z + rnd(-.4, .4)), { s: .15, v: V3(rnd(-1.4, 1.4), rnd(1.6, 3), rnd(-1, 1)), g: 8, l: .8, gr: 0 }); } } if (low) this.turn(Math.atan2(t.on[0] - p.x, t.on[1] - p.z), dt, 10); }
+        } else if (t.duo) {
+          const D0 = t.duo, me = this.main ? 0 : 1, o = agents[1 - me]; if (!o || o.mode !== 'free' || !o.task || o.task.duo !== D0) t.t = t.dur; // partner left
+          else if (!D0.go) { h.set('idle'); t.t = 0; D0.ready[me] = 1; D0.wait += dt; if (D0.wait > 20) t.t = t.dur; if (D0.ready[0] && D0.ready[1]) { D0.go = 1; agents.forEach((q, i) => { q.h.ph = i ? 1.2 : 0; q.h.set('idle'); q.h.set(q.task.pose); q.h.pt = 0; q.task.t = 0; }); } }
+          else { h.set(t.pose); const k = Math.min(1, dt * 7); p.x += (D0.x + (me ? 1 : -1) * D0.d.gap / 2 - p.x) * k; p.z += (D0.z - p.z) * k; }
         } else h.set(t.pose);
         let yaw = t.yaw; if (t.you || t.kind === 'beg' || t.kind === 'gift') yaw = toAlien(p); else if (t.kind === 'mystery') yaw = viewSide(p) * 1.5; if (t.faceOther) { const o = agents[0].h.pos; yaw = Math.atan2(o.x - p.x, o.z - p.z); } if (yaw !== undefined && !(t.hop < .82)) this.turn(yaw, dt, 9);
         if (!w || t.t < t.dur - .5) t.t += dt; this.effects(t, dt);
-        if (t.t >= t.dur) { const done = t; if (this.main) finishTask(this, done); this.endTask(); this.rest = rnd(.5, 1.6); if (done.end) done.end(); }
+        if (t.t >= t.dur) { const done = t; if (this.main) finishTask(this, done); else if (done.kind === 'use' && S.items[done.id] && S.items[done.id].supply > 0) { S.items[done.id].supply--; drawFill(slots[done.id]); } this.endTask(); this.rest = rnd(.5, 1.6); if (done.end) done.end(); }
       }
     } else if (this.mode === 'free') { h.set('idle'); this.vel = 0; this.rest -= dt; p.y = lerp(p.y, 0, .3); if (this.rest <= 0 && !this.hold) this.choose(); }
     else if (this.mode === 'fall') { this.vy -= 14 * dt; p.y += this.vy * dt; h.set('scared'); if (p.y <= 0) { p.y = 0; this.mode = 'free'; this.rest = .8; h.bump(Math.max(-4.2, this.vy * .8)); dust(p); Snd.place(); if (this.drop > 1.3) { trust(-1); AL.feel('worry'); this.say(['NO', 'BIG', 'HAND']); } } }
@@ -172,6 +178,8 @@ class Agent {
     if (P === 'drink' && hit(3.2, 2.45)) { W.puff('steam', at(.3, 1.15), { s: .12, l: .9 }); Snd.tone(420, .22, { to: 300, v: .05 }); }
     if (P === 'garden' && q % 5 < 2.9 && hit(.11, 0)) W.puff('drip', at(.62, .72, sin(q * 1.4) * -.25), { s: .075, v: V3(fx * .35, -.4, fz * .35), g: 5, l: .45, gr: 0 });
     if (P === 'hammer' && q % 4.6 < 3.6 && hit(.92, .56)) { Snd.knock(); W.puff('spark', at(.55, .95, -.12), { s: .22, l: .22, v: V3(0, 0, 0) }); for (let i = 0; i < 3; i++) W.crumb(at(.55, .95, -.12), C.woodL, .03); const s = slots[t.slot]; if (s) s.wobv = -1.1; }
+    if (P === 'five' && this.main && hit(2.7, .93)) { Snd.knock(); W.puff('spark', V3(t.duo.x, 1.75, t.duo.z + .1), { s: .4, l: .3, v: V3(0, 0, 0) }); }
+    if (P === 'shake' && this.main && q % 4.2 < 2.8 && hit(.42, .21)) Snd.tone(pick([523, 659, 784]), .06, { type: 'triangle', v: .07 }); if (P === 'hugDuo' && this.main && hit(1.5, .8)) W.puff('heart', V3(t.duo.x + rnd(-.2, .2), 1.8, t.duo.z), { s: .3, l: 1.8 }); if (P === 'catch' && this.main && (hit(2.4, 1.0) || hit(2.4, 2.2))) Snd.boop();
     if (P === 'kick' && hit(2.2, .56)) Snd.boop(); if (P === 'sneeze' && hit(3.4, 1.88)) { Snd.sneeze(); for (let i = 0; i < 7; i++) W.puff('dust', at(.3, 1.2), { s: .1, l: .6, v: V3(fx * rnd(1, 2.6) + rnd(-.5, .5), rnd(-.4, .5), fz * rnd(1, 2.6)), gr: 1 }); }
     if (P === 'cook') { if (hit(2.4, 2.02)) Snd.sizzle(); if (hit(.5, 0)) W.puff('steam', at(.6, .95, rnd(-.1, .1)), { s: .16, l: 1.3, gr: 1 }); const s = slots.cook; if (s && s.g.userData.toast && hit(4.8, 3)) { s.g.userData.pop = 1; Snd.tone(1300, .25, { v: .06 }); } }
     if (P === 'read' && hit(3.2, .1)) Snd.page(); if (P === 'sweep' && hit(PI / 3.6, .3)) { Snd.sweep(); W.puff('dust', at(.45, .1, rnd(-.3, .3)), { s: .14, l: .8, v: V3(rnd(-.5, .5), .25, .1), gr: 1.2 }); }
@@ -184,6 +192,16 @@ class Agent {
   dispose() { W.scene.remove(this.h.root); this.bub.remove(); this.badge.remove(); }
 }
 const dust = p => { for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28; W.puff('dust', V3(p.x + cos(a) * .18, p.y + .07, p.z + sin(a) * .18), { s: .16, l: .6, v: V3(cos(a) * .9, .25, sin(a) * .9), gr: 1.1 }); } };
+/* two humans, one activity: find open floor, walk there, wait for each other, then begin in step */
+function startDuo(id) {
+  const a = agents[0], b = agents[1]; if (!b || b.mode !== 'free' || a.mode !== 'free' || b.hold || (b.task && b.task.pose.includes('leep'))) return false; const un = D.duos.filter(d => !S.duos.includes(d.id)), d = id ? D.duos.find(d => d.id === id) : pick(un.length && Math.random() < .75 ? un : D.duos); let spot = null;
+  for (let i = 0; i < 60 && !spot; i++) { const [x, z] = a.randomSpot(), rm = roomAt(x, z); let ok = 1; for (let q = -d.gap / 2 - .35; q <= d.gap / 2 + .35; q += .25) { const [ci, cj] = gi(x + q, z); if (roomAt(x + q, z) !== rm || blocked[cj * N + ci]) ok = 0; } if (ok) spot = [x, z]; } if (!spot) return false;
+  const D0 = { d, x: spot[0], z: spot[1], ready: [0, 0], wait: 0, go: 0 }, o = i => ({ pose: d.p[i], dur: d.d, kind: 'duo', id: d.id, duo: D0, yaw: i ? -PI / 2 : PI / 2 }); b.go(spot[0] + d.gap / 2, spot[1], o(1)); a.go(spot[0] - d.gap / 2, spot[1], o(0)); b.rest = 0; return true;
+}
+function tickDuoBall() {
+  const t = agents[0] && agents[0].task, on = t && t.duo && t.duo.go && t.id === 'catch' && agents[1] && agents[1].task && agents[1].task.duo === t.duo; if (!on) { if (G0.ball) G0.ball.visible = false; return; }
+  if (!G0.ball) { const b = G0.ball = grp(sph(.15, C.sun, 0, 0, 0), noCast(sph(.151, C.coral, 0, 0, 0, 1.01, .28, 1.01))); W.scene.add(b); } const B = G0.ball, D0 = t.duo, u = agents[0].h.pt % 2.4, L = D0.x - D0.d.gap / 2 + .42, R = D0.x + D0.d.gap / 2 - .42; let x, y = 1.0; if (u < .35) { x = L; y = 1.0 - sin(u / .35 * PI) * .2; } else if (u < 1) { const k = (u - .35) / .65; x = lerp(L, R, k); y = 1.05 + sin(k * PI) * .75; } else if (u < 1.55) { x = R; y = 1.0 - sin((u - 1) / .55 * PI) * .2; } else if (u < 2.2) { const k = (u - 1.55) / .65; x = lerp(R, L, k); y = 1.05 + sin(k * PI) * .75; } else x = L; B.visible = true; B.position.set(x, y, D0.z); B.rotation.z -= (u > .35 && u < 1 ? .25 : u > 1.55 && u < 2.2 ? -.25 : 0);
+}
 function finishTask(a, t) {
   const m = S.meters; if (t.kind === 'use') {
     const n = need(t.id), it = S.items[t.id]; if (it && D.items[itemId(t.id)].supply) { if (it.supply > 0) { it.supply--; m[t.id] = Math.min(100, m[t.id] + 65); } drawFill(slots[t.id]); } else if (n && n.meter) m[t.id] = Math.min(100, m[t.id] + (t.id === 'fun' ? 45 : 100)); if (['radio', 'tramp', 'snail', 'music', 'books', 'build', 'nature'].includes(t.id) && m.fun !== undefined) m.fun = Math.min(100, m.fun + 35);
@@ -209,13 +227,13 @@ function hud() {
   goal();
 }
 let goalNow = '';
-function nextRoomReady() { return !G0.up && D.needs.filter(n => n.r <= S.rooms && (n.tier || 0) <= S.tier).every(n => has(n.id)); }
+function nextRoomReady() { return !G0.up && D.needs.filter(n => !n.optional && n.r <= S.rooms && (n.tier || 0) <= S.tier).every(n => has(n.id)); }
 function goal() {
   let g; const my = S.mystery, nm = `<b>${esc(S.name)}</b>`;
   if (G0.mini) return; if (my) g = my.clues === 0 ? `${nm} is acting strange. Press ${icon('eye')} to watch.` : my.clues < 3 ? `${icon('gift')} Give it something, or find clue ${my.clues + 1}.` : `${icon('gift')} Three clues. Time to give ${nm} something!`;
   else if (S.rooms < D.tiers[S.tier].max) { const r = D.rooms[S.rooms]; g = nextRoomReady() ? (S.coins >= r.cost ? `${icon('home')} You can add the <b>${r.n}</b>!` : `Next: <b>${r.n}</b>. Watch for zibs (${S.coins}/${r.cost}).`) : `Keep watching ${nm}.`; }
   else if (S.tier < 3) { const r = D.tiers[S.tier + 1]; g = nextRoomReady() ? (S.coins >= r.cost ? `${icon('home')} Upgrade to <b>${r.n}</b>!` : `Next: <b>${r.n}</b> (${S.coins}/${r.cost} zibs).`) : `Keep watching ${nm}.`; }
-  else g = S.ended ? `Home sweet Humanarium. ${S.quirks.length}/${D.quirks.length} odd habits seen.` : nextRoomReady() ? `${nm} is writing something...` : `Keep watching ${nm}.`;
+  else g = S.ended ? `Home sweet Humanarium. ${S.quirks.length}/${D.quirks.length} odd habits seen.` : D.needs.every(n => has(n.id)) ? `${nm} is writing something...` : `Keep watching ${nm}.`;
   if (g !== goalNow) { goalNow = g; $('#goal').innerHTML = g; }
   $('#b-give').classList.toggle('hot', !!(my && my.clues > 0)); const can = nextRoomReady() && ((S.rooms < D.tiers[S.tier].max && S.coins >= D.rooms[S.rooms].cost) || (S.rooms >= D.tiers[S.tier].max && S.tier < 3 && S.coins >= D.tiers[S.tier + 1].cost)); $('#b-home').classList.toggle('hot', can);
 }
@@ -233,6 +251,7 @@ function openGuide() {
     D.needs.forEach(n => { const k = has(n.id), my = S.mystery && S.mystery.id === n.id; if (!k && !my) return; const e = el('div', 'note' + (k ? '' : ' open'), k ? `${pic(n.id === 'friend' ? 'friend1' : n.id + Math.max(1, lvl(n.id)))}<span><b>${n.name}</b><small>${n.learned}</small></span>` : `<div class="q">?</div><span><b>Mystery</b>${n.clues.slice(0, S.mystery.clues).map(c => `<small>${c}</small>`).join('') || '<small>It is acting strange. Watch it.</small>'}</span>`); b.append(e); });
     const left = D.needs.length - S.solved.length - (S.mystery ? 1 : 0); if (left > 0) b.append(el('p', 'dim', `${left} more ${left > 1 ? 'pages are' : 'page is'} still blank.`));
     b.append(el('h3', '', `Odd habits <i>${S.quirks.length}/${D.quirks.length}</i>`)); const g = el('div', 'habits'); D.quirks.forEach(q => { const k = S.quirks.includes(q.id); g.append(el('div', 'habit' + (k ? '' : ' no'), k ? `<b>${q.n}</b><small>${q.note}</small>` : '<b>Not seen yet</b>')); }); b.append(g);
+    if (S.friend) { b.append(el('h3', '', `Together <i>${S.duos.length}/${D.duos.length}</i>`)); const q = el('div', 'habits'); D.duos.forEach(d => { const k = S.duos.includes(d.id); q.append(el('div', 'habit' + (k ? '' : ' no'), k ? `<b>${d.n}</b><small>${d.note}</small>` : '<b>Not seen yet</b>')); }); b.append(q); }
     b.append(el('h3', '', 'Human words I know')); const ws = [...Object.keys(D.words), ...D.needs.map(n => n.word)]; b.append(el('p', 'words', ws.map(w => known(w) ? `<b>${w}</b>` : `<s>${gib(w)}</s>`).join(' ')));
   });
 }
@@ -250,7 +269,7 @@ function openShop() {
     if (!up.length) b.append(el('p', 'dim', 'Find out what your human needs first.'));
     S.solved.filter(k => k !== 'friend' && !S.items[k]).forEach(k => { const id = k + 1, it = D.items[id]; row(b, id, it.n, 'Another one from around the house', price(OLD), () => buy(OLD, () => { closeSheet(); handPlace(id, () => placeNeed(k, 1)); }), S.coins < OLD); });
     up.forEach(n => { const id = n.id + 2, it = D.items[id], got = lvl(n.id) > 1; row(b, id, it.n, it.t, got ? 'Owned' : price(it.cost), () => buy(it.cost, () => { closeSheet(); handPlace(id, () => { placeNeed(n.id, 2); }, live(n.id) ? S.items[n.id] : null); think(`It has a real ${it.n.toLowerCase()} now.`); }), got || S.coins < it.cost); });
-    b.append(el('h3', '', 'Cozy extras')); Object.keys(D.items).filter(k => D.items[k].decor).forEach(id => { const it = D.items[id], got = !!S.decor[id]; row(b, id, it.n, it.t, got ? 'Owned' : price(it.cost), () => { if (!findSpot(it, 0, 0)) { closeSheet(); return think('No space left. It needs a bigger home first.', 1); } buy(it.cost, () => { closeSheet(); placeDecor(id); Snd.place(); W.confetti(V3(slots[id].x, 1, slots[id].z), 12); }); }, got || S.coins < it.cost); });
+    b.append(el('h3', '', 'Cozy extras')); Object.keys(D.items).filter(k => D.items[k].decor && (!D.items[k].friend || S.friend)).forEach(id => { const it = D.items[id], got = !!S.decor[id]; row(b, id, it.n, it.t, got ? 'Owned' : price(it.cost), () => { if (!findSpot(it, 0, 0)) { closeSheet(); return think('No space left. It needs a bigger home first.', 1); } buy(it.cost, () => { closeSheet(); placeDecor(id); Snd.place(); W.confetti(V3(slots[id].x, 1, slots[id].z), 12); }); }, got || S.coins < it.cost); });
   });
 }
 const buy = (c, f) => { if (S.coins < c) return; S.coins -= c; hud(); f(); store.set(); };
@@ -261,6 +280,7 @@ function openHome() {
     if (S.rooms < T0.max) { const r = D.rooms[S.rooms]; b.append(el('h3', '', 'Make it bigger')); row(b, null, r.n, r.t, price(r.cost), () => buy(r.cost, () => { closeSheet(); addRoom(); }), !ready || S.coins < r.cost); if (why) b.append(why); const left = T0.max - S.rooms - 1; if (S.tier < 3) b.append(el('p', 'dim', left ? `${left + 1} more rooms until you can upgrade to ${D.tiers[S.tier + 1].n}.` : `After this one you can upgrade to ${D.tiers[S.tier + 1].n}.`)); }
     else if (S.tier < 3) { const r = D.tiers[S.tier + 1]; b.append(el('h3', '', 'A whole new enclosure')); row(b, null, r.n, r.t, price(r.cost), () => buy(r.cost, () => { closeSheet(); upgradeTier(); }), !ready || S.coins < r.cost); if (why) b.append(why); }
     else b.append(el('p', 'dim', 'Nine rooms. It has more space than I do.'));
+    b.append(el('h3', '', 'Company')); if (S.friend) b.append(el('p', 'dim', `${esc(S.name)} and ${esc(S.friend.name)} live here together.`)); else { row(b, 'friend1', 'Adopt a friend', S.rooms < 4 ? 'Needs a fourth room, so nobody is squashed.' : `A second human, to keep ${esc(S.name)} company.`, S.rooms < 4 ? `${S.rooms}/4 rooms` : 'Free', () => { closeSheet(); adoptFriend(); }, S.rooms < 4); }
     b.append(el('h3', '', 'Moving things')); b.append(el('p', 'dim', 'Press and hold any object to pick it up, then drag it somewhere new.')); b.append(el('h3', '', 'Selling things')); b.append(el('p', 'dim', 'Drag an object out onto the table in front, and a neighbor will buy it. Things from the shop sell for more than half of what they cost.'));
   });
 }
@@ -273,14 +293,16 @@ function watch() {
   const a = agents[0]; if (G0.watch) return; if (a.mode !== 'free') return; const t = a.task;
   if (!t || !t.started) { G0.follow = 2.5; return think(pick([`${esc(S.name)} is on the move. Wait until it stops.`, 'It is between activities.']), 1); }
   if (t.kind === 'gift') return takeGift();
+  if (t.kind === 'duo' && !t.duo.go) return think('They are up to something. Wait for it.', 1);
   if (t.seen) { G0.follow = 2.5; return think('I have already watched this bit. It will do something else soon.', 1); }
-  AL.lean = 1; G0.watch = { a, t, p: 0 }; G0.focus = { o: a.h.pos, d: 8.5 }; $('#b-watch').classList.add('busy'); Snd.tap();
+  AL.lean = 1; G0.watch = { a, t, p: 0 }; G0.focus = t.kind === 'duo' ? { o: V3(t.duo.x, 0, t.duo.z), d: 8.5 + t.duo.d.gap } : { o: a.h.pos, d: 8.5 }; $('#b-watch').classList.add('busy'); Snd.tap();
 }
 function tickWatch(dt) {
   const w = G0.watch; if (!w) return; if (w.a.task !== w.t || w.a.mode !== 'free') return stopWatch();
   w.p += dt / 3; $('#ring').style.strokeDashoffset = 201 * (1 - Math.min(1, w.p)); if (w.p < 1) return; w.t.seen = true; stopWatch(); const at = headPos(w.a), t = w.t; let c = 8;
   if (t.kind === 'mystery' && S.mystery) { const m = S.mystery, n = need(m.id); if (m.clues < 3) { const txt = n.clues[m.clues++]; c = 10; AL.feel('worry', 3); think(`Clue ${m.clues}: ${txt}`, 1); if (m.clues === 1 && !S.tips.give) { S.tips.give = 1; think('Something is missing. I will look for something around the house to give it.'); } Snd.boop(); } else think('Same as before. I have enough clues.', 1); }
   else if (t.kind === 'quirk') { const q = D.quirks.find(q => q.id === t.id); if (!S.quirks.includes(q.id)) { S.quirks.push(q.id); c = 20; Snd.good(); think(`New habit! ${q.note}`, 1); AL.feel('oh', 2); } else think(pick(['Still charming.', 'A classic.', 'It is doing the thing again.', 'I could watch this all day. I do.']), 1); }
+  else if (t.kind === 'duo') { const d = t.duo.d; if (!S.duos.includes(d.id)) { S.duos.push(d.id); c = 26; Snd.good(); AL.feel('joy', 3); think(d.note, 1); } else { c = 10; think(pick(['Two of them! Twice as good.', 'I did not know they came in sets.', 'They forgot I was here. Perfect.']), 1); } }
   else if (t.kind === 'use') { if (!S.uses.includes(t.id)) { S.uses.push(t.id); c = 18; think(D.useNotes[t.id] || 'Fascinating.', 1); } else think(pick(['Good. It is using the thing.', 'I bought that. For it. I am a wonderful owner.', 'So small. So busy.']), 1); }
   else if (t.kind === 'beg') { think(live(t.id) ? `It wants ${need(t.id).meter.toLowerCase()}. ${t.id === 'food' ? 'The bowl' : 'The cup'} is empty. I should tap it.` : `It wants ${need(t.id).meter.toLowerCase()}, but it has nothing for that. ${icon('shop')} I should get it one.`, 1); c = 2; } else if (t.pose.includes('leep')) think('Off. Completely off. Look at its little face.', 1); else { c = 2; think('It is standing. Standing is allowed.', 1); }
   coins(Math.round(c * bonus()), at); if (t.kind !== 'mystery') trust(.25); store.set();
@@ -316,17 +338,17 @@ function give(id) {
   });
 }
 function solve(n, my) {
-  const c = Math.max(10, 24 + (3 - my.clues) * 8 - my.tried.length * 5); S.solved.push(n.id); S.mystery = null; S.wait = 14; if (n.meter) S.meters[n.id] = 38; if (n.id !== 'friend') { placeNeed(n.id, 1); }
+  const c = Math.max(10, 24 + (3 - my.clues) * 8 - my.tried.length * 5); S.solved.push(n.id); if (S.mystery && S.mystery.id === n.id) S.mystery = null; S.wait = 14; if (n.meter) S.meters[n.id] = 38; if (n.id !== 'friend') { placeNeed(n.id, 1); }
   trust(5); coins(c); const done = nextRoomReady(); if (n.id !== 'friend') { agents[0].rest = .3; after(.1, () => agents[0].use(n.id)); }
   card(`<div class="eyebrow">New page in your guide</div>${pic(n.id + 1)}<h2>${n.name}</h2><p>${n.learned}</p><p class="gain">${price('+' + c)} &nbsp; Learned the word <b>${n.word}</b></p>`, [['Write it down', () => { if (S.solved.length === 1) think('It can be refilled by tapping the bottle cap. It WILL need refilling.'); if (n.id === 'warm') think('This box is small. When I have enough zibs I could tape a second box on.'); if (done && S.solved.length > 3) think(S.rooms < D.tiers[S.tier].max ? `It is running out of space. ${icon('home')} Time for another room.` : S.tier < 3 ? `The ${D.tiers[S.tier].n.replace('The ', '').toLowerCase()} is full. ${icon('home')} It deserves a better enclosure.` : ''); }, 'go']]); store.set(); hud();
 }
 function tickMystery(dt) {
-  if (S.mystery) return; const n = D.needs.find(n => !has(n.id) && n.r <= S.rooms && (n.tier || 0) <= S.tier); if (!n || W.night > .5) return; S.wait -= dt; if (S.wait > 0) return;
-  S.mystery = { id: n.id, clues: 0, tried: [] }; const a = agents[0]; if (a.mode === 'free' && !(a.task && a.task.kind === 'use')) { a.endTask(); a.rest = 0; } think(pick([`${esc(S.name)} is doing something new. I should watch.`, 'Hm. That is not normal. Is it? I have no idea.', 'Something is different. I will look closely.'])); goal();
+  const open = D.needs.filter(n => !has(n.id) && n.r <= S.rooms && (n.tier || 0) <= S.tier), n = open.find(n => !n.optional) || open[0]; if (S.mystery) { if (need(S.mystery.id).optional && n && !n.optional) { S.lonely = S.mystery; S.mystery = null; S.wait = 4; } return; } if (!n || W.night > .5) return; S.wait -= dt; if (S.wait > 0) return;
+  S.mystery = n.optional && S.lonely ? S.lonely : { id: n.id, clues: 0, tried: [] }; const a = agents[0]; if (a.mode === 'free' && !(a.task && a.task.kind === 'use')) { a.endTask(); a.rest = 0; } think(pick([`${esc(S.name)} is doing something new. I should watch.`, 'Hm. That is not normal. Is it? I have no idea.', 'Something is different. I will look closely.'])); goal();
 }
 
 /* ================= bigger homes ================= */
-function addRoom() { const i = S.rooms; S.rooms++; S.wait = 5; W.buildHab(S.tier, S.rooms); W.hab.scale.y = .9; rebuildGrid(); relayTable(); frame(true); const c = rc(i); Snd.slam(); after(.25, () => Snd.good()); W.confetti(V3(c.x, 1.4, c.z), 40); trust(3); think([, 'More box! It ran in a circle. I think that is good.', 'It smells of shoe in there. It does not seem to mind.', 'A room just for getting wet. Humans are complicated.', 'Now it can make its own food noises.', 'I put dirt in on purpose. My mother would faint.', 'It asked for "tools". What is the worst that could happen?', 'A room for noise. Far from my room.', 'From here you can see everything. Even the small blue one.'][i], 1); if (agents[0].mode === 'free') agents[0].go(c.x, c.z + .6, { pose: 'cheer', you: 1, dur: 3.5, kind: 'idle', yaw: 0 }); store.set(); hud(); }
+function addRoom() { const i = S.rooms; S.rooms++; S.wait = 5; W.buildHab(S.tier, S.rooms); W.hab.scale.y = .9; rebuildGrid(); relayTable(); frame(true); const c = rc(i); Snd.slam(); after(.25, () => Snd.good()); W.confetti(V3(c.x, 1.4, c.z), 40); trust(3); think([, 'More box! It ran in a circle. I think that is good.', 'It smells of shoe in there. It does not seem to mind.', 'A room just for getting wet. Humans are complicated.', 'Now it can make its own food noises.', 'I put dirt in on purpose. My mother would faint.', 'It asked for "tools". What is the worst that could happen?', 'A room for noise. Far from my room.', 'From here you can see everything. Even the small blue one.'][i], 1); if (i === 3 && !S.friend) think(`Four rooms is enough space for TWO humans. ${icon('home')} I could adopt a friend for ${esc(S.name)}.`); if (agents[0].mode === 'free') agents[0].go(c.x, c.z + .6, { pose: 'cheer', you: 1, dur: 3.5, kind: 'idle', yaw: 0 }); store.set(); hud(); }
 function upgradeTier() {
   G0.up = 1; closeSheet();
   const f = $('#flash'), a = agents[0]; f.classList.add('on'); Snd.big(); after(.6, () => { S.tier++; W.buildHab(S.tier, S.rooms); rebuildGrid(); relayTable(); frame(true); a.endTask(); a.exit = null; S.wait = 6; trust(6); const p = pathTo(a.h.pos.x, a.h.pos.z, 0, .9).pop(); a.h.pos.set(p[0], 3.5, p[1]); a.mode = 'show'; a.h.yaw = toAlien(a.h.pos, 1.0); a.h.set('dangleHappy'); const h = freeHand(p[0]); h.busy = 1; h.grip = 1; h.pos.copy(headPos(a)); G0.lower = { a, h, y: 3.5 }; W.scene.updateMatrixWorld(); });
@@ -375,9 +397,10 @@ function bathRub(x, y, mv) { const b = G0.bath; if (!b) return; const v = V3(0, 
 function endBath() { const b = G0.bath, a = b.a; G0.bath = null; G0.mini = null; $('#timer').classList.remove('on'); AL.hands.forEach(h => h.busy = null); S.meters.clean = 100; a.endTask(); a.h.pos.y = 0; a.go(a.h.pos.x, a.h.pos.z, { pose: 'cheer', you: 1, dur: 2.5, kind: 'idle', yaw: 0 }); G0.focus = null; coins(15, headPos(a)); trust(3); Snd.good(); think(pick(['Squeaky. Actually squeaky. I tested.', 'It fluffed up like a dandelion.', 'The water is a new color now.']), 1); goal(); }
 
 /* ================= friend and ending ================= */
-function friendArrives(my) { S.mystery = null; S.wait = 999; chooseHuman('friend', (def, name) => { S.friend = { def, name }; const n = need('friend'); addFriend(); after(.6, () => solve(n, my)); S.endT = 45; }); }
+function adoptFriend() { const a = agents[0]; if (S.friend || a.mode !== 'free' || W.night > .6) return think('It is asleep or busy. I will do this in a moment.', 1); a.endTask(); friendArrives(S.mystery && S.mystery.id === 'friend' ? S.mystery : { id: 'friend', clues: 3, tried: [] }); }
+function friendArrives(my) { if (S.mystery && S.mystery.id === 'friend') S.mystery = null; S.lonely = null; S.wait = 999; chooseHuman('friend', (def, name) => { S.friend = { def, name }; const n = need('friend'); addFriend(); if (!S.decor.matchbox) { const m = D.items.matchbox, b = S.items.sleep && !S.items.sleep.out ? S.items.sleep : { x: 0, z: 1 }, p = findSpot(m, b.x + 1.6, b.z); if (p) { S.decor.matchbox = { x: p[0], z: p[1] }; spawn('matchbox', 'matchbox', p[0], p[1]); rebuildGrid(); } } store.set(); after(.6, () => solve(n, my)); after(2, () => { think(`${esc(name)} got a matchbox to sleep in. They are staring at each other.`); if (agents[0].mode === 'free') startDuo('five'); }); S.endT = 45; }); }
 function addFriend() { const f = new Agent(D.humans.find(h => h.id === S.friend.def), S.friend.name, false); const p = pathTo(0, 1, 1, 1.4).pop(); f.h.pos.set(p[0], 0, p[1]); agents[1] = f; }
-function tickEnd(dt) { if (S.ended || !has('friend') || G0.modal || W.night > .3 || agents[0].mode !== 'free') return; S.endT = (S.endT === undefined ? 20 : S.endT) - dt; if (S.endT > 0) return; S.ended = true; ending(); }
+function tickEnd(dt) { if (S.ended || !S.friend || !D.needs.every(n => has(n.id)) || G0.modal || W.night > .3 || agents[0].mode !== 'free') return; S.endT = (S.endT === undefined ? 20 : S.endT) - dt; if (S.endT > 0) return; S.ended = true; ending(); }
 function ending() {
   const a = agents[0], b = agents[1], nm = esc(S.name), f = esc(S.friend.name); a.go(rc(0).x - .5, 1.5, { pose: 'wave', you: 1, dur: 60, kind: 'idle', yaw: 0 }); b.go(rc(0).x + .5, 1.5, { pose: 'wave', you: 1, dur: 60, kind: 'idle', yaw: 0 }); G0.focus = { o: V3(0, .6, 1.5), d: 11 };
   after(3.5, () => card(`<div class="eyebrow">They are holding up a sign</div><div class="sign">WE CAN UNDERSTAND YOU TOO.<br>WE LEARNED BY WATCHING.</div><p>All this time I was keeping a guide to humans, ${nm} and ${f} were keeping a guide to me. It says I hum when I am happy. It says I run on snacks and must be refilled. The last page says:</p><div class="sign small">IT THINKS IT IS THE OWNER. DO NOT TELL IT.</div><p>The lid has been open since Tuesday. Nobody left.</p>`, [
@@ -483,6 +506,7 @@ function step(dt) {
   if (G0.demo) { G0.demo.lookAt = AL.face; G0.demo.lookK = .95; G0.demo.root.rotation.y = G0.demo.yaw; G0.demo.update(dt); } tickThink(dt);
   const fo = play && agents[0] ? agents[0].h.pos : V3(sin(clock * .5) * 2, 0, 1); AL.update(dt, clock, fo); AL.hands.forEach(h => { if (h.carry) h.carry.position.copy(h.pos).add(V3(0, -.75, 0)); });
   if (W.hab && W.hab.scale.y < 1) W.hab.scale.y = Math.min(1, W.hab.scale.y + dt * .4);
+  tickDuoBall();
   Object.values(slots).forEach(s => {
     const u = s.g.userData, a = agents.find(a => a.task && a.task.slot === s.key && a.task.started && a.mode === 'free'), T1 = clock; { const n = Math.ceil(dt / .01), k = dt / n; for (let i = 0; i < n; i++) { s.wobv = (s.wobv || 0) + (-(s.wob || 0) * 300 - (s.wobv || 0) * 13) * k; s.wob = (s.wob || 0) + s.wobv * k; } const w = clamp(s.wob, -.3, .3); s.g.scale.set(1 - w * .45, 1 + w, 1 - w * .45); }
     if (u.flick) { const B = u.fb || (u.fb = u.flick.scale.clone()); u.flick.scale.set(B.x * (1 + sin(T1 * 9) * .05), B.y * (1 + sin(T1 * 13) * .1 + sin(T1 * 23) * .07), B.z); u.flick.rotation.z = sin(T1 * 7) * .04; if (Math.random() < dt * 1.2) W.puff('spark', V3(s.x + rnd(-.25, .25), .8, s.z + .4), { s: .07, l: 1, v: V3(rnd(-.2, .2), .8, .1), gr: 0 }); }

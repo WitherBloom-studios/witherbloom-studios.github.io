@@ -15,6 +15,7 @@ It starts in an empty cardboard box. Watch what it does, work out what it needs,
 - **Tap** your human to pet it. **Press and hold** to pick up humans or furniture.
 - **Tap** an empty bowl or cup to refill it.
 - **Sell** things: hold an object, drag it out onto the table in front, and a neighbor buys it.
+- After the fourth room you can adopt a **friend** for your human.
 - Add rooms one at a time, then move up: Cardboard Box, Wooden Pen, Little House, Humanarium.
 
 Computer keys: `W` or `Space` watch, `G` give, `B` guide, `S` shop, `H` habitat. Drag to look around, scroll to zoom.
