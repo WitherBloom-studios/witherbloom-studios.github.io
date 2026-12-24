@@ -42,7 +42,7 @@ const Turn = {
 /* ---------- everybody reacts ---------- */
 const Crowd = {
   now: null, wait: null,
-  can(a) { const t = a.task; return a.mode === 'free' && !a.hold && !a.exit && a.h.root.visible && !(G0.watch && G0.watch.a === a) && !(S.sick && S.sick.seen && S.sick.who === a.def.id) && !(t && (['bath', 'break', 'treat', 'present', 'gift', 'mystery', 'sick'].includes(t.kind) || t.pose.includes('leep'))); },
+  can(a) { const t = a.task; return a.mode === 'free' && !a.hold && !a.exit && a.h.root.visible && !(G0.watch && G0.watch.a === a) && !(S.sick && S.sick.seen && S.sick.who === a.def.id) && !(t && (['bath', 'break', 'treat', 'present', 'gift', 'mystery', 'sick', 'meet', 'lurk', 'decoy', 'queue', 'bye'].includes(t.kind) || t.pose.includes('leep'))); },
   ok() { return G0.mode === 'play' && G0.view !== 'wall' && !BO && !G0.mini && W.night < .6; },
   gather(at, o = {}) { // come and look
     this.now = null; if (!this.ok()) return; const L = all().filter(a => a !== o.but && this.can(a)); if (!L.length) return;

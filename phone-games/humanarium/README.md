@@ -46,3 +46,5 @@ A Witherbloom Studios game. Concept inspired by the "pet human" animations of @p
 - Items can sit flush against every wall.
 - Visitors stand beside you, click their own rooms onto yours, and every other visit bring an amusement park with working rides.
 - The alien watches everyone and has 18 idle habits.
+- Scenes between two humans are acted out together, and messages only appear while they are happening.
+- Every human plots escapes: alone, together, with a distraction, or with a decoy present.
