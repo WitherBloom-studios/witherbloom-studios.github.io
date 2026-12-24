@@ -71,7 +71,7 @@ D.needs = [
     clues:['At night it stands very still with its head tipped back.','It is pointing at one star. The same one every night.','It waved at the sky. Nobody waved back.'],
     learned:'The small blue one. That is where it is from. I turned the lens so it could see.',
     wrong:[['coin','It thought the coin was the moon for a second. Then it was sadder.'],['flower','It put the flower on the sill, facing up.'],['key','I am not ready to talk about the key.']] },
-  { id:'friend', r:9, word:'FRIEND', pose:'lonely', name:'Another one',
+  { id:'friend', r:4, optional:1, word:'FRIEND', pose:'lonely', name:'Another one',
     clues:['It drew a face on the ball. It is asking the ball about its day.','It set two places at dinner.','It saved half a cube. It keeps looking at the empty half of the room.'],
     learned:'I was never going to be enough. That is all right. Nobody is only enough for one person.',
     wrong:[['egg','It asked the egg about its day too. The egg is not a talker.'],['magnet','It pulled. Nothing pulled back.'],['bell','It rang the bell and looked at the door.']] }
@@ -116,6 +116,7 @@ D.items = {
   gnome:{decor:1,n:'Garden Gnome',t:'Another tiny man? No',cost:55,f:[.6,.6]},
   radio:{decor:1,n:'Earth Radio',t:'Causes dancing',cost:75,f:[.9,.6],use:{x:0,z:.95,yaw:0,pose:'dance',d:8}},
   snail:{decor:1,n:'Pet Snail',t:'A pet for your pet',cost:120,f:[.8,.8],use:{x:0,z:.8,yaw:Math.PI,pose:'petSnail',d:7}},
+  matchbox:{decor:1,friend:1,n:'Matchbox Bed',t:'For the second human',cost:60,f:[1.4,2.1],use:{x:0,z:.12,yaw:0,pose:'sleep',d:20,on:1,y:.36}},
   tramp:{decor:1,n:'Jam Lid Trampoline',t:'Ceiling not included',cost:110,f:[1.5,1.5],use:{x:0,z:0,yaw:0,pose:'bounce',d:8,on:1,y:.35}},
   /* things that are almost never the answer */
   battery:{decoy:1,n:'Battery',t:'Maybe it ran out?'}, button:{decoy:1,n:'Coat Button',t:'Round. Has holes'}, comb:{decoy:1,n:'Comb',t:'For its fluff'},
@@ -162,6 +163,15 @@ D.quirks = [
   {id:'tiptoe',n:'Sneaking',p:'sneak',note:'It is sneaking. In a see-through home. In front of me.',need:'fun'},
   {id:'plan',n:'Scheming',p:'scheme',note:'It rubbed its hands together and looked at the lid.',need:'books'},
   {id:'heart',n:'Hand shape',p:'heart',note:'It made a shape with both hands and pointed it at me. I will find out what it means.',trust:60}
+];
+/* Things two humans do together. gap = how far apart they stand. */
+D.duos = [
+  {id:'five',n:'Slapping hands',gap:.92,d:8,p:['five','five'],note:'They hit each other on purpose. Then they SMILED.'},
+  {id:'hug',n:'Tangling',gap:.6,d:7,p:['hugDuo','hugDuo'],note:'They got stuck together for a while. I nearly pulled them apart. I am glad I did not.'},
+  {id:'catch',n:'The ball argument',gap:2.3,d:12,p:['catch','catch'],note:'Neither of them wants the ball. They keep giving it back.'},
+  {id:'duet',n:'Dancing at the same time',gap:1.25,d:11,p:['dance','dance'],note:'The same dance. At the same time. When did they practice?'},
+  {id:'whisper',n:'Secrets',gap:.76,d:8,p:['whisperA','whisperB'],note:'One whispered. Both looked at me. Both laughed. I would like to know more.'},
+  {id:'shake',n:'A very long handshake',gap:.86,d:9,p:['shake','shake'],note:'A handshake with eleven steps. I wrote them all down. I cannot do step four.'}
 ];
 /* notes for first time it uses a thing by itself */
 D.useNotes = {
