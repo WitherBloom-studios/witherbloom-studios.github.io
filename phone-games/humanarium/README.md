@@ -24,6 +24,7 @@ It starts in an empty cardboard box. Watch what it does, work out what it needs,
 - Every human has a habit only they do, a favorite thing, outfit, color and foods. Try dishes and clothes and watch their faces.
 - Neighbors bring their own humans over to play, there is a daily Pet Human Show with ribbons, and winter brings a tree, presents and snow.
 - Teach ten tricks with well-timed treats, and take them on leash walks through the kitchen, garden, couch and attic to find 24 treasures.
+- They make friends and rivals, keep secret diaries about you, and there is a camera with a scrapbook. A third human can join after room six and a fourth after room eight.
 
 Computer keys: `W` or `Space` watch, `G` give, `B` guide, `S` shop, `H` habitat. Drag to look around, scroll to zoom.
 
@@ -33,6 +34,11 @@ The game saves by itself in your browser.
 
 - `js/data.js`: every need, clue, item, room, price and habit. The easiest place to add your own.
 - `js/models.js`: item models. `js/human.js`: humans and their animations.
-- `js/world.js`: the alien, the room and the habitats. `js/wall.js`: the Wall. `js/life.js`: habits, tastes, the menu and the wardrobe. `js/fun.js`: winter, visitors and the show. `js/vet.js`: the vet. `js/out.js`: tricks and walks. `js/beds.js`: beds for two. `js/game.js`: the game itself.
+- `js/world.js`: the alien, the room and the habitats. `js/wall.js`: the Wall. `js/life.js`: habits, tastes, the menu and the wardrobe. `js/fun.js`: winter, visitors and the show. `js/vet.js`: the vet. `js/out.js`: tricks and walks. `js/beds.js`: beds for two. `js/bonds.js`: family, friendships and diaries. `js/photo.js`: the camera. `js/game.js`: the game itself.
 
 A Witherbloom Studios game. Concept inspired by the "pet human" animations of @papermoonclips. All characters, art, sound and writing here are original. 3D drawing uses [three.js](https://threejs.org) (MIT license, see `js/three-LICENSE.txt`).
+
+## Newest additions
+
+- Turn furniture: tap or move an item, then press **Turn** (or **R** on a keyboard, or tap a second finger while holding it).
+- When something new arrives, every human comes to look and reacts in its own way.
