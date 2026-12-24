@@ -293,9 +293,9 @@ W.fxTick = dt => { for (let i = W.fx.length - 1; i >= 0; i--) { const f = W.fx[i
 
 /* ---- pictures of items for menus, drawn from the real models ---- */
 const Thumb = { cache: {}, face(id) { // a little portrait
-  this.get('button'); const h = new Human(D.humans.find(d => d.id === id.slice(2))); h.lookAt = null; for (let i = 0; i < 12; i++) h.update(.03); h.root.rotation.y = .3; this.s.add(h.root); h.root.updateMatrixWorld(true); const p = h.H.getWorldPosition(V3()); this.c.position.set(p.x, p.y + .12, p.z + 2.75); this.c.lookAt(p.x, p.y + .05, p.z); this.r.render(this.s, this.c); this.s.remove(h.root); const u = this.cache[id] = this.r.domElement.toDataURL(); unbake(h.root); return u;
+  const df = D.humans.find(d => d.id === id.slice(2)), ck = id + JSON.stringify(typeof S !== 'undefined' && S && S.wear && S.wear[df.id] || 0); if (this.cache[ck]) return this.cache[ck]; this.get('button'); const h = new Human(looks(df)); h.lookAt = null; for (let i = 0; i < 12; i++) h.update(.03); h.root.rotation.y = .3; this.s.add(h.root); h.root.updateMatrixWorld(true); const p = h.H.getWorldPosition(V3()); this.c.position.set(p.x, p.y + .12, p.z + 2.75); this.c.lookAt(p.x, p.y + .05, p.z); this.r.render(this.s, this.c); this.s.remove(h.root); const u = this.cache[ck] = this.r.domElement.toDataURL(); unbake(h.root); return u;
 }, get(id) {
-  if (this.cache[id]) return this.cache[id]; if (id.startsWith('h:')) return this.face(id);
+  if (id.startsWith('h:')) return this.face(id); if (this.cache[id]) return this.cache[id];
   if (!this.r) { this.r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); this.r.setSize(192, 192); this.s = new T.Scene(); this.s.add(new T.AmbientLight(0xf6f1ff, .64 * PI)); const d = new T.DirectionalLight(0xfffaf0, .43 * PI); d.position.set(-4, 8, 6); this.s.add(d); this.c = new T.PerspectiveCamera(24, 1, .1, 60); }
   const o = (G[(D.items[id] && D.items[id].alias) || id] || G.button)(); this.s.add(o); const b = new T.Box3().setFromObject(o), c = b.getCenter(V3()), r = b.getSize(V3()).length() / 2;
   this.c.position.set(c.x - r * .9, c.y + r * 2.4, c.z + r * 4.6); this.c.lookAt(c); this.r.render(this.s, this.c); this.s.remove(o); return this.cache[id] = this.r.domElement.toDataURL();

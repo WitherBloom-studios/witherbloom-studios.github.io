@@ -39,10 +39,10 @@ class Human {
     if (def.over) {
       const ov = SM(def.over), od = dk(def.over); J.torso.add(noCast(box(.27, .2, .03, ov, 0, .21, .192)), noCast(box(.16, .1, .014, od, 0, .2, .212)), noCast(box(.17, .014, .016, SM(0xe9d9a8), 0, .25, .214)), noCast(rot(box(.05, .28, .028, ov, -.105, .36, .15), -.42)), noCast(rot(box(.05, .28, .028, ov, .105, .36, .15), -.42)), noCast(rot(box(.05, .4, .028, ov, -.09, .28, -.185), .1, 0, -.12)), noCast(rot(box(.05, .4, .028, ov, .09, .28, -.185), .1, 0, .12)), noCast(sph(.022, M(C.sun), -.103, .3, .214)), noCast(sph(.022, M(C.sun), .103, .3, .214))); band(.06, .247, .1, ov);
       J.torso.add(noCast(rot(box(.012, .12, .012, SM(C.sun), .045, .24, .222), 0, 0, -.1)));
-    } else if (def.id === 'otis') { J.torso.add(noCast(box(.25, .1, .03, dk(def.top), 0, .13, .2)), noCast(box(.22, .095, .03, top, 0, .137, .208))); [-.045, .045].forEach(x => J.torso.add(noCast(cyl(.008, .008, .12, SM(0xfffaf0), x, .36, .185, 6)), noCast(sph(.014, SM(0xfffaf0), x, .295, .195)))); const hd = tor(.15, .055, top, 0, .43, -.07); hd.rotation.x = 1.15; J.torso.add(hd); }
-    else if (def.id === 'mabel') { J.torso.add(noCast(box(.02, .36, .012, trim, 0, .24, .198))); [.12, .2, .28, .36].forEach(y => J.torso.add(noCast(sph(.017, SM(0xf3e3bd), .022, y, .205 - (y - .1) * .09)))); for (let i = 0; i < 11; i++) { const a = -1.35 + i * .27; J.torso.add(noCast(sph(.017, SM(0xfffaf0), sin(a) * .13, .425 - cos(a) * .045, .02 + cos(a) * .135))); } [-.13, .13].forEach(x => J.torso.add(noCast(box(.09, .07, .02, dk(def.top), x, .11, .185)))); }
-    this.loose = []; this.outfit(def, J.torso, dk, band);
-    J.head = piv(J.torso, 0, .47, 0); J.head.add(cyl(.07, .088, .14, skin, 0, .03, 0, 12)); if (def.id !== 'mabel') J.head.add(tor(.095, .033, trim, 0, 0, 0).rotateX(PI / 2));
+    } else if (def.hoodie) { J.torso.add(noCast(box(.25, .1, .03, dk(def.top), 0, .13, .2)), noCast(box(.22, .095, .03, top, 0, .137, .208))); [-.045, .045].forEach(x => J.torso.add(noCast(cyl(.008, .008, .12, SM(0xfffaf0), x, .36, .185, 6)), noCast(sph(.014, SM(0xfffaf0), x, .295, .195)))); const hd = tor(.15, .055, top, 0, .43, -.07); hd.rotation.x = 1.15; J.torso.add(hd); }
+    else if (def.cardi) { J.torso.add(noCast(box(.02, .36, .012, trim, 0, .24, .198))); [.12, .2, .28, .36].forEach(y => J.torso.add(noCast(sph(.017, SM(0xf3e3bd), .022, y, .205 - (y - .1) * .09)))); for (let i = 0; i < 11; i++) { const a = -1.35 + i * .27; J.torso.add(noCast(sph(.017, SM(0xfffaf0), sin(a) * .13, .425 - cos(a) * .045, .02 + cos(a) * .135))); } [-.13, .13].forEach(x => J.torso.add(noCast(box(.09, .07, .02, dk(def.top), x, .11, .185)))); }
+    this.loose = []; this.outfit(def, J.torso, dk, band); this.garb(def, J.torso, dk, band);
+    J.head = piv(J.torso, 0, .47, 0); J.head.add(cyl(.07, .088, .14, skin, 0, .03, 0, 12)); if (!def.cardi) J.head.add(tor(.095, .033, trim, 0, 0, 0).rotateX(PI / 2));
     const H = this.H = piv(J.head, 0, .3, 0);
     H.add(sph(1, skin, 0, 0, 0, ...FACE_R.slice(0, 3), 24), noCast(sph(.034, skin, 0, -.035, .262, 1, .9, .9))); [-1, 1].forEach(s => H.add(sph(.058, skin, s * .268, -.02, -.01, .55, 1, .85), noCast(sph(.034, dk(def.skin), s * .284, -.02, .012, .4, 1, .8))));
     this.hair(def, H, hair, dk(def.hair));
@@ -59,12 +59,13 @@ class Human {
       const w = piv(e, 0, -.175, 0); w.add(sph(.062, skin, 0, -.045, 0, .85, 1.1, 1)); const f = piv(w, 0, -.085, 0); [-.032, 0, .032].forEach((z, i) => f.add(rot(cap(.0205, .042, skin, 0, -.022 - (i === 1 ? .006 : 0), z), 0, 0, 0))); w.add(rot(cap(.021, .035, skin, -s * .012, -.045, .062), -.75, 0, 0)); return [a, e, w, f];
     };
     [J.la, J.le, J.lw, J.lfi] = arm(-1); [J.ra, J.re, J.rw, J.rfi] = arm(1);
+    const bare = def.lb === 'skirt', shorts = def.lb === 'shorts', thigh = bare ? skin : legs, shin = bare || shorts ? skin : legs, cuff = bare || shorts ? skin : dk(def.legs);
     const leg = s => {
-      const l = piv(J.hips, s * .105, -.03, 0); l.add(cyl(.108, .092, .25, legs, 0, -.12, 0, 12)); const k = piv(l, 0, -.25, 0); k.add(sph(.092, legs, 0, 0, 0), cyl(.091, .083, .17, legs, 0, -.09, 0, 12), noCast(tor(.081, .015, dk(def.legs), 0, -.172, 0).rotateX(PI / 2)), cyl(.052, .052, .05, skin, 0, -.19, 0, 10));
-      const f = piv(k, 0, -.215, 0); f.add(sph(.082, shoe, 0, .0, .045, .92, .62, 1.45), noCast(sph(.084, SM(def.id === 'otis' ? 0xc9b08c : 0xf0e4cc), 0, -.03, .045, .95, .3, 1.46)), noCast(box(.05, .01, .012, SM(0xfffaf0), 0, .048, .055)), noCast(box(.05, .01, .012, SM(0xfffaf0), 0, .043, .085))); return [l, k, f];
+      const l = piv(J.hips, s * .105, -.03, 0); l.add(cyl(.108, .092, .25, thigh, 0, -.12, 0, 12)); if (shorts) l.add(cyl(.112, .118, .1, legs, 0, -.185, 0, 12)); const k = piv(l, 0, -.25, 0); k.add(sph(.092, shin, 0, 0, 0), cyl(.091, .083, .17, shin, 0, -.09, 0, 12), noCast(tor(.081, bare || shorts ? .006 : .015, cuff, 0, -.172, 0).rotateX(PI / 2)), cyl(.052, .052, .05, skin, 0, -.19, 0, 10));
+      const f = piv(k, 0, -.215, 0); f.add(sph(.082, shoe, 0, .0, .045, .92, .62, 1.45), noCast(sph(.084, SM(def.gum ? 0xc9b08c : 0xf0e4cc), 0, -.03, .045, .95, .3, 1.46)), noCast(box(.05, .01, .012, SM(0xfffaf0), 0, .048, .055)), noCast(box(.05, .01, .012, SM(0xfffaf0), 0, .043, .085))); this.lower(def, l, k, f, s, dk); return [l, k, f];
     };
     [J.ll, J.lk, J.lf] = leg(-1); [J.rl, J.rk, J.rf] = leg(1);
-    Object.values(J).concat(this.H, this.loose.map(l => l.g)).forEach(g => bake(g, 1, [this.mouth.m, this.tooth.m, this.tong.m, ...this.eye.map(e => e.m), ...this.brow.map(e => e.m), ...this.glint, ...this.cheeks]));
+    const gs = new Set(Object.values(J).concat(this.H, this.loose.map(l => l.g))); this.root.traverse(o => { if (o.isGroup) gs.add(o); }); gs.forEach(g => bake(g, 1, [this.mouth.m, this.tooth.m, this.tong.m, ...this.eye.map(e => e.m), ...this.brow.map(e => e.m), ...this.glint, ...this.cheeks]));
     this.held = {}; this.s = {}; this.sq = 0; this.sqv = 0; this.hv = [0, 0, 0, 0]; this.lp = new T.Vector3(); this.wp = 0; this.gx = this.gy = 0; this.gt = 0; this.F = {}; this.talk = 0; this.air = 0;
     this.pose = 'idle'; this.pt = 0; this.pos = this.root.position; this.yaw = 0; this.expr = null; this.seed = def.name.length * 1.37;
     this.dirt = new T.Group(); J.torso.add(this.dirt); this.dirt.visible = false; [[.1, .3, .165], [-.12, .15, .175], [.02, .1, .2]].forEach(p => this.dirt.add(noCast(sph(.05, SM(0x8a6a4c), ...p, 1.2, .8, .4, 8)))); this.dirtF = noCast(sph(.04, SM(0x8a6a4c), .13, -.1, .205, 1.2, .7, .3, 8)); this.dirt.userData.f = this.dirtF; this.H.add(this.dirtF); this.dirtF.visible = false;
@@ -89,7 +90,7 @@ class Human {
     if (d.hoops) [-1, 1].forEach(s => add(rot(tor(.034, .009, SM(C.sun), s * .29, -.1, .01, PI * 2, 14), 0, .5)));
     if (d.plaster) add(rot(box(.075, .028, .012, SM(0xf6dcb8), -.145, -.055, .222), 0, -.5, .5), rot(box(.024, .024, .014, SM(0xe2bd90), -.146, -.055, .224), 0, -.5, .5));
     if (d.band) { const b = tor(.279, .03, SM(d.band), 0, .115, -.02, PI * 2, 26).rotateX(PI / 2 + .16); b.scale.z = 1.2; add(b); }
-    const hc = SM(d.hatC || 0xe2c07c), hd = SM(new T.Color(d.hatC || 0xe2c07c).multiplyScalar(.8).getHex());
+    this.hats(d, H, m, md); const hc = SM(d.hatC || 0xe2c07c), hd = SM(new T.Color(d.hatC || 0xe2c07c).multiplyScalar(.8).getHex());
     if (d.hat === 'straw') { const g = grp(noCast(cyl(.46, .48, .022, hc, 0, 0, 0, 26)), noCast(tor(.47, .014, hd, 0, 0, 0, PI * 2, 26).rotateX(PI / 2)), noCast(cyl(.24, .285, .17, hc, 0, .09, 0, 22)), noCast(sph(.24, hc, 0, .17, 0, 1, .28, 1, 20)), noCast(cyl(.279, .292, .05, SM(C.coral), 0, .038, 0, 22)), noCast(sph(.045, SM(C.white), .2, .05, .2, 1, 1, .5, 8)), noCast(sph(.02, SM(C.sun), .212, .05, .218, 1, 1, 1, 6))); g.position.set(0, .195, -.045); g.rotation.x = -.16; H.add(g); }
     if (d.hat === 'cap') { const g = grp(noCast(sph(.3, hc, 0, 0, 0, 1.02, .52, 1.02, 20)), noCast(sph(.2, hc, 0, -.01, .19, 1.05, .16, .95, 16)), noCast(sph(.028, hd, 0, .155, 0)), noCast(tor(.296, .018, hd, 0, -.005, 0, PI * 2, 24).rotateX(PI / 2))); g.position.set(0, .15, -.035); g.rotation.x = -.1; H.add(g); }
     if (d.hat === 'beret') { const g = grp(noCast(sph(.3, hc, .05, .05, -.02, 1.12, .36, 1.08, 20)), noCast(tor(.235, .026, hd, 0, -.005, 0, PI * 2, 22).rotateX(PI / 2)), noCast(rot(cyl(.012, .016, .07, hd, .05, .175, -.02, 7), 0, 0, -.3))); g.position.set(0, .23, -.05); g.rotation.set(-.14, 0, -.2); H.add(g); }
@@ -97,6 +98,7 @@ class Human {
   }
   hair(d, H, m, md) {
     this.extras(d, H, m, md);
+    if (this.tuck(d, H, m)) return;
     const add = (...a) => a.forEach(o => H.add(o)), loose = (x, y, z, f, ...o) => { const g = new T.Group(); g.position.set(x, y, z); o.forEach(k => g.add(k)); H.add(g); this.loose.push({ g, f, r: [g.rotation.x, g.rotation.z] }); return g; };
     if (d.hairStyle === 'puffs') { add(sph(.283, m, 0, .055, -.045, 1, .98, .95, 20)); [-1, 1].forEach(s => { const b = []; for (let i = 0; i < 9; i++) { const a = i * 2.4, u = 1 - i / 9 * 1.7, r = Math.sqrt(1 - u * u); b.push(sph(.085, m, cos(a) * r * .105 + s * .1, u * .105 + .08, sin(a) * r * .105, 1, 1, 1, 10)); } b.push(sph(.13, m, s * .1, .08, 0)); loose(s * .18, .16, -.05, 1.3, ...b); add(noCast(rot(tor(.06, .022, SM(C.sun), s * .185, .165, -.04), 0, PI / 2 - s * .5, .6))); }); [[-.12, .205, .165, .085], [-.02, .225, .175, .09], [.085, .215, .165, .085], [.17, .165, .15, .07]].forEach(p => loose(p[0], p[1], p[2], .35, sph(p[3], m, 0, 0, 0, 1.05, .85, .8, 12))); }
     else if (d.hairStyle === 'top') { add(sph(.279, m, 0, .05, -.04, 1, .95, .96, 20)); const b = [cyl(.262, .24, .22, m, 0, .11, 0, 18), sph(.262, m, 0, .22, 0, 1, .34, 1, 18)]; for (let i = 0; i < 20; i++) { const a = i / 20 * PI * 2; b.push(noCast(sph(.034, m, cos(a) * .25, .07 + (i % 3) * .07, sin(a) * .25, 1, 1, 1, 7))); } for (let i = 0; i < 12; i++) { const a = i * 2.4, r = .19 * Math.sqrt(i / 12); b.push(noCast(sph(.04, m, cos(a) * r, .285, sin(a) * r, 1, .8, 1, 7))); } loose(0, .15, -.02, .16, ...b); }
@@ -113,7 +115,7 @@ class Human {
     else if (d.hairStyle === 'quiff') { add(sph(.286, m, 0, .055, -.055, 1, .95, .95, 20)); loose(0, .24, .1, .4, rot(sph(.15, m, 0, .02, .02, 1.45, .75, .8, 14), -.35), rot(sph(.1, m, .1, .08, .05, 1.2, .8, .8, 12), 0, 0, -.3), sph(.06, m, .165, .13, .08, 1, .8, .8, 9)); [-1, 1].forEach(s => add(sph(.05, m, s * .258, -.03, .04, .4, 1.3, .8, 8))); }
     else { add(sph(.292, m, 0, .06, -.045, 1.02, .97, .97, 20)); [[-.17, .17, .15, .5, .1], [-.06, .2, .185, .15, .11], [.07, .2, .18, -.2, .11], [.18, .15, .13, -.6, .1], [-.235, .06, .03, .1, .1], [.235, .06, .03, -.1, .1], [-.13, .05, -.24, .1, .13], [.1, .05, -.25, -.1, .13]].forEach(p => loose(p[0], p[1], p[2], .75, rot(sph(p[4], m, 0, -.03, 0, .72, 1.25, .6), 0, 0, p[3]))); loose(.02, .33, -.05, 1.8, rot(sph(.1, m, .0, .06, 0, .32, 1, .32), 0, 0, -.35), rot(sph(.075, m, -.05, .03, 0, .32, 1, .32), 0, 0, .4)); }
   }
-  prop(name, make) { Object.values(this.held).forEach(p => p.visible = false); if (!name) return; if (!this.held[name]) { const o = make(); this.held[name] = o; this.J.rw.add(o); } this.held[name].visible = true; }
+  prop(name, make) { Object.values(this.held).forEach(p => p.visible = false); if (!name) return; if (!this.held[name]) { const o = make(); this.held[name] = o; (o.userData.on ? this.J[o.userData.on] : this.J.rw).add(o); } this.held[name].visible = true; }
   set(p) { if (p !== this.pose) { this.pose = p; this.pt = 0; this.applyProp(p); } }
   applyProp(p) {
     const mk = {
@@ -121,10 +123,11 @@ class Human {
       hammer: () => { const g = grp(cyl(.017, .02, .32, C.woodD, 0, 0, 0, 8), box(.075, .075, .15, C.steel, 0, .15, .01), box(.085, .085, .035, 0x7f9099, 0, .15, .09)); g.position.set(0, -.075, .1); g.rotation.x = PI / 2; return g; },
       sweep: () => { const g = grp(cyl(.017, .017, .98, C.woodL, 0, -.16, 0, 8), box(.2, .06, .08, C.coral, 0, -.63, 0)); for (let i = 0; i < 6; i++) g.add(rot(cyl(.018, .024, .15, C.sun, -.085 + i * .034, -.72, 0, 5), 0, 0, (i - 2.5) * .08)); g.position.set(-.04, -.05, .06); g.rotation.x = .55; return g; },
       cook: () => { const egg = grp(noCast(cyl(.085, .085, .014, C.white, 0, 0, 0, 12)), noCast(sph(.034, C.sun, 0, .012, 0, 1, .6, 1, 10))); egg.position.set(0, .035, .26); const g = grp(cyl(.15, .12, .05, C.ink, 0, 0, .26, 16), box(.032, .026, .2, C.woodD, 0, 0, .07), egg); g.userData.egg = egg; g.position.set(0, -.08, .02); g.rotation.x = PI / 2 - .25; return g; },
-      eat: () => { const g = grp(cube(C.orange, .115)); g.position.set(0, -.115, .035); return g; },
+      eat: this.dish ? biteOf(this.dish) : () => { const g = grp(cube(C.orange, .115)); g.position.set(0, -.115, .035); return g; },
       drink: () => { const g = grp(cyl(.055, .042, .11, C.cream, 0, 0, 0, 14), noCast(cyl(.057, .053, .02, C.teal, 0, .035, 0, 14)), noCast(cyl(.048, .048, .01, C.water, 0, .052, 0, 12))); g.position.set(0, -.08, .075); return g; },
       garden: () => { const g = grp(cyl(.075, .095, .14, C.teal, 0, 0, 0, 14), rot(cyl(.013, .022, .2, C.teal, 0, .03, .14, 8), 1.0), rot(cyl(.04, .02, .03, C.sun, 0, .09, .225, 10), 1.0), noCast(rot(tor(.065, .012, C.sun, 0, .06, -.03, PI), 0, PI / 2, 0))); g.position.set(0, -.15, .05); return g; }
     };
+    Object.assign(mk, PROPS); if (p === 'tinker' && !this.held.tinker2) { const o = PROPS.tinker2(); this.held.tinker2 = o; this.J.hips.add(o); }
     const k = p === 'eatTable' ? 'eat' : p === 'toast' ? null : p; this.prop(mk[k] ? k : null, mk[k]);
   }
   /* second-order spring: gives every joint weight, lag and a little overshoot */
@@ -159,6 +162,7 @@ class Human {
     for (let i = 0; i < n; i++) { const k = dt / n; h[1] += ((tx - h[0]) * 190 - h[1] * 8) * k; h[0] += h[1] * k; h[3] += ((tz - h[2]) * 190 - h[3] * 8) * k; h[2] += h[3] * k; } this.loose.forEach((l, i) => { l.g.rotation.x = h[0] * l.f + sin(this.pt * 1.8 + i) * .012 * l.f; l.g.rotation.z = h[2] * l.f; l.g.scale.y = 1 + Math.max(-.12, Math.min(.14, -vy * .035 * l.f)); });
   }
   props(t) {
+    this.live(t);
     const h = this.held; if (h.eat && h.eat.visible !== undefined && (this.pose === 'eat' || this.pose === 'eatTable')) { const u = t % 1.7; h.eat.visible = u > .42 && u < 1.12; h.eat.scale.setScalar(u > .98 ? .6 : 1); }
     if (h.read && h.read.visible) { const u = t % 3.2; h.read.userData.page.rotation.z = u < .6 ? ss(0, .6, u) * 2.9 : 0; h.read.userData.page.position.x = 0; } if (h.cook && h.cook.visible) { const u = t % 2.4, a = u > 1.3 && u < 2.0 ? (u - 1.3) / .7 : 0; h.cook.userData.egg.position.y = .035 + sin(a * PI) * .42; h.cook.userData.egg.rotation.x = a * PI * 2; }
   }
