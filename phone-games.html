@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="DDBC48D9-8A93-4B95-B9CB-DB2A1D3E04D7.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d09">
+<meta name="description" content="Play free phone games from Witherbloom Studios. No download needed: tap a game and it opens in your browser.">
+<title>Phone Games | Witherbloom Studios</title>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Witherbloom Studios">
+<meta property="og:title" content="Free Phone Games | Witherbloom Studios">
+<meta property="og:description" content="Play free phone games from Witherbloom Studios. No download needed: tap a game and it opens in your browser.">
+<meta property="og:url" content="https://witherbloom-studios.github.io/phone-games.html">
+<meta property="og:image" content="https://witherbloom-studios.github.io/phone-games/grinwood-park.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root{
+ --background:#080d09;
+ --surface:#101811;
+ --surface-light:#172319;
+ --green:#b9d4a9;
+ --green-bright:#c9dfba;
+ --text:#e8eee8;
+ --muted:#a2afa1;
+ --subtle:#778477;
+ --border:#2a3b2c;
+ --serif:Georgia,"Times New Roman",serif;
+ --sans:Arial,Helvetica,sans-serif;
+
+ --exit-bg:#10090a;
+ --exit-surface:#181011;
+ --exit-surface-light:#211416;
+ --exit-red:#a13b43;
+ --exit-red-bright:#c05a60;
+ --exit-red-dark:#70242c;
+ --exit-text:#ece7e7;
+ --exit-muted:#b0a3a3;
+ --exit-border:#43282b;
+}
+
+*{box-sizing:border-box}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
+body{
+ margin:0;
+ background:var(--background);
+ color:var(--text);
+ font-family:var(--sans);
+ line-height:1.7;
+ -webkit-font-smoothing:antialiased;
+}
+
+a{color:inherit}
+
+.site-header{
+ position:relative;
+ z-index:10;
+ padding:19px 7%;
+ background:#0d160f;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:25px;
+}
+
+.logo{
+ color:var(--green);
+ text-decoration:none;
+ font-size:17px;
+ font-weight:bold;
+ letter-spacing:3px;
+ white-space:nowrap;
+}
+
+nav{
+ display:flex;
+ align-items:center;
+ justify-content:flex-end;
+ gap:24px;
+ flex-wrap:wrap;
+}
+
+nav a{
+ color:#b5c1b4;
+ text-decoration:none;
+ font-size:10px;
+ letter-spacing:1.7px;
+ font-weight:bold;
+ transition:color .2s;
+}
+
+nav a:hover{color:var(--green-bright)}
+
+
+nav a.active{color:var(--green-bright)}
+a:focus-visible{outline:2px solid var(--green-bright);outline-offset:3px}
+
+.button{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:44px;
+ padding:12px 21px;
+ border:1px solid #587450;
+ background:#405d3d;
+ color:#f0f5ed;
+ text-decoration:none;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:1.8px;
+ transition:background .2s,border-color .2s,transform .2s;
+}
+
+.button:hover{
+ background:#58784f;
+ border-color:#8eaa82;
+ transform:translateY(-2px);
+}
+
+
+/* GENERAL SECTION STYLING */
+
+section{
+ max-width:1200px;
+ margin:auto;
+ padding:85px 8%;
+}
+
+.section-heading{
+ margin:0 0 13px;
+ color:var(--green);
+ font-family:var(--serif);
+ font-weight:normal;
+ font-size:clamp(29px,4vw,39px);
+ letter-spacing:1px;
+ line-height:1.2;
+}
+
+.section-intro{
+ max-width:650px;
+ margin:0;
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.9;
+}
+
+.section-kicker{
+ display:block;
+ margin-bottom:13px;
+ color:#81977d;
+ font-size:9px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+
+
+/* PHONE GAMES */
+
+.page-intro{padding-bottom:35px}
+.page-intro h1{
+ margin:0 0 15px;
+ color:#d4e4cb;
+ font-family:var(--serif);
+ font-weight:normal;
+ font-size:clamp(40px,7vw,68px);
+ line-height:1.1;
+ letter-spacing:1px;
+}
+.page-intro .section-intro{font-size:16px}
+
+.phone-list{
+ padding-top:0;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:26px;
+}
+
+.phone-card{
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ border:1px solid color-mix(in srgb,var(--accent) 38%,#0b100c);
+ background:linear-gradient(165deg,var(--tint),#0b100c 85%);
+ scroll-margin-top:20px;
+}
+
+.phone-art{display:block;overflow:hidden;background:#050705}
+.phone-art img{
+ display:block;
+ width:100%;
+ height:auto;
+ aspect-ratio:16/9;
+ object-fit:cover;
+ transition:transform .35s;
+}
+.phone-card:hover .phone-art img{transform:scale(1.025)}
+
+.phone-body{
+ flex:1;
+ display:flex;
+ flex-direction:column;
+ padding:25px 26px 28px;
+}
+.game-category{
+ margin-bottom:9px;
+ color:var(--accent);
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+.phone-card h2{
+ margin:0 0 13px;
+ color:#f3efe6;
+ font-family:var(--serif);
+ font-size:31px;
+ font-weight:normal;
+ line-height:1.15;
+ letter-spacing:.5px;
+}
+.phone-card p{
+ margin:0 0 18px;
+ color:#c9cec6;
+ font-size:15px;
+ line-height:1.75;
+}
+.tags{
+ display:flex;
+ flex-wrap:wrap;
+ gap:4px 18px;
+ margin:auto 0 21px;
+ padding:0;
+ list-style:none;
+ color:#a3aca1;
+ font-size:13px;
+}
+.play{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ min-height:50px;
+ background:var(--accent);
+ color:#14100b;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+ letter-spacing:1.8px;
+ transition:filter .2s;
+}
+.play:hover{filter:brightness(1.12)}
+
+/* DONATIONS */
+
+.support{
+ border-top:1px solid var(--border);
+ border-bottom:1px solid var(--border);
+ background:radial-gradient(ellipse at 90% 20%,#1b3020 0%,transparent 48%),linear-gradient(120deg,#101a12,#0b120d);
+}
+.support section{padding-top:65px;padding-bottom:65px}
+.support .section-intro{margin-bottom:24px;font-size:15px}
+.support .button{font-size:12px;min-height:48px}
+
+/* FOOTER */
+
+footer{
+ margin-top:45px;
+ background:#0d150f;
+ border-top:1px solid #344636;
+}
+
+.footer-main{
+ max-width:1200px;
+ margin:auto;
+ padding:65px 8% 55px;
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr;
+ gap:55px;
+}
+
+.footer-brand{
+ margin:0 0 15px;
+ color:#c1d6b8;
+ font-size:17px;
+ font-weight:bold;
+ letter-spacing:2.5px;
+}
+
+.footer-description{
+ max-width:320px;
+ margin:0;
+ color:#899889;
+ font-size:12px;
+ line-height:1.9;
+}
+
+.footer-heading{
+ margin:5px 0 19px;
+ color:#d0ddca;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+
+.footer-links{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ gap:10px;
+}
+
+.footer-links a,
+.footer-contact a{
+ color:#96a596;
+ text-decoration:none;
+ font-size:12px;
+ transition:color .2s;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover{color:#c5dfb9}
+
+.footer-contact p{
+ margin:0 0 12px;
+ color:#899889;
+ font-size:12px;
+}
+
+.footer-bottom{
+ max-width:1200px;
+ margin:auto;
+ padding:20px 8%;
+ border-top:1px solid #263629;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+.footer-bottom p{
+ margin:0;
+ color:#718071;
+ font-size:10px;
+ letter-spacing:.5px;
+}
+
+.footer-bottom a{
+ color:#8da58a;
+ text-decoration:none;
+ font-size:10px;
+ letter-spacing:.5px;
+}
+
+.footer-bottom a:hover{color:#d0e2c8}
+
+
+@media(max-width:900px){
+ .site-header{padding:19px 5%;flex-direction:column;gap:16px}
+ nav{justify-content:center;gap:19px}
+ .footer-main{gap:30px}
+}
+@media(max-width:760px){
+ .phone-list{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .site-header{padding:19px 15px}
+ .logo{font-size:15px;letter-spacing:2px}
+ nav{gap:12px 16px}
+ nav a{font-size:9px;letter-spacing:1.2px}
+ section{padding:50px 5%}
+ .page-intro{padding-bottom:30px}
+ .phone-body{padding:22px 20px 22px}
+ .phone-card h2{font-size:28px}
+ .footer-main{grid-template-columns:1fr 1fr;gap:35px 20px;padding:45px 7%}
+ .footer-brand-column{grid-column:1/-1}
+ .footer-bottom{padding:20px 7%}
+ .footer-bottom p{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+<a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
+<nav aria-label="Main navigation">
+<a href="index.html">HOME</a>
+<a href="index.html#games">GAMES</a>
+<a href="phone-games.html" class="active" aria-current="page">PHONE GAMES</a>
+<a href="about.html">ABOUT</a>
+<a href="news.html">NEWS</a>
+<a href="careers.html">JOIN OUR STUDIO</a>
+<a href="playtest.html">PLAYTEST</a>
+<a href="contact.html">CONTACT</a>
+<a href="press-kit.html">PRESS KIT</a>
+</nav>
+</header>
+
+<main>
+<section class="page-intro">
+<h1>Phone Games</h1>
+<p class="section-intro">Tap a game and it opens right in your browser, on your phone or computer. Every one is free to play. Donations are welcome to <a href="#support">support the developers</a>.</p>
+</section>
+
+<section class="phone-list" aria-label="Phone games">
+
+<article class="phone-card" id="grinwood-park" style="--accent:#e8604c;--tint:#321a14">
+<a class="phone-art" href="https://witherbloom-studios.github.io/grinwood-park/" tabindex="-1" aria-hidden="true"><img src="phone-games/grinwood-park.jpg" width="1200" height="675" alt="A smiling candle with a shotgun stands at the fence of Grinwood Park, with monsters, a big top and a Ferris wheel behind him"></a>
+<div class="phone-body">
+<div class="game-category">CARTOON HORROR / ROUND SURVIVAL</div>
+<h2>GRINWOOD PARK</h2>
+<p>Fun for all the family. What's left of it. You're Wick, a candle locked inside an abandoned amusement park, and your flame is your health. Survive round after round of monsters, spend your tickets on guns, perks and new areas, and watch out when the statues wake up.</p>
+<ul class="tags"><li>1 to 3 players</li><li>5 parks</li><li>Phone, computer, controller</li></ul>
+<a class="play" href="https://witherbloom-studios.github.io/grinwood-park/" aria-label="Play Grinwood Park free">PLAY FREE →</a>
+</div>
+</article>
+
+<article class="phone-card" id="the-last-night" style="--accent:#b3a27c;--tint:#1f1b14">
+<a class="phone-art" href="https://witherbloom-studios.github.io/the-last-night-/" tabindex="-1" aria-hidden="true"><img src="phone-games/the-last-night.jpg" width="1200" height="675" alt="A dim, wood-paneled hallway with a dark figure standing at the far end"></a>
+<div class="phone-body">
+<div class="game-category">PSYCHOLOGICAL HORROR</div>
+<h2>THE LAST NIGHT</h2>
+<p>Mom and Dad are away until Sunday. Evelyn is looking after you. Creep through a dark house in first person, hide, hold your breath and find a way out. She can only find you by what she sees and hears. There are four ways out, and one secret.</p>
+<ul class="tags"><li>1 player</li><li>Best sideways, with headphones</li><li>Phone, computer</li></ul>
+<a class="play" href="https://witherbloom-studios.github.io/the-last-night-/" aria-label="Play The Last Night free">PLAY FREE →</a>
+</div>
+</article>
+
+<article class="phone-card" id="hullabaloo-hotel" style="--accent:#e8b04a;--tint:#33171a">
+<a class="phone-art" href="https://witherbloom-studios.github.io/hullabaloo-hotel/" tabindex="-1" aria-hidden="true"><img src="phone-games/hullabaloo-hotel.jpg" width="1200" height="675" alt="Dinger, a bellhop with a brass bell for a head, outside the Hullabaloo Hotel at night" loading="lazy"></a>
+<div class="phone-body">
+<div class="game-category">RUN AND GUN / BOSS BATTLES</div>
+<h2>HULLABALOO HOTEL</h2>
+<p>You're Dinger, the bellhop, and five guests refuse to leave. Dodge, dash and shoot your way through old-time cartoon boss fights against a towering stack of pancakes, a crab countess and more. Each one changes tricks as you wear them down.</p>
+<ul class="tags"><li>1 player</li><li>5 bosses</li><li>Phone, computer, controller</li></ul>
+<a class="play" href="https://witherbloom-studios.github.io/hullabaloo-hotel/" aria-label="Play Hullabaloo Hotel free">PLAY FREE →</a>
+</div>
+</article>
+
+<article class="phone-card" id="unclaimed" style="--accent:#5fb8aa;--tint:#12302d">
+<a class="phone-art" href="https://witherbloom-studios.github.io/unClaimed/" tabindex="-1" aria-hidden="true"><img src="phone-games/unclaimed.jpg" width="1200" height="675" alt="Wendell, Bristle and some odd customers behind the counter of the lost property office" loading="lazy"></a>
+<div class="phone-body">
+<div class="game-category">SURREAL COMEDY / PLATFORMER</div>
+<h2>UNCLAIMED</h2>
+<p>A comedy about a lost property office, in ten episodes. Play as Wendell and Bristle, swap between them whenever you like, and get very strange lost things back from even stranger bosses.</p>
+<ul class="tags"><li>1 player</li><li>10 episodes</li><li>Phone, computer, controller</li></ul>
+<a class="play" href="https://witherbloom-studios.github.io/unClaimed/" aria-label="Play Unclaimed free">PLAY FREE →</a>
+</div>
+</article>
+
+<article class="phone-card" id="darkness-before-dawn" style="--accent:#e0a458;--tint:#171d3a">
+<a class="phone-art" href="https://witherbloom-studios.github.io/darkness-before-dawn/" tabindex="-1" aria-hidden="true"><img src="phone-games/darkness-before-dawn.jpg" width="1200" height="675" alt="Two armored pilgrims beside a glowing lantern in the rain at night" loading="lazy"></a>
+<div class="phone-body">
+<div class="game-category">DARK FANTASY / ROGUELIKE</div>
+<h2>DARKNESS BEFORE DAWN</h2>
+<p>The sun set over Vareth and did not come back. Two pilgrims carry one lantern into the dark. Choose your class, gather weapons and blessings by day, and face what comes for you each night. Survive three nights to see the dawn.</p>
+<ul class="tags"><li>1 player</li><li>Online co-op in progress</li><li>Phone, computer, controller</li></ul>
+<a class="play" href="https://witherbloom-studios.github.io/darkness-before-dawn/" aria-label="Play Darkness Before Dawn free">PLAY FREE →</a>
+</div>
+</article>
+
+<article class="phone-card" id="zipmouth" style="--accent:#f0a62c;--tint:#33180c">
+<a class="phone-art" href="https://witherbloom-studios.github.io/zipmouth/" tabindex="-1" aria-hidden="true"><img src="phone-games/zipmouth.jpg" width="1200" height="675" alt="Barnaby, a giant wind-up bear, waving from a red stage in the toy factory showroom" loading="lazy"></a>
+<div class="phone-body">
+<div class="game-category">PUZZLE HORROR / CHAPTER ONE</div>
+<h2>ZIPMOUTH</h2>
+<p>You're back inside the abandoned Wigglesworth Toy Works with a twin yo-yo gadget, a flashlight and a ten-foot wind-up bear called Barnaby. Fix what's broken, reach the heart of the factory, and don't let him reach you.</p>
+<ul class="tags"><li>1 to 3 players</li><li>Best sideways</li><li>Phone, computer</li></ul>
+<a class="play" href="https://witherbloom-studios.github.io/zipmouth/" aria-label="Play Zipmouth free">PLAY FREE →</a>
+</div>
+</article>
+
+</section>
+
+<div class="support" id="support">
+<section>
+<h2 class="section-heading">Support the developers</h2>
+<p class="section-intro">Our phone games are free, and you never have to pay to play. If you enjoy them and want to help us make more, donations are welcome.</p>
+<!-- DONATION LINK: replace the href below with your PayPal, Ko-fi or Cash App link -->
+<a class="button" href="mailto:witherbloomstudios@gmail.com?subject=Donation%20to%20support%20Witherbloom%20Studios">EMAIL US TO DONATE</a>
+</section>
+</div>
+</main>
+
+<footer style="margin-top:0">
+<div class="footer-main">
+
+<div class="footer-brand-column">
+<p class="footer-brand">WITHERBLOOM STUDIOS</p>
+<p class="footer-description">
+Independent game development focused on distinctive worlds, immersive experiences, and stories worth exploring.
+</p>
+</div>
+
+<div>
+<h3 class="footer-heading">EXPLORE</h3>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="exit-13.html">Exit 13</a>
+<a href="genesis-protocol.html">Genesis Protocol</a>
+<a href="chick-ball.html">Chick Ball</a>
+<a href="phone-games.html">Phone Games</a>
+<a href="phone-games.html">Phone Games</a>
+<a href="https://witherbloom-studios.github.io/playtest.html">Playtesting</a>
+<a href="about.html">About the Studio</a>
+<a href="careers.html">Join Our Studio</a>
+</div>
+</div>
+
+<div class="footer-contact">
+<h3 class="footer-heading">GET IN TOUCH</h3>
+<p>For press, business, and general inquiries:</p>
+<a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
+<div class="footer-links" style="margin-top:18px">
+<a href="news.html">News & Updates</a>
+<a href="press-kit.html">Press & Media</a>
+<a href="contact.html">Contact</a>
+</div>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 Witherbloom Studios. All rights reserved.</p>
+<a href="index.html">INDEPENDENT GAMES. UNFORGETTABLE WORLDS.</a>
+</div>
+</footer>
+
+</body>
+</html>
