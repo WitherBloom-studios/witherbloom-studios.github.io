@@ -37,7 +37,7 @@
 <symbol id="i-roll" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 3h8c3 0 5 3 5 7v11.500l-3-1.500-3 1.500-3-1.500V10c0-4-1.600-7-4-7zM7 4c2.200 0 4 2.700 4 6s-1.800 6-4 6-4-2.700-4-6 1.800-6 4-6zm0 4c-.7 0-1.200.9-1.200 2S6.300 12 7 12s1.200-.9 1.200-2S7.700 8 7 8z"/></symbol>
 </defs></svg>
 <canvas id="c" aria-label="Your human in its habitat"></canvas>
-<div id="world"><button id="turn" hidden><svg class="ic"><use href="#i-turn"/></svg>Turn</button></div>
+<div id="needtip" role="status" hidden></div><div id="world"><button id="turn" hidden><svg class="ic"><use href="#i-turn"/></svg>Turn</button></div>
 <div class="hud">
   <div class="top"><div class="chip money"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg><span id="coins">0</span></div><button class="chip who" id="b-who"><div><b id="pname"></b><svg class="ic" id="swap" hidden aria-hidden="true"><use href="#i-swap"/></svg><span id="trustname"></span></div><div class="bar"><b id="trustfill"></b></div></button><button class="chip sq" id="b-menu" aria-label="Menu"><svg class="ic"><use href="#i-gear"/></svg></button></div>
   <div id="goal" role="status"></div><button id="b-mission" hidden></button><button id="visit" hidden></button><button id="vet" hidden></button><button id="feud" hidden></button><div id="timer"><b></b></div><div id="side"><button id="b-dress" class="chip sq" aria-label="Get dressed"><svg class="ic"><use href="#i-dress"/></svg></button><button id="b-about" class="chip sq" aria-label="About this human"><svg class="ic"><use href="#i-card"/></svg></button><button id="b-cam" class="chip sq" aria-label="Take a photo"><svg class="ic"><use href="#i-cam"/></svg></button></div><div id="meters"></div><div class="grow"></div>
@@ -49,6 +49,6 @@
 <div id="wallbar"></div><div id="flash"></div><div id="shade"></div>
 <div id="sheet" role="dialog" aria-modal="true"><header><h2></h2><button id="sheetx" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></header><div id="sheetbody"></div></div>
 <div id="card" role="dialog" aria-modal="true"></div>
-<script src="js/three.min.js"></script><script src="js/data.js"></script><script src="js/audio.js"></script><script src="js/models.js"></script><script src="js/human.js"></script><script src="js/world.js"></script><script src="js/wall.js"></script><script src="js/life.js"></script><script src="js/fun.js"></script><script src="js/vet.js"></script><script src="js/out.js"></script><script src="js/beds.js"></script><script src="js/bonds.js"></script><script src="js/photo.js"></script><script src="js/turn.js"></script><script src="js/pets.js"></script><script src="js/game.js"></script>
+<script src="js/three.min.js"></script><script src="js/data.js"></script><script src="js/audio.js"></script><script src="js/models.js"></script><script src="js/human.js"></script><script src="js/world.js"></script><script src="js/wall.js"></script><script src="js/life.js"></script><script src="js/fun.js"></script><script src="js/vet.js"></script><script src="js/out.js"></script><script src="js/beds.js"></script><script src="js/bonds.js"></script><script src="js/photo.js"></script><script src="js/turn.js"></script><script src="js/pets.js"></script><script src="js/tips.js"></script><script src="js/game.js"></script>
 </body>
 </html>
