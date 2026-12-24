@@ -10,7 +10,27 @@ D.humans = [
   { id:'mabel', name:'Mabel', trait:'Grump', blurb:'Not impressed by you. Yet.', decay:{}, trust:.75,
     skin:0xe0a880, hair:0xd9d6d8, hairStyle:'bob', top:0x3f7f86, trim:0x2f626a, legs:0x7a5a6c, shoe:0x4a3440, glasses:true },
   { id:'kit', name:'Kit', trait:'Night owl', blurb:'Up late. Up to something.', decay:{sleep:1.3},
-    skin:0xd9a27e, hair:0x2f3b5c, hairStyle:'mop', top:0xe59aa0, trim:0xf5e3d0, stripe:true, legs:0x56606e, shoe:0xc9573f }
+    skin:0xd9a27e, hair:0x2f3b5c, hairStyle:'mop', top:0xe59aa0, trim:0xf5e3d0, stripe:true, legs:0x56606e, shoe:0xc9573f },
+  { id:'rosa', name:'Rosa', trait:'Gardener', blurb:'Talks to plants. They seem to listen.', decay:{water:1.25}, pitch:1.05,
+    skin:0xc98a62, hair:0x3f2a26, hairStyle:'braids', top:0xe9b44c, trim:0xf6e7c4, over:0x4f7fa0, legs:0x4f7fa0, shoe:0x7a5238, hat:'straw' },
+  { id:'bruno', name:'Bruno', trait:'Chef', blurb:'Says your snacks need salt.', decay:{food:1.2}, pitch:.7,
+    skin:0xe3aa84, hair:0x4a3128, hairStyle:'bald', beard:1, top:0xc9573f, trim:0xa84431, legs:0x4b5162, shoe:0x2f3440, apron:0xf6efe0 },
+  { id:'zuri', name:'Zuri', trait:'Dancer', blurb:'Cannot hear music and stay still.', decay:{fun:1.3}, pitch:1.15,
+    skin:0x6f4531, hair:0x241a22, hairStyle:'afro', band:0xe9b44c, top:0x3f9e96, trim:0xe9b44c, stripe:true, legs:0x6a4c86, shoe:0xf0e6d2, hoops:1 },
+  { id:'hank', name:'Hank', trait:'Napper', blurb:'Asleep before the crate was open.', decay:{sleep:1.4}, pitch:.65,
+    skin:0xecb79c, hair:0xe4e1e0, hairStyle:'sides', tash:1, top:0xf1e6cf, trim:0xd9c79f, braces:0x9a4a3c, legs:0x7b6a55, shoe:0x5a4234, hat:'cap', hatC:0x6d8a6a },
+  { id:'priya', name:'Priya', trait:'Stargazer', blurb:'Has already named your moon.', decay:{sleep:1.15}, pitch:1.1,
+    skin:0xb87a52, hair:0x1f1a28, hairStyle:'plait', top:0x3d4a86, trim:0xe9b44c, star:1, legs:0x2f3654, shoe:0xe9b44c, glasses:true, frame:0xe9b44c },
+  { id:'finn', name:'Finn', trait:'Prankster', blurb:'It was him. It is always him.', decay:{fun:1.35}, pitch:1.2,
+    skin:0xf4c4a6, hair:0xe07a34, hairStyle:'spikes', top:0x6fae6c, trim:0xf5f0dc, stripe:true, legs:0x3f5f8a, shoe:0xc9573f, freckles:true },
+  { id:'luna', name:'Luna', trait:'Painter', blurb:'You are her muse. Hold still.', decay:{clean:1.4}, pitch:1.1,
+    skin:0xf2c9b0, hair:0xd987a8, hairStyle:'bun', hat:'beret', hatC:0x8a4a6a, top:0xf6f1e4, trim:0x8fa3d1, smock:1, legs:0x5a5f86, shoe:0x8a4a6a },
+  { id:'dex', name:'Dex', trait:'Daredevil', blurb:'Do not leave him near anything tall.', decay:{fun:1.2,clean:1.15}, pitch:.95,
+    skin:0xa9714c, hair:0x2e2320, hairStyle:'long', hat:'beanie', hatC:0xd9654a, top:0x55607a, trim:0xd9654a, legs:0xa89878, shoe:0xf0e6d2, plaster:1 },
+  { id:'opal', name:'Opal', trait:'Royalty', blurb:'Claims to be a duchess. Unconfirmed.', decay:{clean:1.3}, trust:.85, pitch:1,
+    skin:0xe8bfa2, hair:0xf3eee6, hairStyle:'updo', top:0x7d5a9c, trim:0xf3e3bd, legs:0x5f4478, shoe:0xe9b44c, pearls:1, hoops:1 },
+  { id:'wes', name:'Wes', trait:'Superhero', blurb:'Flight not proven. He keeps testing.', decay:{food:1.2}, pitch:.85,
+    skin:0x9a6444, hair:0x2a2024, hairStyle:'quiff', top:0x3f7fc0, trim:0xe9b44c, bolt:1, legs:0x33548a, shoe:0xc9473c, cape:0xc9473c, mask:0xc9473c }
 ];
 
 /* Needs are discovered in this order. r = rooms you must own before it starts. */
@@ -207,7 +227,17 @@ D.missions = {
   juniper:[{k:'pet',n:3,t:'Pet {n} so it settles in',z:30},{k:'use',id:'fun',n:2,t:'Let {n} test the toy',z:40},{k:'own',id:'lamp',n:1,t:'{n} wants a lamp to take apart',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'tramp',n:2,t:'{n} has ideas about a trampoline',z:80},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
   otis:[{k:'pet',n:3,t:'Pet {n}. It may sniff you for snacks',z:30},{k:'use',id:'food',n:3,t:'Let {n} eat',z:40},{k:'own',id:'fern',n:1,t:'{n} wants a fern. Not as a salad, it says',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'cook',n:2,t:'Let {n} loose in the kitchen',z:80},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
   mabel:[{k:'watch',n:3,t:'Watch {n}. It is watching you back',z:30},{k:'own',id:'rug',n:1,t:'{n} says the floor is cold. Get a rug',z:40},{k:'use',id:'sit',n:3,t:'Let {n} have a good sit',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'radio',n:2,t:'{n} would like some decent music',z:80},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
-  kit:[{k:'pet',n:3,t:'Pet {n}, slowly',z:30},{k:'watch',n:4,t:'Find out what {n} is up to',z:40},{k:'own',id:'easel',n:1,t:'{n} wants a picture to stare at',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'snail',n:2,t:'{n} would like a pet. For your pet',z:80},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}]
+  kit:[{k:'pet',n:3,t:'Pet {n}, slowly',z:30},{k:'watch',n:4,t:'Find out what {n} is up to',z:40},{k:'own',id:'easel',n:1,t:'{n} wants a picture to stare at',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'snail',n:2,t:'{n} would like a pet. For your pet',z:80},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  rosa:[{k:'own',id:'fern',n:1,t:'{n} wants a fern to talk to',z:40},{k:'pet',n:3,t:'Pet {n}. Mind the hat',z:40},{k:'use',id:'nature',n:3,t:'Let {n} do some gardening',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'watch',n:4,t:'Watch {n} gossip with the plants',z:70},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  bruno:[{k:'use',id:'food',n:2,t:'Let {n} taste the food',z:30},{k:'pet',n:3,t:'Pet {n}. The beard is very soft',z:40},{k:'use',id:'cook',n:3,t:'Let {n} take over the kitchen',z:70},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'own',id:'rug',n:1,t:'{n} wants a rug to drop flour on',z:60},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  zuri:[{k:'watch',n:3,t:'Watch {n} move',z:30},{k:'use',id:'radio',n:2,t:'Play the radio for {n}',z:50},{k:'use',id:'music',n:3,t:'{n} would like to play the music',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'tramp',n:2,t:'Let {n} dance in the air',z:80},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  hank:[{k:'pet',n:3,t:'Pet {n}. He may not notice',z:30},{k:'use',id:'sit',n:3,t:'Let {n} rest his feet',z:50},{k:'own',id:'rug',n:1,t:'{n} wants a rug for his nap',z:50},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'books',n:2,t:'Read time for {n}. He will fall asleep',z:70},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  priya:[{k:'watch',n:3,t:'Watch {n} count things',z:30},{k:'own',id:'lamp',n:1,t:'{n} needs a lamp for her notes',z:50},{k:'use',id:'books',n:2,t:'Let {n} read all of it',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'stars',n:3,t:'Show {n} the stars',z:80},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  finn:[{k:'watch',n:4,t:'Keep an eye on {n}',z:40},{k:'own',id:'gnome',n:1,t:'{n} wants a gnome. Do not ask why',z:50},{k:'use',id:'fun',n:3,t:'Tire {n} out with the toy',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'snail',n:2,t:'Let {n} hide behind the snail',z:70},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  luna:[{k:'own',id:'easel',n:1,t:'{n} needs an easel',z:50},{k:'pet',n:3,t:'Pet {n}. Expect paint',z:40},{k:'watch',n:4,t:'Pose while {n} looks at you',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'build',n:2,t:'Let {n} build something strange',z:70},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  dex:[{k:'use',id:'fun',n:3,t:'Let {n} at the toy, head first',z:40},{k:'use',id:'tramp',n:3,t:'Let {n} loose on the trampoline',z:70},{k:'watch',n:4,t:'Watch {n} do something unwise',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'sit',n:2,t:'Make {n} sit down for once',z:70},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  opal:[{k:'pet',n:3,t:'Pet {n}, but politely',z:40},{k:'use',id:'sit',n:3,t:'Offer {n} the good chair',z:50},{k:'own',id:'lamp',n:1,t:'{n} demands a lamp of quality',z:50},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'radio',n:2,t:'Music for the duchess',z:80},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  wes:[{k:'watch',n:3,t:'Watch {n} save the day',z:40},{k:'use',id:'food',n:2,t:'Hero lunch for {n}',z:40},{k:'use',id:'tramp',n:3,t:'Help {n} practice flying',z:80},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'own',id:'gnome',n:1,t:'{n} wants a sidekick. A gnome will do',z:60},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}]
 };
 D.favors = [{k:'pet',n:4,t:'{n} would like more petting',z:45},{k:'watch',n:5,t:'{n} has been practicing. Watch',z:55},{k:'duo',n:3,t:'Watch them get along',z:60},{k:'use',id:'food',n:3,t:'Keep {n} fed',z:50}];
 
