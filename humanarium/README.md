@@ -1,0 +1,29 @@
+# HUMANARIUM
+
+You are an alien. You have a pet human. You know nothing about humans.
+
+It starts in an empty cardboard box. Watch what it does, work out what it needs, find something around your house to give it, and slowly build it a proper home.
+
+![Humanarium](cover.jpg)
+
+**Play:** open `index.html` in any modern browser, on a phone or a computer. Nothing to install.
+
+## How to play
+
+- **Watch** your human when it does something. Watching earns zibs and fills in your Field Guide.
+- When it acts strange, collect clues, then **Give** it what you think it wants.
+- **Tap** your human to pet it. **Press and hold** to pick up humans or furniture.
+- **Tap** an empty bowl or cup to refill it.
+- Add rooms one at a time, then move up: Cardboard Box, Wooden Pen, Little House, Humanarium.
+
+Computer keys: `W` or `Space` watch, `G` give, `B` guide, `S` shop, `H` habitat. Drag to look around, scroll to zoom.
+
+The game saves by itself in your browser.
+
+## Files
+
+- `js/data.js`: every need, clue, item, room, price and habit. The easiest place to add your own.
+- `js/models.js`: item models. `js/human.js`: humans and their animations.
+- `js/world.js`: the alien, the room and the habitats. `js/game.js`: the game itself.
+
+A Witherbloom Studios game. Concept inspired by the "pet human" animations of @papermoonclips. All characters, art, sound and writing here are original. 3D drawing uses [three.js](https://threejs.org) (MIT licence, see `js/three-LICENSE.txt`).
