@@ -22,6 +22,7 @@ It starts in an empty cardboard box. Watch what it does, work out what it needs,
 - Finish all nine rooms and the alien moves them to **the Wall**: forty empty rooms behind glass to unlock, look into, pull out onto the table, furnish, paint and rearrange.
 - Fourteen humans to pick from. On the Wall, up to three can live in each room, each with their own missions.
 - Every human has a habit only they do, a favorite thing, outfit, color and foods. Try dishes and clothes and watch their faces.
+- Neighbors bring their own humans over to play, there is a daily Pet Human Show with ribbons, and winter brings a tree, presents and snow.
 
 Computer keys: `W` or `Space` watch, `G` give, `B` guide, `S` shop, `H` habitat. Drag to look around, scroll to zoom.
 
@@ -31,6 +32,6 @@ The game saves by itself in your browser.
 
 - `js/data.js`: every need, clue, item, room, price and habit. The easiest place to add your own.
 - `js/models.js`: item models. `js/human.js`: humans and their animations.
-- `js/world.js`: the alien, the room and the habitats. `js/wall.js`: the Wall. `js/life.js`: habits, tastes, the menu and the wardrobe. `js/game.js`: the game itself.
+- `js/world.js`: the alien, the room and the habitats. `js/wall.js`: the Wall. `js/life.js`: habits, tastes, the menu and the wardrobe. `js/fun.js`: winter, visitors and the show. `js/vet.js`: the vet. `js/game.js`: the game itself.
 
 A Witherbloom Studios game. Concept inspired by the "pet human" animations of @papermoonclips. All characters, art, sound and writing here are original. 3D drawing uses [three.js](https://threejs.org) (MIT license, see `js/three-LICENSE.txt`).
