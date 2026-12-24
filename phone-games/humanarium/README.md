@@ -20,6 +20,7 @@ It starts in an empty cardboard box. Watch what it does, work out what it needs,
 - Add rooms one at a time, then move up: Cardboard Box, Wooden Pen, Little House, Humanarium.
 
 - Finish all nine rooms and the alien moves them to **the Wall**: forty empty rooms behind glass to unlock, look into, pull out onto the table, furnish, paint and rearrange.
+- Fourteen humans to pick from. On the Wall, up to three can live in each room, each with their own missions.
 
 Computer keys: `W` or `Space` watch, `G` give, `B` guide, `S` shop, `H` habitat. Drag to look around, scroll to zoom.
 
