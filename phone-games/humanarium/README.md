@@ -44,3 +44,5 @@ A Witherbloom Studios game. Concept inspired by the "pet human" animations of @p
 - When something new arrives, every human comes to look and reacts in its own way.
 - Pet shop: twelve tiny animals, bought for a specific human. Each human loves, likes and dislikes different ones.
 - Items can sit flush against every wall.
+- Visitors stand beside you, click their own rooms onto yours, and every other visit bring an amusement park with working rides.
+- The alien watches everyone and has 18 idle habits.
