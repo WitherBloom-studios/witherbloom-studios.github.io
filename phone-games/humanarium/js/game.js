@@ -31,18 +31,39 @@ function pathTo(x0, z0, x1, z1) {
   }
   const p = []; for (let c = best; c >= 0; c = prev[c]) p.push(gp(c % N, (c / N) | 0)); return p.reverse();
 }
+const EXT = {}, WL = () => W.big ? 4.95 : 2.45; // how far each model really reaches from its middle: left, right, back, front
+function ext(def) {
+  if (!def.id0 || !G[def.id0]) return [def.f[0] / 2, def.f[0] / 2, def.f[1] / 2, def.f[1] / 2]; const k = def.id0, r = def.r || 0; let e = EXT[k];
+  if (!e) { const g = G[k](), b = new T.Box3(); g.updateMatrixWorld(true); g.traverse(m => { if (m.isMesh && m.visible && !m.material.transparent) { m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld)); } }); unbake(g); e = EXT[k] = [-b.min.x, b.max.x, -b.min.z, b.max.z]; }
+  return r === 1 ? [e[2], e[3], e[1], e[0]] : r === 2 ? [e[1], e[0], e[3], e[2]] : r === 3 ? [e[3], e[2], e[0], e[1]] : e;
+}
+const span = (def, r) => { const c = rc(r), e = ext(def); return [c.x - WL() + e[0], c.x + WL() - e[1], c.z - 2.45 + e[2], c.z + 2.45 - e[3]]; }; // where its middle can be, touching each wall
+function toWall(def, x, z, near = .4) { // slide it flush when it is nearly touching
+  let r = roomAt(clamp(x, W.minX + .05, W.maxX - .05), clamp(z, -HALF + .05, W.frontZ - .05)); if (r < 0 || r >= nR()) return [x, z]; const s = span(def, r);
+  return [x < s[0] + near ? s[0] : x > s[1] - near ? s[1] : x, z < s[2] + near ? s[2] : z > s[3] - near ? s[3] : z];
+}
 function fits(def, x, z, skip) {
-  const w = def.f[0] / 2, d = def.f[1] / 2, r = roomAt(x, z); if (r < 0 || r >= nR()) return false; const c = rc(r), dx = x - c.x, dz = z - c.z;
-  if (abs(dx) + w > (W.big ? 4.9 : 2.42) || abs(dz) + d > 2.42) return false; if (def.r && def.use && !def.use.on && (abs(dx + def.use.x) > (W.big ? 4.75 : 2.3) || abs(dz + def.use.z) > 2.3)) return false; if (W.big && !def.flat && dx - w < -4.1 && abs(dz) - d < .75) return false;
-  if (!def.flat && !W.big) { // keep doorways clear
-    const col = CELL[r][0], row = CELL[r][1];
-    if (col > 0 && dx - w < -1.7 && abs(dz) - d < .8) return false; if (col < 2 && dx + w > 1.7 && abs(dz) - d < .8) return false;
-    if (row > 0 && dz - d < -1.7 && abs(dx) - w < .8) return false; if (row < 2 && dz + d > 1.7 && abs(dx) - w < .8) return false;
+  const w = def.f[0] / 2, d = def.f[1] / 2, r = roomAt(x, z); if (r < 0 || r >= nR()) return false; const c = rc(r), dx = x - c.x, dz = z - c.z, s = span(def, r), q = .002;
+  if (x < s[0] - q || x > s[1] + q || z < s[2] - q || z > s[3] + q) return false; if (W.big && !def.flat && dx - w < -4.1 && abs(dz) - d < .75) return false;
+  if (!def.flat && !W.big) { // keep doorways clear, where there is a room to walk into
+    const col = CELL[r][0], row = CELL[r][1], door = (a, b) => { const i = CELL.findIndex(k => k[0] === a && k[1] === b); return i >= 0 && i < nR(); };
+    if (dx - w < -1.7 && abs(dz) - d < .8 && door(col - 1, row)) return false; if (dx + w > 1.7 && abs(dz) - d < .8 && door(col + 1, row)) return false;
+    if (dz - d < -1.7 && abs(dx) - w < .8 && door(col, row - 1)) return false; if (dz + d > 1.7 && abs(dx) - w < .8 && door(col, row + 1)) return false;
   }
-  for (const k in slots) { if (k === skip || slots[k].out) continue; const s = slots[k]; if (!!s.def.flat !== !!def.flat) continue; if (abs(s.x - x) < s.def.f[0] / 2 + w + .1 && abs(s.z - z) < s.def.f[1] / 2 + d + (def.flat ? .1 : .3)) return false; }
+  for (const k in slots) { if (k === skip || slots[k].out) continue; const s = slots[k]; if (!!s.def.flat !== !!def.flat) continue; if (abs(s.x - x) < s.def.f[0] / 2 + w + .1 && abs(s.z - z) < s.def.f[1] / 2 + d + .1) return false; }
   return true;
 }
-function findSpot(def, x, z, skip) { let b = null, bd = 1e9; for (let i = 0; i < 60; i++) for (let j = 0; j < 60; j++) { const a = -7.375 + i * .25, c = -2.375 + j * .25, d = (a - x) ** 2 + (c - z) ** 2; if (d < bd && fits(def, a, c, skip)) { bd = d; b = [a, c]; } } return b; }
+function findSpot(def, x, z, skip) { // the nearest place it fits, including right up against the walls
+  if (fits(def, x, z, skip)) return [x, z]; let b = null, bd = 1e9;
+  for (let r = 0; r < nR(); r++) {
+    const s = span(def, r), line = (v, lo, hi) => { const o = [lo, hi, clamp(v, lo, hi)]; for (let q = Math.ceil(lo * 4) / 4; q < hi; q += .25) o.push(q); return o; }; if (s[0] > s[1] || s[2] > s[3]) continue; const zs = line(z, s[2], s[3]);
+    line(x, s[0], s[1]).forEach(a => { const p = (a - x) ** 2; if (p < bd) zs.forEach(c => { const d = p + (c - z) ** 2; if (d < bd && fits(def, a, c, skip)) { bd = d; b = [a, c]; } }); });
+  }
+  return b;
+}
+function clearDoors() { // a new room means a new doorway: slide anything out of it
+  Object.values(slots).forEach(s => { if (s.out || fits(s.def, s.x, s.z, s.key)) return; const p = findSpot(s.def, s.x, s.z, s.key), k = rec(s.key); if (!p || !k) return; all().forEach(a => { if (a.task && a.task.slot === s.key) a.endTask(); }); s.x = k.x = p[0]; s.z = k.z = p[1]; s.ry = (s.def.r || 0) * QT; });
+}
 
 /* ================= things in the habitat ================= */
 function spawn(key, id, x, z) {
@@ -75,7 +96,7 @@ function putOut(s, x, z, quiet) {
   const p = tableSpot(s, x, z), k = rec(s.key); s.out = k.out = 1; s.x = k.x = p[0]; s.z = k.z = p[1]; s.g.position.set(s.x, TY, s.z); agents.forEach(a => { if (a.task && a.task.slot === s.key) a.endTask(); });
   if (!s.tag) { s.tag = el('button', 'tag-price', `${icon('coin')}${worth(s.id)}`); s.tag.setAttribute('aria-label', `Sell ${s.def.n} for ${worth(s.id)}`); s.tag.onclick = () => { if (G0.mode === 'play' && !G0.modal && !G0.mini && !s.sold) sellCard(s); }; $('#world').append(s.tag); } rebuildGrid(); W.mat(true); if (!quiet) { s.wobv = 4; store.set(); }
 }
-function bringIn(s, x, z) { const p = findSpot(s.def, x, z, s.key); if (!p) return false; const k = rec(s.key); s.out = k.out = 0; s.x = k.x = p[0]; s.z = k.z = p[1]; s.g.position.set(s.x, 0, s.z); if (s.tag) { s.tag.remove(); s.tag = null; } s.wobv = 4; rebuildGrid(); W.mat(anyOut()); Snd.place(); store.set(); return true; }
+function bringIn(s, x, z) { const p = findSpot(s.def, ...toWall(s.def, x, z), s.key); if (!p) return false; const k = rec(s.key); s.out = k.out = 0; s.x = k.x = p[0]; s.z = k.z = p[1]; s.g.position.set(s.x, 0, s.z); if (s.tag) { s.tag.remove(); s.tag = null; } s.wobv = 4; rebuildGrid(); W.mat(anyOut()); Snd.place(); store.set(); return true; }
 function relayTable() { const o = Object.values(slots).filter(s => s.out); o.forEach(s => s.out = 0); o.forEach(s => putOut(s, s.x, Math.max(s.z, W.frontZ + 1.2), 1)); W.mat(o.length > 0); }
 function sellCard(s) {
   const n = worth(s.id), nd = need(s.key), nm = esc(S.name), warn = nd ? (nd.meter ? `${nm} still needs this. You can get another from the shop.` : `${nm} is fond of this one.`) : `${nm} will not mind much.`;
@@ -106,8 +127,8 @@ class Agent {
   go(x, z, o) { this.endTask(); this.task = Object.assign({ path: this.exit ? pathTo(this.exit.b[0], this.exit.b[1], x, z) : pathTo(this.h.pos.x, this.h.pos.z, x, z), dur: 5, pose: 'idle', t: 0, started: false }, o); }
   endTask() { const t = this.task; this.task = null; this.h.expr = null; if (t && t.started && t.on && t.hop > 0 && this.mode === 'free') this.exit = { a: this.h.pos.clone(), b: t.back, t: 0, seat: SEATS.includes(t.pose) }; else if (t && !this.exit) this.h.pos.y = 0; }
   use(key, o = {}) {
-    const s = slots[key], u = live(key) && s.def.use; if (!u) return false; guests.forEach(g => { if (g !== this && g.task && g.task.slot === key) g.endTask(); }); const x = s.x + u.x, z = s.z + u.z;
-    const fr = front(s, deep(s) + .3); this.go(u.on ? fr[0] : x, u.on ? fr[1] : z, Object.assign({ pose: u.pose, dur: u.d, yaw: u.yaw, kind: 'use', id: key, on: u.on ? [x, z, u.y || 0] : null, slot: key }, o)); return true;
+    const s = slots[key], u = live(key) && s.def.use; if (!u) return false; guests.forEach(g => { if (g !== this && g.task && g.task.slot === key) g.endTask(); }); const [x, z, yw] = u.on ? [s.x + u.x, s.z + u.z, u.yaw] : useSpot(s);
+    const fr = front(s, deep(s) + .3); this.go(u.on ? fr[0] : x, u.on ? fr[1] : z, Object.assign({ pose: u.pose, dur: u.d, yaw: yw, kind: 'use', id: key, on: u.on ? [x, z, u.y || 0] : null, slot: key }, o)); return true;
   }
   randomSpot() { if (W.big) return [rnd(-4, 4.2), rnd(-1.3, 1.9)]; const r = rc(Math.floor(Math.random() * S.rooms)); return [r.x + rnd(-1.7, 1.7), r.z + rnd(-1.2, 1.9)]; }
   choose() {
@@ -375,7 +396,7 @@ function tickMystery(dt) {
 
 /* ================= bigger homes ================= */
 const reSecure = () => { S.dmg = []; wipeDamage(); W.secure(S.sec); };
-function addRoom() { cancelBreakout(); const i = S.rooms; S.rooms++; S.wait = 5; W.buildHab(S.tier, S.rooms); W.hab.scale.y = .9; reSecure(); rebuildGrid(); relayTable(); frame(true); const c = rc(i); Snd.slam(); after(.25, () => Snd.good()); W.confetti(V3(c.x, 1.4, c.z), 40); trust(3); think([, 'More box! It ran in a circle. I think that is good.', 'It smells of shoe in there. It does not seem to mind.', 'A room just for getting wet. Humans are complicated.', 'Now it can make its own food noises.', 'I put dirt in on purpose. My mother would faint.', 'It asked for "tools". What is the worst that could happen?', 'A room for noise. Far from my room.', 'From here you can see everything. Even the small blue one.'][i], 1); if (i === 3 && !S.friend) think(`Four rooms is enough space for TWO humans. ${icon('home')} I could adopt a friend for ${esc(S.name)}.`); if ((i === 5 || i === 7) && S.friend) think(`There is space for ${i === 5 ? 'a THIRD' : 'a FOURTH'} human now! ${icon('home')} The shelter still has some.`); family().forEach(f => log(f.def, 'room')); if (agents[0].mode === 'free') agents[0].go(c.x, c.z + .6, { pose: 'cheer', you: 1, dur: 3.5, kind: 'idle', yaw: 0 }); store.set(); hud(); }
+function addRoom() { cancelBreakout(); const i = S.rooms; S.rooms++; S.wait = 5; W.buildHab(S.tier, S.rooms); W.hab.scale.y = .9; reSecure(); clearDoors(); rebuildGrid(); relayTable(); frame(true); const c = rc(i); Snd.slam(); after(.25, () => Snd.good()); W.confetti(V3(c.x, 1.4, c.z), 40); trust(3); think([, 'More box! It ran in a circle. I think that is good.', 'It smells of shoe in there. It does not seem to mind.', 'A room just for getting wet. Humans are complicated.', 'Now it can make its own food noises.', 'I put dirt in on purpose. My mother would faint.', 'It asked for "tools". What is the worst that could happen?', 'A room for noise. Far from my room.', 'From here you can see everything. Even the small blue one.'][i], 1); if (i === 3 && !S.friend) think(`Four rooms is enough space for TWO humans. ${icon('home')} I could adopt a friend for ${esc(S.name)}.`); if ((i === 5 || i === 7) && S.friend) think(`There is space for ${i === 5 ? 'a THIRD' : 'a FOURTH'} human now! ${icon('home')} The shelter still has some.`); family().forEach(f => log(f.def, 'room')); if (agents[0].mode === 'free') agents[0].go(c.x, c.z + .6, { pose: 'cheer', you: 1, dur: 3.5, kind: 'idle', yaw: 0 }); store.set(); hud(); }
 function upgradeTier() {
   G0.up = 1; closeSheet(); cancelBreakout();
   const f = $('#flash'), a = agents[0]; f.classList.add('on'); Snd.big(); after(.6, () => { S.tier++; W.buildHab(S.tier, S.rooms); reSecure(); rebuildGrid(); relayTable(); frame(true); a.endTask(); a.exit = null; S.wait = 6; trust(6); const p = pathTo(a.h.pos.x, a.h.pos.z, 0, .9).pop(); a.h.pos.set(p[0], 3.5, p[1]); a.mode = 'show'; a.h.yaw = toAlien(a.h.pos, 1.0); a.h.set('dangleHappy'); const h = freeHand(p[0]); h.busy = 1; h.grip = 1; h.pos.copy(headPos(a)); G0.lower = { a, h, y: 3.5 }; guests.forEach((g, n) => { g.endTask(); g.exit = null; const q = pathTo(0, 0, n ? -1.2 : 1.2, 1).pop(); g.h.pos.set(q[0], 0, q[1]); if (g.mode === 'carry' || g.mode === 'show') g.mode = 'free'; }); W.scene.updateMatrixWorld(); });
@@ -541,7 +562,8 @@ function tickPress(dt) {
     const h = press.hit; if (h.human && h.human.mode === 'free' && !h.human.hold) { const a = h.human; if (a.task && a.task.kind === 'bath') return; a.endTask(); a.exit = null; a.mode = 'held'; a.h.expr = null; press.drag = { a }; Snd.boop(); a.say(trOf(a) > 40 ? ['BIG', 'HAND'] : ['NO', 'NO', 'NO']); } else if (h.slot && !all().some(a => a.task && a.task.slot === h.slot.key && a.task.started)) { if (h.slot.sold) return; press.drag = { s: h.slot, x: h.slot.x, z: h.slot.z, r: rec(h.slot.key).r || 0 }; if (!h.slot.out) h.slot.home = [h.slot.x, h.slot.z]; W.mat(true); if (!S.tips.sell) { S.tips.sell = 1; think('If I put this on the table out front, a neighbor might buy it.', 1); } Snd.boop(); } else return;
     if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) { }
   }
-  const d = press.drag; if (!d) return; const w = rayPlane(press.lx, press.ly, d.a ? 1.2 : .6); if (!w) return; w.x = d.s ? clamp(w.x, W.cx - 6, W.cx + 6) : clamp(w.x, W.minX + .3, W.maxX - .3); w.z = clamp(w.z, -HALF + .3, d.s ? W.frontZ + 4 : W.frontZ - .3); if (d.s) { if (press.ly > innerHeight * .6) G0.table = 1; else if (press.ly < innerHeight * .24) G0.table = 0; const o = w.z > W.frontZ + .3; W.mat(true, o); if (o !== !!d.o) { d.o = o; Snd.tap(); } } const h = d.h || (d.h = freeHand(w.x)); h.busy = 1; h.grip = 1; h.spd = 12;
+  const d = press.drag; if (!d) return; if (!d.pan) { d.pan = 1; if (!G0.table) { cam.ox = clamp(cam.x - W.cx, -7, 7) || .001; cam.oz = clamp(cam.zz - W.cz, -6, 9); } } if (!G0.table) { const e = Math.min(70, innerWidth * .17), v = press.lx < e ? press.lx / e - 1 : press.lx > innerWidth - e ? 1 - (innerWidth - press.lx) / e : 0; if (v) cam.ox = clamp(cam.ox + v * dt * 9, W.minX - W.cx + 1.5, W.maxX - W.cx - 1.5) || .001; } // the view slides along when a finger nears the edge
+  const w = rayPlane(press.lx, press.ly, d.a ? 1.2 : .6); if (!w) return; w.x = d.s ? clamp(w.x, Math.min(W.minX, W.cx - 6), Math.max(W.maxX, W.cx + 6)) : clamp(w.x, W.minX + .3, W.maxX - .3); w.z = clamp(w.z, -HALF + .3, d.s ? W.frontZ + 4 : W.frontZ - .3); if (d.s) { if (press.ly > innerHeight * .6 && w.z > W.frontZ + .1) G0.table = 1; else if (press.ly < innerHeight * .24 || (press.ly < innerHeight * .46 && w.z < W.frontZ - .6)) G0.table = 0; const o = w.z > W.frontZ + .3; W.mat(true, o); if (o !== !!d.o) { d.o = o; Snd.tap(); } } const h = d.h || (d.h = freeHand(w.x)); h.busy = 1; h.grip = 1; h.spd = 12;
   if (d.a) { h.tgt.set(w.x, 2.7, w.z); d.a.h.pos.set(h.pos.x, Math.max(0, h.pos.y - 1.42), h.pos.z); d.a.h.set(trOf(d.a) > 45 ? 'dangleHappy' : 'dangle'); d.a.turn(toAlien(d.a.h.pos, 1.0), dt, 6); d.a.h.swing = clamp(h.vel.x * .09, -.8, .8); d.a.h.swingX = clamp(h.vel.z * -.09, -.7, .7); if (press.speed > 45) { d.shake = (d.shake || 0) + dt; if (d.shake > .5) { d.shake = 0; trust(-1.5, d.a); d.a.say(['NO', 'BIG', 'HAND']); AL.feel('worry'); } } press.speed = 0; }
   else { h.tgt.set(w.x, 1.8, w.z); d.s.g.position.set(h.pos.x, Math.max(.05, h.pos.y - 1.2), h.pos.z); }
 }
@@ -549,7 +571,7 @@ function dropIt() {
   const d = press.drag; if (d.h) { d.h.busy = null; d.h.grip = 0; } if (d.a) { const a = d.a, p = pathTo(a.h.pos.x, a.h.pos.z, a.h.pos.x, a.h.pos.z).pop(); a.h.pos.x = p[0]; a.h.pos.z = p[1]; a.drop = a.h.pos.y; a.vy = 0; a.mode = 'fall'; if (a.drop > 1.3) a.drop = 1.25; return; }
   if (d.s.g.position.z > W.frontZ + .3) { const s = d.s, was = s.out; putOut(s, s.g.position.x, s.g.position.z); Snd.place(); if (!was) after(.45, () => { if (s.out && !s.sold && !G0.modal && !press) sellCard(s); }); return; }
   if (d.s.out) { const s = d.s; if (!bringIn(s, s.g.position.x, s.g.position.z)) { putOut(s, d.x, d.z); think('There is no room for it inside.', 1); } return; }
-  W.mat(anyOut()); Turn.show(d.s); const s = d.s, p = findSpot(s.def, s.g.position.x, s.g.position.z, s.key), ok = p && Math.hypot(p[0] - s.g.position.x, p[1] - s.g.position.z) < 2.2; if (!ok && (rec(s.key).r || 0) !== d.r && !fits(s.def, d.x, d.z, s.key)) { rec(s.key).r = d.r; s.def = turned(s.id, d.r); s.ry = undefined; s.g.rotation.y = d.r * QT; } s.x = ok ? p[0] : d.x; s.z = ok ? p[1] : d.z; s.g.position.set(s.x, 0, s.z); const r = S.items[s.key] || S.decor[s.key]; r.x = s.x; r.z = s.z; rebuildGrid(); Snd.place(); if (!ok) think('That does not fit there.', 1); store.set();
+  W.mat(anyOut()); Turn.show(d.s); const s = d.s, gp0 = s.g.position, tx = d.h ? lerp(gp0.x, d.h.tgt.x, .85) : gp0.x, tz = d.h ? lerp(gp0.z, Math.min(d.h.tgt.z, W.frontZ), .85) : gp0.z, w0 = toWall(s.def, tx, tz), p = findSpot(s.def, w0[0], w0[1], s.key), ok = p && Math.hypot(p[0] - tx, p[1] - tz) < 2.2; if (!ok && (rec(s.key).r || 0) !== d.r && !fits(s.def, d.x, d.z, s.key)) { rec(s.key).r = d.r; s.def = turned(s.id, d.r); s.ry = undefined; s.g.rotation.y = d.r * QT; } s.x = ok ? p[0] : d.x; s.z = ok ? p[1] : d.z; gp0.y = 0; if (s.ry === undefined) s.ry = (s.def.r || 0) * QT; const r = S.items[s.key] || S.decor[s.key]; r.x = s.x; r.z = s.z; rebuildGrid(); Snd.place(); if (!ok) think('That does not fit there.', 1); store.set();
 }
 function tap(p) {
   if (G0.photo) return Photo.tap(p.x, p.y); if (Diary.hit(p.x, p.y)) return;
