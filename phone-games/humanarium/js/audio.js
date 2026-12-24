@@ -33,6 +33,9 @@ const Snd = {
   bad() { this.tone(300, .18, { to: 230, type: 'triangle', v: .12 }); this.tone(230, .3, { to: 160, type: 'triangle', v: .12, delay: .16 }); },
   boop() { this.tone(420, .12, { to: 640, v: .16 }); },
   slam() { this.tone(130, .2, { to: 45, v: .4 }); this.noise(.12, 300, .3); },
+  foot() { this.noise(.035, 900 + Math.random() * 500, .022, 1.5); }, crunch() { this.noise(.06, 2600, .07, 1); setTimeout(() => this.noise(.05, 2100, .05, 1), 90); },
+  knock() { this.tone(520, .05, { to: 300, type: 'triangle', v: .1 }); this.noise(.03, 2400, .05, 1); }, page() { this.noise(.14, 3400, .035, .6); }, sweep() { this.noise(.18, 3000, .022, .5); },
+  sizzle() { this.noise(.35, 5200, .04, .5); }, sneeze() { this.tone(500, .12, { to: 900, type: 'square', v: .02 }); setTimeout(() => { this.noise(.16, 1800, .13, .6); this.tone(800, .14, { to: 260, type: 'square', v: .03 }); }, 40); },
   /* tiny human voice */
   chat(n = 4, pitch = 1) { for (let i = 0; i < n; i++) { const f = (330 + Math.random() * 190) * pitch; this.tone(f, .09, { to: f * (.8 + Math.random() * .5), type: 'square', v: .022, delay: i * .1 }); } },
   tick(night) {

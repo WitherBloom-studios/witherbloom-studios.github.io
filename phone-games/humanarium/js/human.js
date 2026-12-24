@@ -1,144 +1,166 @@
-/* HUMANARIUM: the pet. Body, poses, faces */
+/* HUMANARIUM: the pet. Body, springs, footwork, faces, poses */
 'use strict';
 const SM = c => M(c, { soft: 1 });
 const PI = Math.PI, sin = Math.sin, cos = Math.cos, abs = Math.abs;
+const ss = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+/* smooth keyframes: kf(t, [time, value], [time, value] ...) */
+const kf = (t, ...k) => { if (t <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (t <= k[i][0]) return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * ss(k[i - 1][0], k[i][0], t); return k[k.length - 1][1]; };
+const wrapPI = d => { d %= PI * 2; return d > PI ? d - PI * 2 : d < -PI ? d + PI * 2 : d; };
+
+/* A soft shape drawn on a curved face: eyes, mouths, tongues. arch bends it, h opens it. */
+class Ribbon {
+  constructor(color, R, n = 11, rows = 5) {
+    this.n = n; this.k = rows; this.R = R; const g = new T.BufferGeometry(), idx = [], c = n * rows; this.p = new Float32Array(c * 3); const nm = new Float32Array(c * 3); for (let i = 0; i < c; i++) nm[i * 3 + 2] = 1;
+    for (let i = 0; i < n - 1; i++) for (let k = 0; k < rows - 1; k++) { const a = i * rows + k, b = a + rows; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    g.setIndex(idx); g.setAttribute('position', new T.BufferAttribute(this.p, 3)); g.setAttribute('normal', new T.BufferAttribute(nm, 3)); this.m = new T.Mesh(g, M(color, { soft: 1, side: 2 })); this.m.frustumCulled = false;
+  }
+  set(cx, cy, w, h, arch, t, off = .004, tilt = 0) {
+    const R = this.R, c = cos(tilt), s = sin(tilt); let o = 0;
+    for (let i = 0; i < this.n; i++) {
+      const x = -cos(i / (this.n - 1) * PI), r = Math.sqrt(Math.max(0, 1 - x * x)), mid = arch * (1 - x * x), e = t * (.35 + .65 * r) / 2 + h * r;
+      for (let k = 0; k < this.k; k++) { const lx = w * x, ly = mid + e * (1 - 2 * k / (this.k - 1)), px = cx + lx * c - ly * s, py = cy + lx * s + ly * c; this.p[o++] = px; this.p[o++] = py; this.p[o++] = R[3] + R[2] * Math.sqrt(Math.max(.02, 1 - (px / R[0]) ** 2 - ((py - R[4]) / R[1]) ** 2)) + off; }
+    }
+    this.m.geometry.attributes.position.needsUpdate = true;
+  }
+}
+const FACE_R = [.27, .2835, .2565, 0, 0];
 
 class Human {
   constructor(def) {
-    this.def = def;
-    this.root = new T.Group();            // feet position + yaw
-    this.body = new T.Group();            // whole-body tilt
-    this.root.add(this.body);
-    const skin = SM(def.skin), top = SM(def.top), trim = SM(def.trim), legs = SM(def.legs), shoe = SM(def.shoe), hair = SM(def.hair);
-    const J = this.J = {};
-    const piv = (p, x, y, z) => { const g = new T.Group(); g.position.set(x, y, z); p.add(g); return g; };
-    J.hips = piv(this.body, 0, .56, 0);
-    J.hips.add(sph(.2, legs, 0, 0, 0, 1, .7, .82));
+    this.def = def; this.root = new T.Group(); this.body = new T.Group(); this.root.add(this.body);
+    const skin = SM(def.skin), top = SM(def.top), trim = SM(def.trim), legs = SM(def.legs), shoe = SM(def.shoe), hair = SM(def.hair), dk = c => SM(new T.Color(c).multiplyScalar(.72).getHex());
+    const J = this.J = {}, piv = (p, x, y, z) => { const g = new T.Group(); g.position.set(x, y, z); p.add(g); return g; };
+    J.hips = piv(this.body, 0, .56, 0); J.hips.add(sph(.2, legs, 0, .0, 0, 1.02, .74, .86));
     J.torso = piv(J.hips, 0, .02, 0);
-    J.torso.add(cyl(.185, .235, .4, top, 0, .22, 0, 16), sph(.19, top, 0, .41, 0, 1.12, .55, .9), cyl(.238, .225, .07, trim, 0, .04, 0, 16));
-    if (def.stripe) [.14, .26].forEach(y => J.torso.add(noCast(cyl(.228 - y * .1, .232 - y * .1, .05, trim, 0, y, 0, 16))));
-    if (def.over) { J.torso.add(noCast(box(.26, .22, .03, SM(def.over), 0, .22, .205)), noCast(box(.05, .3, .03, SM(def.over), -.1, .38, .17)), noCast(box(.05, .3, .03, SM(def.over), .1, .38, .17)), noCast(cyl(.24, .245, .1, SM(def.over), 0, .06, 0, 16)), noCast(sph(.022, M(C.sun), -.1, .3, .23)), noCast(sph(.022, M(C.sun), .1, .3, .23))); }
-    J.head = piv(J.torso, 0, .47, 0);
-    J.head.add(cyl(.075, .09, .14, skin, 0, .03, 0, 10), tor(.095, .035, trim, 0, 0, 0).rotateX(PI / 2));
-    const H = piv(J.head, 0, .3, 0); this.H = H;
-    H.add(sph(.27, skin, 0, 0, 0, 1, 1.05, .95, 20), sph(.055, skin, -.265, -.02, -.01, .6, 1, 1), sph(.055, skin, .265, -.02, -.01, .6, 1, 1), noCast(sph(.032, skin, 0, -.035, .262)));
-    this.hair(def, H, hair);
-    const ink = SM(0x2b2a33);
-    this.eyes = [-1, 1].map(s => { const e = noCast(sph(.032, ink, s * .098, .01, .244, .85, 1.25, .5, 10)); H.add(e); return e; });
-    this.brows = [-1, 1].map(s => { const b = noCast(box(.085, .017, .02, SM(def.hairStyle === 'bob' ? 0x8d8a92 : def.hair), s * .1, .092, .243)); H.add(b); return b; });
-    const mm = (o) => { o.position.z = .245; noCast(o); H.add(o); return o; };
-    const mk = c => SM(c);
-    this.mouths = {
-      flat: mm(box(.075, .013, .012, mk(0x6b3b3b), 0, -.105, 0)),
-      smile: mm(rot(tor(.05, .0085, mk(0x6b3b3b), 0, -.082, 0, PI, 12), 0, 0, PI)),
-      frown: mm(tor(.045, .0085, mk(0x6b3b3b), 0, -.135, 0, PI, 12)),
-      open: mm(sph(.045, mk(0x6b3b3b), 0, -.108, 0, 1, 1, .35, 12)),
-      wide: mm(sph(.062, mk(0x6b3b3b), 0, -.105, 0, 1, 1.25, .3, 12)),
-      grin: mm(grp(sph(.06, mk(0x6b3b3b), 0, -.1, 0, 1.1, .6, .3, 12), box(.09, .022, .02, SM(0xfffaf0), 0, -.085, .008)))
-    };
-    if (def.freckles) [[-.15, -.045], [-.12, -.065], [.15, -.045], [.12, -.065]].forEach(p => H.add(noCast(sph(.011, SM(0xc98660), p[0], p[1], .222, 1, 1, .5, 6))));
-    this.cheeks = [-1, 1].map(s => { const c = noCast(sph(.042, SM(0xe88f84), s * .155, -.06, .212, 1, .7, .4, 10)); c.visible = false; H.add(c); return c; });
-    if (def.glasses) { [-1, 1].forEach(s => H.add(noCast(tor(.068, .011, SM(0x7a4a5c), s * .1, .008, .262, PI * 2, 18)))); H.add(noCast(box(.05, .012, .012, SM(0x7a4a5c), 0, .012, .27))); }
-    this.tongue = noCast(sph(.03, SM(0xe08585), 0, -.15, .255, 1, 1.4, .5, 8)); this.tongue.visible = false; H.add(this.tongue);
+    const prof = [[0, -.02], [.17, -.015], [.232, .02], [.238, .08], [.226, .18], [.212, .28], [.2, .36], [.165, .425], [.09, .465], [0, .47]].map(a => new T.Vector2(a[0], a[1]));
+    const chest = mesh(geo('chest', () => new T.LatheGeometry(prof, 20)), top); chest.scale.z = .88; J.torso.add(chest);
+    const band = (y, r, h, c) => { const b = noCast(cyl(r, r, h, c, 0, y, 0, 20)); b.scale.z = .89; J.torso.add(b); return b; }; band(.035, .243, .062, trim); for (let i = 0; i < 16; i++) { const a = i / 16 * PI * 2; J.torso.add(noCast(box(.008, .05, .008, dk(def.trim), sin(a) * .245, .035, cos(a) * .217))); }
+    if (def.stripe) [.13, .2, .27].forEach(y => band(y, .235 - (y - .1) * .11, .034, trim));
+    if (def.over) {
+      const ov = SM(def.over), od = dk(def.over); J.torso.add(noCast(box(.27, .2, .03, ov, 0, .21, .192)), noCast(box(.16, .1, .014, od, 0, .2, .212)), noCast(box(.17, .014, .016, SM(0xe9d9a8), 0, .25, .214)), noCast(rot(box(.05, .28, .028, ov, -.105, .36, .15), -.42)), noCast(rot(box(.05, .28, .028, ov, .105, .36, .15), -.42)), noCast(rot(box(.05, .4, .028, ov, -.09, .28, -.185), .1, 0, -.12)), noCast(rot(box(.05, .4, .028, ov, .09, .28, -.185), .1, 0, .12)), noCast(sph(.022, M(C.sun), -.103, .3, .214)), noCast(sph(.022, M(C.sun), .103, .3, .214))); band(.06, .247, .1, ov);
+      J.torso.add(noCast(rot(box(.012, .12, .012, SM(C.sun), .045, .24, .222), 0, 0, -.1)));
+    } else if (def.id === 'otis') { J.torso.add(noCast(box(.25, .1, .03, dk(def.top), 0, .13, .2)), noCast(box(.22, .095, .03, top, 0, .137, .208))); [-.045, .045].forEach(x => J.torso.add(noCast(cyl(.008, .008, .12, SM(0xfffaf0), x, .36, .185, 6)), noCast(sph(.014, SM(0xfffaf0), x, .295, .195)))); const hd = tor(.15, .055, top, 0, .43, -.07); hd.rotation.x = 1.15; J.torso.add(hd); }
+    else if (def.id === 'mabel') { J.torso.add(noCast(box(.02, .36, .012, trim, 0, .24, .198))); [.12, .2, .28, .36].forEach(y => J.torso.add(noCast(sph(.017, SM(0xf3e3bd), .022, y, .205 - (y - .1) * .09)))); for (let i = 0; i < 11; i++) { const a = -1.35 + i * .27; J.torso.add(noCast(sph(.017, SM(0xfffaf0), sin(a) * .13, .425 - cos(a) * .045, .02 + cos(a) * .135))); } [-.13, .13].forEach(x => J.torso.add(noCast(box(.09, .07, .02, dk(def.top), x, .11, .185)))); }
+    J.head = piv(J.torso, 0, .47, 0); J.head.add(cyl(.07, .088, .14, skin, 0, .03, 0, 12)); if (def.id !== 'mabel') J.head.add(tor(.095, .033, trim, 0, 0, 0).rotateX(PI / 2));
+    const H = this.H = piv(J.head, 0, .3, 0);
+    H.add(sph(1, skin, 0, 0, 0, ...FACE_R.slice(0, 3), 24), noCast(sph(.034, skin, 0, -.035, .262, 1, .9, .9))); [-1, 1].forEach(s => H.add(sph(.058, skin, s * .268, -.02, -.01, .55, 1, .85), noCast(sph(.034, dk(def.skin), s * .284, -.02, .012, .4, 1, .8))));
+    this.loose = []; this.hair(def, H, hair, dk(def.hair));
+    const add = r => { H.add(r.m); return r; }, INK = 0x2b2a33, LIP = 0x6b3438;
+    this.eye = [add(new Ribbon(INK, FACE_R)), add(new Ribbon(INK, FACE_R))]; this.brow = [0, 1].map(() => add(new Ribbon(def.id === 'mabel' ? 0x8d8a92 : new T.Color(def.hair).multiplyScalar(.75).getHex(), FACE_R)));
+    this.mouth = add(new Ribbon(LIP, FACE_R)); this.tooth = add(new Ribbon(0xfffaf0, FACE_R)); this.tong = add(new Ribbon(0xe07f82, FACE_R));
+    this.glint = [0, 1].map(() => { const g = noCast(sph(.0095, SM(0xffffff), 0, 0, 0, 1, 1, .5, 8)); H.add(g); return g; });
+    this.cheeks = [-1, 1].map(s => { const c = noCast(sph(1, SM(new T.Color(def.skin).lerp(new T.Color(0xe0566a), .42).getHex()), s * .152, -.062, .2, .045, .03, .016, 12)); H.add(c); return c; });
+    if (def.freckles) [[-.15, -.045], [-.12, -.068], [-.175, -.07], [.15, -.045], [.12, -.068], [.175, -.07]].forEach(p => H.add(noCast(sph(.0105, SM(0xc98660), p[0], p[1], .2565 * Math.sqrt(1 - (p[0] / .27) ** 2 - (p[1] / .2835) ** 2), 1, 1, .5, 6))));
+    if (def.glasses) { [-1, 1].forEach(s => H.add(noCast(rot(tor(.07, .0105, SM(0x7a4a5c), s * .1, .008, .262, PI * 2, 20), 0, s * .2)), noCast(rot(box(.012, .012, .24, SM(0x7a4a5c), s * .222, .02, .14), 0, -s * .2)))); H.add(noCast(box(.05, .012, .012, SM(0x7a4a5c), 0, .014, .275))); }
     const arm = s => {
-      const a = piv(J.torso, s * .225, .4, 0);
-      a.add(sph(.088, top, 0, 0, 0), cyl(.085, .078, .2, top, 0, -.1, 0, 10));
-      const e = piv(a, 0, -.21, 0);
-      e.add(sph(.079, top, 0, 0, 0), cyl(.079, .082, .14, top, 0, -.08, 0, 10), cyl(.086, .08, .05, trim, 0, -.155, 0, 10), sph(.07, skin, 0, -.215, 0, .95, 1.05, .95));
-      return [a, e];
+      const a = piv(J.torso, s * .205, .385, 0); a.add(sph(.09, top, 0, 0, 0), cyl(.088, .077, .2, top, 0, -.1, 0, 12));
+      const e = piv(a, 0, -.21, 0); e.add(sph(.078, top, 0, 0, 0), cyl(.077, .083, .14, top, 0, -.075, 0, 12), cyl(.086, .078, .048, trim, 0, -.152, 0, 12), noCast(tor(.081, .009, dk(def.top), 0, -.012, 0).rotateX(PI / 2)));
+      const w = piv(e, 0, -.175, 0); w.add(sph(.062, skin, 0, -.045, 0, .85, 1.1, 1)); const f = piv(w, 0, -.085, 0); [-.032, 0, .032].forEach((z, i) => f.add(rot(cap(.0205, .042, skin, 0, -.022 - (i === 1 ? .006 : 0), z), 0, 0, 0))); w.add(rot(cap(.021, .035, skin, -s * .012, -.045, .062), -.75, 0, 0)); return [a, e, w, f];
     };
-    [J.la, J.le] = arm(-1); [J.ra, J.re] = arm(1);
+    [J.la, J.le, J.lw, J.lfi] = arm(-1); [J.ra, J.re, J.rw, J.rfi] = arm(1);
     const leg = s => {
-      const l = piv(J.hips, s * .105, -.03, 0);
-      l.add(cyl(.105, .09, .25, legs, 0, -.12, 0, 10));
-      const k = piv(l, 0, -.25, 0);
-      k.add(sph(.09, legs, 0, 0, 0), cyl(.09, .08, .2, legs, 0, -.1, 0, 10), sph(.085, shoe, 0, -.225, .045, .95, .62, 1.55));
-      return [l, k];
+      const l = piv(J.hips, s * .105, -.03, 0); l.add(cyl(.108, .092, .25, legs, 0, -.12, 0, 12)); const k = piv(l, 0, -.25, 0); k.add(sph(.092, legs, 0, 0, 0), cyl(.091, .083, .17, legs, 0, -.09, 0, 12), noCast(tor(.081, .015, dk(def.legs), 0, -.172, 0).rotateX(PI / 2)), cyl(.052, .052, .05, skin, 0, -.19, 0, 10));
+      const f = piv(k, 0, -.215, 0); f.add(sph(.082, shoe, 0, .0, .045, .92, .62, 1.45), noCast(sph(.084, SM(def.id === 'otis' ? 0xc9b08c : 0xf0e4cc), 0, -.03, .045, .95, .3, 1.46)), noCast(box(.05, .01, .012, SM(0xfffaf0), 0, .048, .055)), noCast(box(.05, .01, .012, SM(0xfffaf0), 0, .043, .085))); return [l, k, f];
     };
-    [J.ll, J.lk] = leg(-1); [J.rl, J.rk] = leg(1);
-    this.held = {};                      // props
-    this.cur = {};
-    this.pose = 'idle'; this.pt = 0;
-    this.pos = this.root.position; this.yaw = 0; this.lift = 0;
-    this.expr = null;
-    this.root.traverse(o => { o.userData.human = this; });
-    this.dirt = new T.Group(); J.torso.add(this.dirt); this.dirt.visible = false;
-    [[.1, .3, .18], [-.12, .15, .2], [.02, .1, .22]].forEach(p => this.dirt.add(noCast(sph(.05, SM(0x8a6a4c), ...p, 1.2, .8, .4, 8))));
+    [J.ll, J.lk, J.lf] = leg(-1); [J.rl, J.rk, J.rf] = leg(1);
+    Object.values(J).concat(this.H, this.loose.map(l => l.g)).forEach(g => bake(g, 1, [this.mouth.m, this.tooth.m, this.tong.m, ...this.eye.map(e => e.m), ...this.brow.map(e => e.m), ...this.glint, ...this.cheeks]));
+    this.held = {}; this.s = {}; this.sq = 0; this.sqv = 0; this.hv = [0, 0, 0, 0]; this.lp = new T.Vector3(); this.wp = 0; this.gx = this.gy = 0; this.gt = 0; this.F = {}; this.talk = 0; this.air = 0;
+    this.pose = 'idle'; this.pt = 0; this.pos = this.root.position; this.yaw = 0; this.expr = null; this.seed = def.name.length * 1.37;
+    this.dirt = new T.Group(); J.torso.add(this.dirt); this.dirt.visible = false; [[.1, .3, .165], [-.12, .15, .175], [.02, .1, .2]].forEach(p => this.dirt.add(noCast(sph(.05, SM(0x8a6a4c), ...p, 1.2, .8, .4, 8)))); this.dirtF = noCast(sph(.04, SM(0x8a6a4c), .13, -.1, .205, 1.2, .7, .3, 8)); this.dirt.userData.f = this.dirtF; this.H.add(this.dirtF); this.dirtF.visible = false;
   }
-  hair(d, H, m) {
-    const add = (...a) => a.forEach(o => H.add(o));
-    if (d.hairStyle === 'puffs') { add(sph(.283, m, 0, .055, -.045, 1, .98, .95, 16), sph(.17, m, -.25, .2, -.05), sph(.17, m, .25, .2, -.05), sph(.1, m, -.1, .23, .15), sph(.1, m, .06, .245, .15), sph(.08, m, .18, .18, .15)); add(noCast(sph(.05, SM(C.sun), -.17, .16, -.02)), noCast(sph(.05, SM(C.sun), .17, .16, -.02))); }
-    else if (d.hairStyle === 'top') { add(sph(.279, m, 0, .05, -.04, 1, .95, .96, 16), cyl(.25, .235, .24, m, 0, .26, -.02, 14), sph(.25, m, 0, .38, -.02, 1, .3, 1)); }
-    else if (d.hairStyle === 'bob') { add(sph(.293, m, 0, .05, -.05, 1.02, .97, .97, 16), sph(.15, m, -.235, -.1, -.03, .62, 1.25, 1), sph(.15, m, .235, -.1, -.03, .62, 1.25, 1), sph(.24, m, 0, -.08, -.13, 1.1, .85, .7), rot(sph(.14, m, -.08, .2, .17, 1.35, .5, .6), 0, 0, .25), rot(sph(.12, m, .13, .19, .17, 1.1, .5, .6), 0, 0, -.45)); }
-    else { add(sph(.292, m, 0, .06, -.045, 1.02, .97, .97, 16)); [[-.17, .15, .16, .5], [-.05, .17, .2, .15], [.08, .17, .195, -.2], [.19, .13, .14, -.6], [-.23, .02, .02, .1], [.23, .02, .02, -.1]].forEach(p => add(rot(sph(.1, m, p[0], p[1], p[2], .75, 1.15, .6), 0, 0, p[3]))); add(rot(sph(.1, m, .03, .33, -.04, .4, 1, .4), 0, 0, -.4)); }
+  hair(d, H, m, md) {
+    const add = (...a) => a.forEach(o => H.add(o)), loose = (x, y, z, f, ...o) => { const g = new T.Group(); g.position.set(x, y, z); o.forEach(k => g.add(k)); H.add(g); this.loose.push({ g, f, r: [g.rotation.x, g.rotation.z] }); return g; };
+    if (d.hairStyle === 'puffs') { add(sph(.283, m, 0, .055, -.045, 1, .98, .95, 20)); [-1, 1].forEach(s => { const b = []; for (let i = 0; i < 9; i++) { const a = i * 2.4, u = 1 - i / 9 * 1.7, r = Math.sqrt(1 - u * u); b.push(sph(.085, m, cos(a) * r * .105 + s * .1, u * .105 + .08, sin(a) * r * .105, 1, 1, 1, 10)); } b.push(sph(.13, m, s * .1, .08, 0)); loose(s * .18, .16, -.05, 1.3, ...b); add(noCast(rot(tor(.06, .022, SM(C.sun), s * .185, .165, -.04), 0, PI / 2 - s * .5, .6))); }); [[-.12, .205, .165, .085], [-.02, .225, .175, .09], [.085, .215, .165, .085], [.17, .165, .15, .07]].forEach(p => loose(p[0], p[1], p[2], .35, sph(p[3], m, 0, 0, 0, 1.05, .85, .8, 12))); }
+    else if (d.hairStyle === 'top') { add(sph(.279, m, 0, .05, -.04, 1, .95, .96, 20)); const b = [cyl(.262, .24, .22, m, 0, .11, 0, 18), sph(.262, m, 0, .22, 0, 1, .34, 1, 18)]; for (let i = 0; i < 20; i++) { const a = i / 20 * PI * 2; b.push(noCast(sph(.034, m, cos(a) * .25, .07 + (i % 3) * .07, sin(a) * .25, 1, 1, 1, 7))); } for (let i = 0; i < 12; i++) { const a = i * 2.4, r = .19 * Math.sqrt(i / 12); b.push(noCast(sph(.04, m, cos(a) * r, .285, sin(a) * r, 1, .8, 1, 7))); } loose(0, .15, -.02, .16, ...b); }
+    else if (d.hairStyle === 'bob') { add(sph(.293, m, 0, .05, -.05, 1.02, .97, .97, 20)); [-1, 1].forEach(s => loose(s * .22, .06, -.03, .5, sph(.15, m, s * .02, -.15, 0, .6, 1.3, 1.02), sph(.07, m, s * .015, -.3, .035, .8, .8, 1), noCast(sph(.018, SM(C.sun), s * .06, -.17, .135)))); loose(0, .02, -.12, .3, sph(.24, m, 0, -.1, -.02, 1.12, .88, .7)); loose(0, .2, .15, .25, rot(sph(.14, m, -.085, .0, .02, 1.4, .5, .6), 0, 0, .28), rot(sph(.12, m, .13, -.01, .02, 1.15, .5, .6), 0, 0, -.48), noCast(rot(sph(.1, md, -.03, .035, .03, 1.2, .1, .5), 0, 0, .1))); }
+    else { add(sph(.292, m, 0, .06, -.045, 1.02, .97, .97, 20)); [[-.17, .17, .15, .5, .1], [-.06, .2, .185, .15, .11], [.07, .2, .18, -.2, .11], [.18, .15, .13, -.6, .1], [-.235, .06, .03, .1, .1], [.235, .06, .03, -.1, .1], [-.13, .05, -.24, .1, .13], [.1, .05, -.25, -.1, .13]].forEach(p => loose(p[0], p[1], p[2], .75, rot(sph(p[4], m, 0, -.03, 0, .72, 1.25, .6), 0, 0, p[3]))); loose(.02, .33, -.05, 1.8, rot(sph(.1, m, .0, .06, 0, .32, 1, .32), 0, 0, -.35), rot(sph(.075, m, -.05, .03, 0, .32, 1, .32), 0, 0, .4)); }
   }
-  prop(name, make) { // show a held prop by name
-    Object.values(this.held).forEach(p => p.visible = false);
-    if (!name) return;
-    if (!this.held[name]) { const o = make(); this.held[name] = o; this.J.re.add(o); }
-    this.held[name].visible = true;
-  }
+  prop(name, make) { Object.values(this.held).forEach(p => p.visible = false); if (!name) return; if (!this.held[name]) { const o = make(); this.held[name] = o; this.J.rw.add(o); } this.held[name].visible = true; }
   set(p) { if (p !== this.pose) { this.pose = p; this.pt = 0; this.applyProp(p); } }
   applyProp(p) {
     const mk = {
-      read: () => { const g = grp(box(.3, .03, .24, C.coral, 0, 0, 0), box(.27, .035, .21, C.white, 0, .012, 0)); g.position.set(-.12, -.26, .1); g.rotation.set(1.2, 0, 0); return g; },
-      hammer: () => { const g = grp(cyl(.018, .018, .3, C.woodD, 0, 0, 0, 6), box(.08, .08, .17, C.steel, 0, .15, 0)); g.position.set(0, -.25, .1); g.rotation.x = PI / 2; return g; },
-      sweep: () => { const g = grp(cyl(.017, .017, .95, C.woodL, 0, -.15, 0, 6), box(.24, .16, .08, C.sun, 0, -.65, 0)); g.position.set(-.05, -.2, .08); g.rotation.x = .5; return g; },
-      cook: () => { const g = grp(cyl(.13, .11, .04, C.ink, 0, 0, .2, 12), box(.03, .025, .2, C.ink, 0, 0, .04)); g.position.set(0, -.25, .05); g.rotation.x = PI / 2 - .2; return g; },
-      eat: () => { const g = cube(C.orange, .12); g.position.set(0, -.28, .04); return g; },
-      drink: () => { const g = cyl(.05, .04, .1, C.cream); g.position.set(0, -.27, .05); return g; },
-      garden: () => { const g = grp(cyl(.08, .1, .15, C.steel, 0, 0, 0, 10), rot(cyl(.015, .025, .2, C.steel, 0, .02, .14, 6), 1.1)); g.position.set(0, -.3, .06); g.rotation.x = PI / 2; return g; }
+      read: () => { const pg = noCast(box(.13, .006, .2, C.white, .065, 0, 0)), pv = grp(pg); pv.position.set(0, .024, 0); const g = grp(box(.31, .016, .24, C.coral, 0, 0, 0), noCast(rot(box(.14, .02, .21, C.white, -.074, .012, 0), 0, 0, .06)), noCast(rot(box(.14, .02, .21, C.white, .074, .012, 0), 0, 0, -.06)), pv); [-.05, -.02, .01, .04].forEach(z => g.add(noCast(box(.09, .003, .008, 0x9a94a0, -.074, .026, z)), noCast(box(.09, .003, .008, 0x9a94a0, .074, .026, z)))); g.userData.page = pv; g.position.set(-.13, -.1, .1); g.rotation.set(1.25, 0, 0); return g; },
+      hammer: () => { const g = grp(cyl(.017, .02, .32, C.woodD, 0, 0, 0, 8), box(.075, .075, .15, C.steel, 0, .15, .01), box(.085, .085, .035, 0x7f9099, 0, .15, .09)); g.position.set(0, -.075, .1); g.rotation.x = PI / 2; return g; },
+      sweep: () => { const g = grp(cyl(.017, .017, .98, C.woodL, 0, -.16, 0, 8), box(.2, .06, .08, C.coral, 0, -.63, 0)); for (let i = 0; i < 6; i++) g.add(rot(cyl(.018, .024, .15, C.sun, -.085 + i * .034, -.72, 0, 5), 0, 0, (i - 2.5) * .08)); g.position.set(-.04, -.05, .06); g.rotation.x = .55; return g; },
+      cook: () => { const egg = grp(noCast(cyl(.085, .085, .014, C.white, 0, 0, 0, 12)), noCast(sph(.034, C.sun, 0, .012, 0, 1, .6, 1, 10))); egg.position.set(0, .035, .26); const g = grp(cyl(.15, .12, .05, C.ink, 0, 0, .26, 16), box(.032, .026, .2, C.woodD, 0, 0, .07), egg); g.userData.egg = egg; g.position.set(0, -.08, .02); g.rotation.x = PI / 2 - .25; return g; },
+      eat: () => { const g = grp(cube(C.orange, .115)); g.position.set(0, -.115, .035); return g; },
+      drink: () => { const g = grp(cyl(.055, .042, .11, C.cream, 0, 0, 0, 14), noCast(cyl(.057, .053, .02, C.teal, 0, .035, 0, 14)), noCast(cyl(.048, .048, .01, C.water, 0, .052, 0, 12))); g.position.set(0, -.08, .075); return g; },
+      garden: () => { const g = grp(cyl(.075, .095, .14, C.teal, 0, 0, 0, 14), rot(cyl(.013, .022, .2, C.teal, 0, .03, .14, 8), 1.0), rot(cyl(.04, .02, .03, C.sun, 0, .09, .225, 10), 1.0), noCast(rot(tor(.065, .012, C.sun, 0, .06, -.03, PI), 0, PI / 2, 0))); g.position.set(0, -.15, .05); return g; }
     };
-    const k = p === 'eatTable' ? 'eat' : p === 'toast' ? 'cook' : p; this.prop(mk[k] ? k : null, mk[k]);
+    const k = p === 'eatTable' ? 'eat' : p === 'toast' ? null : p; this.prop(mk[k] ? k : null, mk[k]);
   }
-  update(dt, speed = 0) {
-    this.pt += dt; const t = this.pt, P = poses[this.pose] || poses.idle, q = P(t, this) || {};
-    const c = this.cur, k = 1 - Math.exp(-dt * (q.k || 13));
-    const L = (n, v) => (c[n] = c[n] === undefined ? v : c[n] + (v - c[n]) * k);
-    const g = n => q[n] || 0, J = this.J;
-    this.body.position.y = L('y', g('y')); this.body.rotation.set(L('rx', g('rx')), L('ry', g('ry')), L('rz', g('rz')));
-    this.body.position.z = L('bz', g('bz')); this.body.position.x = L('bx', g('bx'));
-    J.torso.rotation.set(L('tx', g('tx')), L('ty', g('ty')), L('tz', g('tz')));
-    J.torso.scale.y = 1 + sin(t * 2.2) * .012;
-    J.head.rotation.set(L('hx', g('hx') - (this.look || 0)), L('hy', g('hy')), L('hz', g('hz')));
-    J.la.rotation.set(L('lx', g('lx')), L('ly', g('ly')), -L('lo', q.lo === undefined ? .12 : q.lo)); J.le.rotation.x = L('le', q.le === undefined ? -.15 : q.le);
-    J.ra.rotation.set(L('Rx', g('Rx')), L('Ry', g('Ry')), L('ro', q.ro === undefined ? .12 : q.ro)); J.re.rotation.x = L('Re', q.Re === undefined ? -.15 : q.Re);
-    J.le.rotation.z = L('lez', g('lez')); J.re.rotation.z = L('rez', g('rez'));
-    J.ll.rotation.set(L('L', g('L')), 0, -L('Lo', g('Lo'))); J.lk.rotation.x = L('Lk', g('Lk'));
-    J.rl.rotation.set(L('r', g('r')), 0, L('rO', g('rO'))); J.rk.rotation.x = L('rk', g('rk'));
-    this.face(this.expr || q.f || 'calm', t);
-    this.tongue.visible = this.pose === 'pant' && !this.expr;
+  /* second-order spring: gives every joint weight, lag and a little overshoot */
+  sp(n, v, w, z, dt) { const s = this.s[n] || (this.s[n] = { x: v, v: 0 }), k = Math.max(1, Math.ceil(dt * w / .45)), h = dt / k; for (let i = 0; i < k; i++) { s.v += (w * w * (v - s.x) - 2 * z * w * s.v) * h; s.x += s.v * h; } return s.x; }
+  bump(v) { this.sqv += v; }
+  update(dt) {
+    this.pt += dt; const t = this.pt, q = (poses[this.pose] || poses.idle)(t, this) || {}, J = this.J, g = n => q[n] || 0, K = q.k || 13, B = K * 1.9, d = (n, v, a, z) => this.sp(n, v, B * a, z, dt);
+    // legs first, so the body can stand on them
+    const L = d('L', g('L'), 1.05, .8), Lk = d('Lk', g('Lk'), 1.05, .8), R = d('r', g('r'), 1.05, .8), Rk = d('rk', g('rk'), 1.05, .8), free = q.rx || q.seat || q.free;
+    J.ll.rotation.set(L, 0, -d('Lo', g('Lo'), .9, .8)); J.lk.rotation.x = Lk; J.rl.rotation.set(R, 0, d('rO', g('rO'), .9, .8)); J.rk.rotation.x = Rk;
+    const flat = (a, b) => Math.max(-.85, Math.min(.75, -(a + b))); J.lf.rotation.x = d('lf', q.lf === undefined ? (q.rx ? .5 : flat(g('L'), g('Lk'))) : q.lf, 1, .7); J.rf.rotation.x = d('rf', q.rf === undefined ? (q.rx ? .5 : flat(g('r'), g('rk'))) : q.rf, 1, .7);
+    const drop = (a, b) => .25 * cos(a) + .215 * cos(a + b), lock = Math.max(drop(L, Lk), drop(R, Rk)) - .465, y = free ? g('y') : lock + Math.max(0, g('y')); this.fr = this.fr === undefined ? (free ? 1 : 0) : this.fr + ((free ? 1 : 0) - this.fr) * Math.min(1, dt * 12);
+    this.body.position.set(d('bx', g('bx'), .8, .85), free || this.fr > .02 ? d('y', y, .85, .82) : (this.s.y && (this.s.y.x = y, this.s.y.v = 0), y), d('bz', g('bz'), .8, .85)); this.body.rotation.set(d('rx', g('rx'), .6, .85), this.sp('ry', g('ry'), 14, .8, dt), d('rz', g('rz') + (this.pose.startsWith('dangle') ? this.swing || 0 : 0), .5, .35)); if (this.pose.startsWith('dangle')) { const px = 1.35; this.body.rotation.x += this.swingX || 0; this.body.position.x += sin(this.body.rotation.z) * px; this.body.position.y += (1 - cos(this.body.rotation.z)) * px; this.body.position.z -= sin(this.body.rotation.x) * px; }
+    // squash and stretch
+    { const n = Math.ceil(dt / .008), h = dt / n; for (let i = 0; i < n; i++) { this.sqv += (-420 * this.sq - 17 * this.sqv) * h; this.sq += this.sqv * h; } this.sq = Math.max(-.32, Math.min(.3, this.sq)); const s = this.sq + g('sq'); this.body.scale.set(1 - s * .55, 1 + s, 1 - s * .55); }
+    const br = sin(t * (q.slow ? 1.3 : 2.1) + this.seed), breath = q.slow ? .03 : .014;
+    J.hips.rotation.set(d('px', g('px'), .9, .7), d('py', g('py'), .9, .7), d('pz', g('pz'), .9, .7));
+    const tx = d('tx', g('tx') + br * .012, .85, .68), ty = d('ty', g('ty'), .8, .65), tz = d('tz', g('tz') - g('pz') * .8, .8, .65); J.torso.rotation.set(tx, ty, tz); J.torso.scale.set(1 + br * breath, 1 + br * breath * .6, 1 + br * breath * 1.5);
+    // where it is looking
+    this.gt -= dt; if (this.gt < 0) { this.gt = 1 + Math.random() * 2.4; this.rx0 = (Math.random() - .5) * 1.1; this.ry0 = (Math.random() - .4) * .5; } let gx = this.rx0 || 0, gy = this.ry0 || 0; if (this.lookAt && q.nolook !== 1) { gx = wrapPI(Math.atan2(this.lookAt.x - this.pos.x, this.lookAt.z - this.pos.z) - this.yaw); gy = Math.atan2(this.lookAt.y - this.pos.y - 1.2, Math.hypot(this.lookAt.x - this.pos.x, this.lookAt.z - this.pos.z)); if (abs(gx) > 1.9) gx = 0; }
+    const hl = q.nolook ? 0 : this.lookAt ? .62 : .12; this.gx += (Math.max(-1, Math.min(1, gx)) - this.gx) * Math.min(1, dt * 16); this.gy += (Math.max(-1, Math.min(1, gy)) - this.gy) * Math.min(1, dt * 16);
+    J.head.rotation.set(d('hx', g('hx') - Math.max(-.5, Math.min(.6, gy)) * hl + (this.talk > 0 ? sin(t * 13) * .05 : 0), .62, .58), d('hy', g('hy') - ty * .6 + gx * hl, .6, .62), d('hz', g('hz') - tz * .4 + (this.talk > 0 ? sin(t * 7.3) * .06 : 0), .6, .55));
+    // arms trail the body, hands trail the arms
+    const lo = q.lo === undefined ? .13 : q.lo, ro = q.ro === undefined ? .13 : q.ro; J.la.rotation.set(d('lx', g('lx'), .82, .58), d('ly', g('ly'), .82, .6), -d('lo', lo + br * .012, .8, .55)); J.ra.rotation.set(d('Rx', g('Rx'), .82, .58), d('Ry', g('Ry'), .82, .6), d('ro', ro + br * .012, .8, .55));
+    const le = d('le', q.le === undefined ? -.22 : q.le, .72, .52), Re = d('Re', q.Re === undefined ? -.22 : q.Re, .72, .52); J.le.rotation.set(le, 0, d('lez', g('lez'), .72, .55)); J.re.rotation.set(Re, 0, d('rez', g('rez'), .72, .55));
+    J.lw.rotation.set(d('lw', g('lw') - this.s.le.v * .035, .6, .45), 0, d('lwz', g('lwz') - this.s.lez.v * .03, .6, .45)); J.rw.rotation.set(d('rw', g('rw') - this.s.Re.v * .035, .6, .45), 0, d('rwz', g('rwz') - this.s.rez.v * .03, .6, .45));
+    const holding = Object.values(this.held).some(p => p.visible); J.lfi.rotation.set(0, 0, d('lg', (q.lg === undefined ? .35 : q.lg) * 1.5, .8, .6)); J.rfi.rotation.set(0, 0, -d('rg', (holding ? 1 : q.rg === undefined ? .35 : q.rg) * 1.5, .8, .6));
+    this.root.updateMatrixWorld(true); this.follow(dt); this.face(this.expr || q.f || 'calm', t, dt); this.props(t); if (this.talk > 0) this.talk -= dt; this.dirtF.visible = this.dirt.visible;
   }
-  face(f, t) {
-    const F = faces[f] || faces.calm; if (this.fc !== f) { this.fc = f; Object.keys(this.mouths).forEach(m => this.mouths[m].visible = m === F.m); }
-    const blink = (t + this.def.name.length) % 3.7 < .11 ? .1 : 1;
-    this.eyes.forEach((e, i) => { e.scale.set(.032 * .85 * (F.ew || 1), .032 * 1.25 * Math.min(F.e === undefined ? 1 : F.e, blink), .016); });
-    this.brows.forEach((b, i) => { const s = i ? 1 : -1; b.rotation.z = -s * (F.b || 0) * -1; b.position.y = .092 + (F.by || 0); });
-    this.cheeks.forEach(c => c.visible = !!F.c);
+  follow(dt) { // hair keeps moving after the head stops
+    const w = this._w || (this._w = new T.Vector3()); w.set(0, .3, 0); this.H.localToWorld(w); if (this.lp.lengthSq() === 0 || w.distanceTo(this.lp) > 1) this.lp.copy(w); const vx = (w.x - this.lp.x) / Math.max(dt, .004), vy = (w.y - this.lp.y) / Math.max(dt, .004), vz = (w.z - this.lp.z) / Math.max(dt, .004); this.lp.copy(w); const c = cos(this.yaw), s = sin(this.yaw), tx = Math.max(-.6, Math.min(.6, -(vx * s + vz * c) * .16 - vy * .1)), tz = Math.max(-.6, Math.min(.6, (vx * c - vz * s) * .16)), h = this.hv, n = Math.ceil(dt / .01);
+    for (let i = 0; i < n; i++) { const k = dt / n; h[1] += ((tx - h[0]) * 190 - h[1] * 8) * k; h[0] += h[1] * k; h[3] += ((tz - h[2]) * 190 - h[3] * 8) * k; h[2] += h[3] * k; } this.loose.forEach((l, i) => { l.g.rotation.x = h[0] * l.f + sin(this.pt * 1.8 + i) * .012 * l.f; l.g.rotation.z = h[2] * l.f; l.g.scale.y = 1 + Math.max(-.12, Math.min(.14, -vy * .035 * l.f)); });
+  }
+  props(t) {
+    const h = this.held; if (h.eat && h.eat.visible !== undefined && (this.pose === 'eat' || this.pose === 'eatTable')) { const u = t % 1.7; h.eat.visible = u > .42 && u < 1.12; h.eat.scale.setScalar(u > .98 ? .6 : 1); }
+    if (h.read && h.read.visible) { const u = t % 3.2; h.read.userData.page.rotation.z = u < .6 ? ss(0, .6, u) * 2.9 : 0; h.read.userData.page.position.x = 0; } if (h.cook && h.cook.visible) { const u = t % 2.4, a = u > 1.3 && u < 2.0 ? (u - 1.3) / .7 : 0; h.cook.userData.egg.position.y = .035 + sin(a * PI) * .42; h.cook.userData.egg.rotation.x = a * PI * 2; }
+  }
+  face(name, t, dt) {
+    const f = faces[name] || faces.calm, F = this.F, k = 1 - Math.exp(-dt * 17), D0 = { h: 1, w: 1, ar: 0, b: 0, by: 0, mw: .036, mc: .006, mo: 0, c: 0, te: 0, to: 0, mx: 0 }; for (const n in D0) F[n] = F[n] === undefined ? (f[n] === undefined ? D0[n] : f[n]) : F[n] + ((f[n] === undefined ? D0[n] : f[n]) - F[n]) * k;
+    const bt = (t + this.seed) % 3.9, bl = bt < .2 ? 1 - sin(bt / .2 * PI) : 1, dbl = (t + this.seed) % 11.7 > 11.45 ? .1 : 1, op = Math.max(.03, F.h * bl * dbl), ex = this.gx * .026, ey = this.gy * .02; this.eye.forEach((e, i) => { const s = i ? 1 : -1; e.set(s * .098 + ex, .012 + ey, .029 * F.w * (1 + (1 - Math.min(1, op)) * .35), .037 * op, F.ar * .022 * (op < .5 ? 1 : .3), .012); const G = this.glint[i]; G.visible = op > .55; const gx = s * .098 + ex + .009, gy = .012 + ey + .015 * op; G.position.set(gx, gy, .2565 * Math.sqrt(1 - (gx / .27) ** 2 - (gy / .2835) ** 2) + .008); });
+    this.brow.forEach((b, i) => { const s = i ? 1 : -1; b.set(s * .1 + ex * .4, .094 + F.by + (1 - Math.min(1, op)) * -.008, .046, 0, .012, .018, .006, -s * F.b); });
+    let mo = F.mo, mw = F.mw; if (this.talk > 0) { const v = abs(sin(t * 17)) * .6 + abs(sin(t * 11.3)) * .4; mo = Math.max(mo * .4, v * .032); mw = .034 + .012 * sin(t * 9); } if (name === 'chew') { mo = .004 + abs(sin(t * 9)) * .006; mw = .03 + sin(t * 9) * .006; } if (name === 'sing') mo = .02 + abs(sin(t * 4)) * .03;
+    const my = -.108, mx = F.mx + ex * .3; this.mouth.set(mx, my, mw, mo, -F.mc * (1 + mo * 4), .0115, .005); const o = mo > .012; this.tooth.m.visible = o && F.te > .3; this.tong.m.visible = o || F.to > .1; if (this.tooth.m.visible) this.tooth.set(mx, my + mo * .55 - F.mc, mw * .72, mo * .22, 0, .004, .0075); if (this.tong.m.visible) { const lick = F.to; this.tong.set(mx, my - mo * .62 - F.mc * .9 - lick * .03, mw * (.55 - lick * .05), mo * .3 + lick * .034, 0, .004, .008 + lick * .012); }
+    this.cheeks.forEach(c => { const s = .001 + F.c; c.scale.set(.045 * s, .03 * s, .016 * s); c.visible = F.c > .05; });
   }
 }
-/* brow b: + = inner ends down (cross), - = worried */
+/* h eye open, w eye width, ar eye arch (+ happy, - asleep), b brow angle (- cross, + worried), mw/mc/mo mouth width, curve, open */
 const faces = {
-  calm: { m: 'flat' }, happy: { m: 'smile', e: .25, c: 1, by: .012 }, smile: { m: 'smile', by: .01 }, joy: { m: 'grin', e: .22, c: 1, by: .02 }, angry: { m: 'flat', b: .42, e: .8, by: -.018 },
-  sad: { m: 'frown', b: -.4, by: .012 }, worry: { m: 'frown', b: -.45, by: .02, e: 1.15 }, scared: { m: 'wide', b: -.5, by: .035, e: 1.4, ew: 1.15 }, sleepy: { m: 'flat', e: .3, by: -.01 }, sleep: { m: 'flat', e: .09, by: -.005 },
-  yawn: { m: 'wide', e: .1, by: .03 }, oh: { m: 'open', by: .03, e: 1.2 }, chew: { m: 'smile', e: .8 }, sus: { m: 'flat', b: .25, e: .45, by: -.012 }, sing: { m: 'open', e: .12, c: 1, by: .02 }, wow: { m: 'open', e: 1.35, by: .035, c: 1 }
+  calm: {}, happy: { h: .05, ar: 1, by: .012, mw: .052, mc: .02, c: 1 }, smile: { by: .008, mw: .048, mc: .017, c: .35 }, joy: { h: .06, ar: 1.15, by: .022, mw: .062, mc: .014, mo: .03, te: 1, c: 1 },
+  angry: { h: .78, b: -.42, by: -.02, mw: .036, mc: -.01 }, sad: { h: .85, b: .4, by: .01, mw: .036, mc: -.014 }, worry: { h: 1.12, b: .42, by: .02, mw: .032, mc: -.012, mo: .004 }, scared: { h: 1.4, w: 1.12, b: .5, by: .035, mw: .044, mc: -.008, mo: .034, te: .6 },
+  sleepy: { h: .32, by: -.008, b: .14, mw: .028 }, sleep: { h: .04, ar: -.8, by: -.006, mw: .022, mc: .004, mo: .006 }, yawn: { h: .05, ar: -.7, b: .3, by: .032, mw: .04, mo: .056, te: .6 }, oh: { h: 1.2, by: .03, mw: .024, mo: .024 }, pant: { h: 1.05, b: .3, by: .015, mw: .042, mo: .028, to: 1 },
+  chew: { h: .8, mw: .032, mc: .006, c: .7 }, sus: { h: .42, w: 1.15, b: -.24, by: -.012, mw: .03, mc: -.003, mx: .014 }, sing: { h: .05, ar: .9, b: .15, by: .025, mw: .036, mo: .034, c: 1 }, wow: { h: 1.38, w: 1.1, by: .035, mw: .036, mc: .01, mo: .034, te: .7, c: .8 }, strain: { h: .1, ar: -.3, b: -.5, by: -.015, mw: .046, mc: -.004, mo: .012, te: 1, c: .9 }
 };
-const SITL = { L: -1.45, r: -1.45, Lk: 1.4, rk: 1.4, Lo: .1, rO: .1 };
+faces.grin = faces.joy; faces.frown = faces.sad;
+const SITL = { seat: 1, L: -1.45, r: -1.45, Lk: 1.4, rk: 1.4, Lo: .1, rO: .1 };
 const sitY = -.44;
 const poses = {
-  idle: t => ({ y: 0, hy: sin(t * .5) * .35, lx: sin(t * 1.5) * .05, Rx: -sin(t * 1.5) * .05 }),
-  walk: t => { const w = sin(t * 9); return { y: abs(cos(t * 9)) * .035, L: w * .65, r: -w * .65, Lk: Math.max(0, -cos(t * 9)) * .8, rk: Math.max(0, cos(t * 9)) * .8, lx: -w * .55, Rx: w * .55, le: -.4, Re: -.4, tz: w * .04, k: 25 }; },
-  run: t => { const w = sin(t * 16); return { y: abs(cos(t * 16)) * .07, tx: .2, L: w, r: -w, Lk: .5 + Math.max(0, -cos(t * 16)), rk: .5 + Math.max(0, cos(t * 16)), lx: -w * 1.1, Rx: w * 1.1, le: -1.5, Re: -1.5, k: 30, f: 'scared' }; },
-  sneak: t => { const w = sin(t * 4); return { y: -.09, tx: .35, hx: -.3, hy: sin(t * 2) * .6, L: -.5 + w * .4, r: -.5 - w * .4, Lk: .9, rk: .9, lx: -.9, Rx: -.9, le: -1.6, Re: -1.6, bx: 0, f: 'sus' }; },
+  squat0: () => ({ L: -1.0, r: -1.0, Lk: 1.75, rk: 1.75, tx: .5, hx: -.3, lx: .9, Rx: .9, le: -.4, Re: -.4, k: 22, f: 'strain' }),
+  idle: (t, h) => { const n = Math.floor((t + h.seed) / 4.2), u = (t + h.seed) % 4.2, w = sin(t * .75 + h.seed), v = (n * 7 + 3) % 5, b = { pz: w * .05, bx: w * .022, L: .02 + w * .04, r: .02 - w * .04, Lk: Math.max(0, w) * .12, rk: Math.max(0, -w) * .12, Lo: .05, rO: .05, lx: .04, Rx: .04 };
+    if (v === 0 && u < 2.4) return { ...b, Rx: kf(u, [0, 0], [.5, -2.5], [1.9, -2.5], [2.4, 0]), Re: kf(u, [0, -.2], [.5, -2.0], [1.9, -2.0], [2.4, -.2]), rez: -.3 + (u > .5 && u < 1.9 ? sin(u * 22) * .14 : 0), hz: kf(u, [.3, 0], [.6, .2], [1.9, .2], [2.4, 0]), rg: .8, f: 'oh' };
+    if (v === 1 && u < 2.6) return { ...b, y: Math.max(0, sin(u * 5) * .02), lx: -.4, Rx: -.4, le: -1.0, Re: -1.0, lez: .5, rez: -.5, hx: .2, lf: sin(u * 5) * .3, rf: sin(u * 5) * .3 };
+    if (v === 2 && u < 3) return { ...b, lx: kf(u, [0, 0], [.8, .6], [2.2, .6], [3, 0]), Rx: kf(u, [0, 0], [.8, .6], [2.2, .6], [3, 0]), le: -.9, Re: -.9, tx: kf(u, [0, 0], [1, -.13], [2.2, -.13], [3, 0]), hx: kf(u, [0, 0], [1, -.16], [2.2, -.16], [3, 0]), f: 'sleepy' }; return b; },
+  walk: (t, h) => { const p = h.wp, leg = a => { const c = cos(a), s = -sin(a); return [-.46 * c - .04, .1 + Math.max(0, s) * .95 + Math.max(0, -s) * .06, s > .05 ? -.1 + .5 * Math.max(0, Math.cos(a - PI)) * s : null]; }, l = leg(p), r = leg(p + PI), S = cos(p); return { L: l[0], Lk: l[1], r: r[0], rk: r[1], ...(l[2] === null ? {} : { lf: l[2] }), ...(r[2] === null ? {} : { rf: r[2] }), y: Math.max(0, abs(sin(p))) * .012, pz: sin(p) * .055, py: S * .09, bx: sin(p) * .012, tx: .07, ty: -S * .13, lx: S * .5, Rx: -S * .5, le: -.38 - Math.max(0, -S) * .4, Re: -.38 - Math.max(0, S) * .4, hx: -.04, hz: sin(p) * -.02, k: 24, f: h.walkFace || 'calm' }; },
+  run: (t, h) => { const p = h.wp * 1.05, S = cos(p), leg = a => [-.85 * cos(a) - .15, .35 + Math.max(0, -sin(a)) * 1.55]; const l = leg(p), r = leg(p + PI); return { L: l[0], Lk: l[1], r: r[0], rk: r[1], lf: .2, rf: .2, y: abs(sin(p)) * .09, tx: .28, ty: -S * .25, pz: sin(p) * .06, lx: -2.6 + sin(t * 21) * .25, Rx: -2.6 - sin(t * 21) * .25, lo: .5, ro: .5, le: -.5, Re: -.5, lg: 0, rg: 0, k: 28, f: 'scared' }; },
+  sneak: (t, h) => { const p = h.wp ? h.wp * .9 : t * 3, S = cos(p), l = Math.max(0, -sin(p)), r = Math.max(0, sin(p)); return { L: -.75 + S * -.35 - l * .5, Lk: 1.15 + l * .75, r: -.75 + S * .35 - r * .5, rk: 1.15 + r * .75, tx: .42, hx: -.42, hy: sin(t * 1.7) * .55, lx: -1.0 - l * .3, Rx: -1.0 - r * .3, le: -1.75, Re: -1.75, lw: .9, rw: .9, lg: .6, rg: .6, bz: -.08, f: 'sus' }; },
   /* mystery signals */
-  belly: t => ({ hx: .25 + sin(t) * .15, tz: sin(t * 3) * .05, lx: -.5, le: -1.5, lez: .7 + sin(t * 5) * .15, Rx: -.5, Re: -1.5, rez: -.7 + sin(t * 5) * .15, f: sin(t * .9) > .3 ? 'worry' : 'sad' }),
-  pant: t => ({ hx: -.12 + sin(t * 9) * .03, tx: .14 + sin(t * 9) * .035, lx: -.3, Rx: sin(t * .8) > .1 ? -2.2 : -.3, Re: sin(t * .8) > .1 ? -1.4 : -.3, f: 'oh' }),
+  belly: t => { const u = t % 5.2, look = u > 3; return { tx: look ? .04 : .16, hx: look ? -.16 : .3, hz: look ? .16 : 0, pz: sin(t * 1.5) * .04, lx: -.5, le: -1.6, lez: .72 + sin(t * 4) * .2, Rx: -.5 + cos(t * 4) * .06, Re: -1.6, rez: -.72 + sin(t * 4) * .2, L: -.06, r: -.06, Lk: .14, rk: .14, sq: u < .3 ? -sin(u / .3 * PI) * .04 : 0, f: look ? 'sad' : 'worry' }; },
+  pant: t => { const u = t % 5, wipe = u > 2.6 && u < 4.4; return { tx: .24 + sin(t * 9) * .045, hx: -.2 + sin(t * 9) * .035, L: -.35, r: -.35, Lk: .55, rk: .55, bz: -.05, lx: -.75, le: -.35, lo: .02, Rx: wipe ? -2.35 : -.75, Re: wipe ? -1.75 : -.35, rez: wipe ? -.5 + sin(u * 5) * .35 : 0, ro: .02, lo: .05, k: 16, f: 'pant' }; },
   shiver: t => ({ bx: sin(t * 48) * .014, tx: .18, hx: .15, lx: -.75, le: -1.75, lez: .95, Rx: -.75, Re: -1.75, rez: -.95, Lk: .14, rk: .14, L: -.08, r: -.08, k: 40, f: 'worry' }),
-  yawn: t => { const u = t % 6; return u < 2.4 ? { hx: -.35, lx: -2.6, le: -.5, lo: .5, Rx: -2.6, Re: -.5, ro: .5, tx: -.15, k: 5, f: 'yawn' } : { hx: .3 + sin(t * 1.3) * .14, tx: .12, tz: sin(t * 1.1) * .08, k: 5, f: 'sleepy' }; },
-  pace: t => ({ ...poses.walk(t * .7), hx: .2, le: -.9, Re: -.9, f: 'angry' }),
+  yawn: t => { const u = t % 6.4; return { hx: kf(u, [0, .15], [.9, -.42], [2.1, -.46], [2.8, .3], [4.2, .42], [4.45, .05], [5.6, .4], [6.4, .15]), tx: kf(u, [0, .06], [1, -.2], [2.1, -.22], [2.8, .16], [6.4, .06]), lx: kf(u, [0, 0], [1, -2.8], [2.1, -2.95], [3, 0]), Rx: kf(u, [0, 0], [.8, -1.7], [2.1, -1.8], [3, 0]), le: kf(u, [0, -.2], [1, -.7], [2.1, -.15], [3, -.2]), Re: kf(u, [0, -.2], [.8, -2.0], [2.1, -2.0], [3, -.2]), rez: -.35, lo: kf(u, [0, .13], [1, .3], [3, .13]), pz: u > 3 ? sin(t * 1.4) * .08 : 0, tz: u > 3 ? sin(t * 1.4 + .6) * .08 : 0, lf: u > .8 && u < 2.2 ? .25 : 0, rf: u > .8 && u < 2.2 ? .25 : 0, sq: kf(u, [.6, 0], [1.6, .05], [2.5, 0]), k: 9, f: u > .45 && u < 2.3 ? 'yawn' : 'sleepy' }; },
+  pace: (t, h) => { const T0 = 2.6, u = (t % T0) / T0, d = u < .5 ? 1 : -1, v = u < .5 ? u * 2 : 2 - u * 2; h.wp = (t % T0) * 6.2; const s = v > .06 && v < .94, w = s ? poses.walk(t, h) : { L: 0, r: 0, tx: .05 }; return { ...w, bx: -.5 + v, ry: d * PI / 2, tx: .12, hx: .26, lx: .55, Rx: .55, le: -.85, Re: -.85, lez: -.35, rez: .35, k: 22, f: 'angry' }; },
   squat: t => { const s = .5 + .5 * sin(t * 1.6); return { y: -.2 * s, bz: -.12 * s, tx: .3 * s, L: -1.1 * s, r: -1.1 * s, Lk: 1.3 * s, rk: 1.3 * s, lx: -1.2 * s, Rx: -1.2 * s, bx: s > .85 ? sin(t * 45) * .008 : 0, f: s > .7 ? 'worry' : 'sad' }; },
   itch: t => { const u = sin(t * .9) > 0; return { hx: .15, hz: u ? .25 : -.2, tz: sin(t * 10) * .03, lx: u ? -.4 : -2.3, le: u ? -1.7 : -2.1, lez: u ? .8 : .3, Rx: u ? -2.4 : -.4, Re: u ? -2.1 + sin(t * 20) * .2 : -1.7 + sin(t * 20) * .2, rez: -.4, L: u ? 0 : -.3, Lk: u ? 0 : .5, f: 'worry', k: 18 }; },
-  hop: t => ({ y: abs(sin(t * 8)) * .05, tx: .2, L: -.35, r: -.35, Lk: .5, rk: .5, Lo: -.18, rO: -.18, lx: -.5, le: -.7, lez: .5, Rx: -.5, Re: -.7, rez: -.5, tz: sin(t * 8) * .07, k: 20, f: 'worry' }),
+  hop: t => { const s = sin(t * 9); return { y: Math.max(0, s) * .05, tx: .22, L: -.32 + s * .08, r: -.32 - s * .08, Lk: .5, rk: .5, Lo: -.2, rO: -.2, lx: -.55, le: -.75, lez: .6, Rx: -.55, Re: -.75, rez: -.6, pz: s * .1, tz: -s * .06, hy: sin(t * 1.4) * .4, sq: s * .025, k: 22, f: sin(t * 1.4) > .5 ? 'scared' : 'worry' }; },
   refuse: t => ({ hx: -.12, hy: .55 + sin(t * .7) * .1, lx: -.8, le: -1.6, lez: 1.0, Rx: -.75, Re: -1.65, rez: -1.0, tx: -.06, r: 0, f: 'angry' }),
   scribble: t => ({ tx: .1, Rx: -1.75 + sin(t * 9) * .07, Re: -.3, rez: sin(t * 6) * .3, ro: sin(t * .6) * .35, lx: -.1, hx: -.05, hy: -.1, f: 'smile' }),
   gaze: t => ({ hx: -.28, hz: .16, lx: .35, le: -.5, Rx: .35, Re: -.5, tz: sin(t * .7) * .03, f: 'sad' }),
@@ -147,53 +169,53 @@ const poses = {
   stars: t => ({ hx: -.55, tx: -.12, Rx: sin(t * .5) > .2 ? -2.5 : 0, Re: -.1, lx: .1, f: 'sad' }),
   lonely: t => ({ ...SITL, y: sitY, Lk: 1.0, rk: 1.0, L: -1.9, r: -1.9, tx: .3, hx: .3, lx: -1.0, le: -.8, lez: .4, Rx: -1.0, Re: -.8, rez: -.4, f: 'sad' }),
   /* using things */
-  eat: t => { const u = sin(t * 5); return { tx: .3, hx: u > 0 ? .1 : .35, Rx: u > 0 ? -1.5 : -.9, Re: u > 0 ? -2.0 : -.5, lx: -.5, le: -.4, L: -.3, r: -.3, Lk: .5, rk: .5, y: -.06, f: 'chew' }; },
-  eatTable: t => { const u = sin(t * 5); return { tx: .1, hx: u > 0 ? 0 : .2, Rx: u > 0 ? -1.5 : -1.1, Re: u > 0 ? -2.0 : -.4, lx: -.9, le: -.5, f: 'chew' }; },
-  drink: t => { const u = sin(t * 2.6) > -.2; return { hx: u ? -.35 : .15, tx: u ? -.08 : .2, Rx: u ? -1.9 : -1.0, Re: u ? -1.7 : -.3, k: 8, f: u ? 'sleepy' : 'happy' }; },
+  eat: t => { const u = t % 1.7; return { tx: kf(u, [0, .2], [.4, .5], [.85, .14], [1.7, .2]), hx: kf(u, [0, .1], [.4, .25], [.9, -.02], [1.7, .1]), Rx: kf(u, [0, -.9], [.4, -1.05], [.9, -1.45], [1.15, -1.45], [1.7, -.9]), Re: kf(u, [0, -.9], [.4, -.15], [.9, -2.15], [1.15, -2.15], [1.7, -.9]), rez: kf(u, [.4, 0], [.9, -.35], [1.7, 0]), lx: -.7, le: -.8, lez: .3, L: -.5, r: -.5, Lk: .8, rk: .8, bz: -.06, hz: sin(t * 9) * .02, k: 16, f: u > .75 && u < 1.05 ? 'oh' : 'chew' }; },
+  eatTable: t => { const u = t % 1.7; return { tx: kf(u, [0, .08], [.4, .24], [.85, .04], [1.7, .08]), hx: kf(u, [0, .05], [.4, .22], [.9, -.03], [1.7, .05]), Rx: kf(u, [0, -1.1], [.4, -1.35], [.9, -1.45], [1.15, -1.45], [1.7, -1.1]), Re: kf(u, [0, -.9], [.4, -.1], [.9, -2.15], [1.15, -2.15], [1.7, -.9]), rez: kf(u, [.4, 0], [.9, -.35], [1.7, 0]), lx: -1.1, le: -.5, hz: sin(t * 9) * .02, k: 16, f: u > .75 && u < 1.05 ? 'oh' : 'chew' }; },
+  drink: t => { const u = t % 3.2; return { tx: kf(u, [0, .3], [.5, .3], [1.1, -.1], [2.0, -.16], [2.4, .02], [3.2, .3]), hx: kf(u, [0, .15], [1.1, -.3], [2.0, -.48], [2.4, -.05], [3.2, .15]), Rx: kf(u, [0, -1.0], [.5, -1.05], [1.1, -1.55], [2, -1.75], [2.5, -1.0], [3.2, -1.0]), Re: kf(u, [0, -.3], [1.1, -2.0], [2, -2.05], [2.5, -1.0], [3.2, -.3]), rez: -.3, rw: kf(u, [.6, 0], [2, -.5], [2.4, 0]), lx: .1, le: -1.2, lo: .45, L: -.1, r: -.1, Lk: .2, rk: .2, k: 12, f: u > 1 && u < 2.1 ? 'sleepy' : u < 2.9 && u > 2.1 ? 'joy' : 'smile' }; },
   sockSit: t => ({ ...SITL, y: sitY + .06, bz: -.2, L: -1.5, r: -1.5, Lk: .3, rk: .3, lx: -.7, le: -1.4, lez: .8, Rx: -.7, Re: -1.4, rez: -.8, tz: sin(t) * .04, f: 'happy' }),
   warmHands: t => ({ tx: .12, lx: -1.3, Rx: -1.3, le: -.3, Re: -.3, lez: sin(t * 3) * .15, rez: -sin(t * 3) * .15, f: 'happy' }),
-  sleep: t => ({ rx: -PI / 2, y: .08, bz: .55, hx: .1, hz: .25, lx: -.4, le: -1.6, lez: .5, Rx: .05, ro: .3, L: -.1, Lk: .2, tx: sin(t * 1.4) * .012, k: 7, f: 'sleep' }),
-  floorSleep: t => ({ rx: -PI / 2, rz: 0, y: .16, bz: .55, L: -1.0, r: -.9, Lk: 1.6, rk: 1.5, lx: -1.0, le: -1.6, Rx: -.9, Re: -1.6, k: 7, f: 'sleep' }),
-  kick: t => { const u = t % 2.2; return u < .5 ? { r: .7, rk: .9, tx: -.05, lo: .6, ro: .6, f: 'smile' } : u < .9 ? { r: -1.1, rk: 0, tx: -.12, lo: .8, ro: .8, k: 30, f: 'joy' } : { y: abs(sin(t * 9)) * .06, lx: -2.7, Rx: -2.7, lo: .4, ro: .4, f: 'joy' }; },
-  slide: (t, h) => { const u = (t % 3.4) / 3.4; const e = u > .45 && u < .8; const climb = u <= .45; const s = climb ? 0 : Math.min(1, (u - .45) / .3); return climb ? { bz: -1.25, y: u / .45 * 1.3, L: sin(t * 10) * .6 - .5, r: -sin(t * 10) * .6 - .5, Lk: .8, rk: .8, lx: -1.8, Rx: -1.8, k: 22, f: 'smile' } : { bz: -.85 + s * 2.05, y: 1.3 + sitY - s * 1.2 + .1, L: -1.5, r: -1.5, Lk: .1, rk: .1, lx: -2.7, Rx: -2.7, lo: .4, ro: .4, k: 26, f: 'joy' }; },
+  sleep: t => ({ rx: -PI / 2, y: .08, bz: .55, hx: .1, hz: .28 + sin(t * .3) * .1, lx: -.45, le: -1.7, lez: .6, Rx: .05, ro: .3, L: -.1, Lk: .2, tx: sin(t * 1.3) * .03, slow: 1, nolook: 1, k: 7, f: 'sleep' }),
+  floorSleep: t => ({ rx: -PI / 2, rz: 0, y: .16, bz: .55, L: -1.0, r: -.85, Lk: 1.7, rk: 1.5, lx: -1.0, le: -1.7, lez: .3, Rx: -.9, Re: -1.7, rez: -.3, hz: .2, tx: .1 + sin(t * 1.3) * .03, slow: 1, nolook: 1, k: 7, f: 'sleep' }),
+  kick: t => { const u = t % 2.2; return u < 1.1 ? { r: kf(u, [0, 0], [.42, .95], [.58, -1.35], [.8, -1.0], [1.1, 0]), rk: kf(u, [0, 0], [.4, 1.25], [.6, .05], [1.1, .1]), rf: .3, L: -.08, Lk: .2, tx: kf(u, [0, 0], [.42, .16], [.6, -.24], [1.1, 0]), ty: kf(u, [.2, 0], [.42, .3], [.6, -.35], [1.1, 0]), lx: kf(u, [0, 0], [.42, -1.0], [.6, .7], [1.1, 0]), Rx: kf(u, [0, 0], [.42, .8], [.6, -.8], [1.1, 0]), lo: .6, ro: .6, hx: .2, k: 26, f: u < .5 ? 'strain' : 'wow' } : { y: Math.max(0, sin((u - 1.1) * 11.5)) * .16, L: -.2, r: -.2, Lk: .4, rk: .4, lx: -2.8, Rx: -2.8, lo: .4 + sin(u * 20) * .1, ro: .4 - sin(u * 20) * .1, sq: sin((u - 1.1) * 11.5 - 1.2) * .05, k: 22, f: 'joy' }; },
+  slide: (t, h) => { const F0 = { free: 1 }; const u = (t % 3.4) / 3.4; const e = u > .45 && u < .8; const climb = u <= .45; const s = climb ? 0 : Math.min(1, (u - .45) / .3); return climb ? { ...F0, bz: -1.25, y: u / .45 * 1.3, L: sin(t * 10) * .6 - .5, r: -sin(t * 10) * .6 - .5, Lk: .8, rk: .8, lx: -1.8, Rx: -1.8, k: 22, f: 'smile' } : { ...F0, bz: -.85 + s * 2.05, y: 1.3 + sitY - s * 1.2 + .1, L: -1.5, r: -1.5, Lk: .1, rk: .1, lx: -2.7, Rx: -2.7, lo: .4, ro: .4, k: 26, f: 'joy' }; },
   sit: t => ({ ...SITL, y: sitY, hy: sin(t * .6) * .4, lx: -.55, le: -.6, Rx: -.55, Re: -.6, f: 'happy' }),
   sitArm: t => ({ ...SITL, y: sitY, tx: -.12, hx: .05, hy: sin(t * .5) * .3, lx: -.7, lo: .5, le: -.8, Rx: -.7, ro: .5, Re: -.8, f: 'happy' }),
-  bathe: t => ({ ...SITL, y: sitY + .02, L: -1.7, r: -1.7, Lk: 1.7, rk: 1.7, hx: -.12, hz: sin(t * 2) * .16, lx: -1.0, le: -1.4, lez: .5 + sin(t * 6) * .3, Rx: -1.4, Re: -1.5, rez: -.5 + sin(t * 6) * .3, f: sin(t * 3) > 0 ? 'sing' : 'happy' }),
+  bathe: t => { const u = t % 7, sc = u < 4; return { ...SITL, y: sitY + .02, L: -1.75, r: -1.75, Lk: 1.75, rk: 1.75, hx: sc ? -.05 : -.24, hz: sin(t * 2) * .14, tz: sin(t * 2) * .05, lx: sc ? -1.35 : -.6, le: sc ? -.7 : -.5, lo: sc ? 0 : .75, lez: sc ? .35 : 0, Rx: sc ? -1.2 + sin(t * 9) * .22 : -.6, Re: sc ? -1.35 + sin(t * 9) * .4 : -.5, rez: sc ? -.75 : 0, ro: sc ? .12 : .75, k: 18, f: sc ? 'happy' : 'sing' }; },
   loo: t => ({ ...SITL, y: sitY, tx: .22, hx: .2, lx: -.8, le: -1.0, lez: .4, Rx: -.8, Re: -1.0, rez: -.4, f: 'calm' }),
-  cook: t => ({ tx: .1, hx: .2, Rx: -1.15 + sin(t * 5) * .15, Re: -.35, lx: -.2, le: -1.5, lo: .5, f: 'smile' }),
-  read: t => ({ hx: .28, hy: sin(t * 1.6) * .08, lx: -1.0, le: -1.0, lez: .55, Rx: -1.0, Re: -1.0, rez: -.25, f: t % 5 > 4 ? 'joy' : 'smile' }),
-  garden: t => ({ tx: .3, hx: .15, Rx: -1.2, Re: -.4 + sin(t * 2) * .2, lx: -.5, le: -.6, f: 'happy' }),
-  hammer: t => { const u = t % .7; return { tx: .18, hx: .2, Rx: u < .35 ? -2.1 : -.9, Re: u < .35 ? -.9 : -.3, lx: -.9, le: -.4, k: 24, f: 'calm' }; },
+  cook: t => { const u = t % 2.4, f = kf(u, [1.05, 0], [1.25, .25], [1.42, -.4], [2.0, 0]); return { tx: .1 - f * .1, hx: .22 + (u > 1.3 && u < 2 ? -.4 * sin((u - 1.3) / .7 * PI) : 0), Rx: -1.2 + f + sin(t * 6) * .03, Re: -.4 + f * .4, ro: .02, lx: .35, le: -1.5, lez: -.35, lo: .35, pz: sin(t * 2.6) * .05, L: -.05, r: -.05, Lk: .12, rk: .12, k: 18, f: u > 1.3 && u < 2 ? 'wow' : 'smile' }; },
+  read: t => { const u = t % 3.2, l = t % 9 > 6.5; return { hx: l ? -.1 : .3, hy: l ? 0 : sin(t * 1.9) * .1, lx: -1.0, le: kf(u, [0, -1.05], [.25, -1.25], [.6, -1.05]), lez: kf(u, [0, .5], [.25, .95], [.6, .5]), Rx: -1.0, Re: -1.05, rez: -.25, pz: sin(t * .8) * .05, sq: l ? sin(t * 14) * .015 : 0, k: 15, nolook: 1, f: l ? 'joy' : 'smile' }; },
+  garden: t => { const u = t % 5, w = u < 3; return { tx: w ? .26 : .5, hx: .12, hz: w ? .12 : 0, L: w ? -.15 : -.7, r: w ? -.15 : -.7, Lk: w ? .3 : 1.15, rk: w ? .3 : 1.15, bz: w ? 0 : -.1, Rx: w ? -1.25 : -.5, Re: -.45, rw: w ? .75 + sin(t * 3) * .1 : 0, rez: w ? sin(t * 1.4) * .4 : 0, lx: w ? -.3 : -1.15 + sin(t * 9) * .1, le: w ? -.8 : -.2, k: 11, f: w ? 'smile' : 'happy' }; },
+  hammer: t => { const u = t % .92, h = t % 4.6 > 3.68; return h ? { tx: .02, hx: .1, hz: .2, Rx: -.4, Re: -.6, lx: -1.5, le: -2.1, lez: .3, rg: 1, f: 'calm' } : { tx: kf(u, [0, .16], [.42, .02], [.56, .3], [.92, .16]), hx: .18, Rx: kf(u, [0, -1.1], [.42, -2.55], [.56, -.75], [.66, -.88], [.92, -1.1]), Re: kf(u, [0, -.6], [.42, -1.35], [.56, -.1], [.92, -.6]), lx: -1.0, le: -.35, lez: .4, L: -.12, r: -.12, Lk: .25, rk: .25, ty: kf(u, [0, 0], [.42, -.22], [.56, .14], [.92, 0]), k: 34, nolook: 1, f: u > .4 && u < .66 ? 'strain' : 'calm' }; },
   pluck: t => ({ tx: .5, hx: -.1, L: -.5, r: -.5, Lk: .8, rk: .8, y: -.1, lx: -1.0, Rx: -1.0 + sin(t * 7) * .12, le: -.3, Re: -.3, f: 'smile' }),
-  piano: t => ({ tx: .1 + sin(t * 2) * .04, hz: sin(t * 2) * .16, lx: -1.0 + sin(t * 9) * .08, le: -.55, lez: sin(t * 2.3) * .3, Rx: -1.0 + cos(t * 8) * .08, Re: -.55, rez: sin(t * 1.7) * .3, f: 'sing' }),
+  piano: t => { const p = t * 2; return { tx: .1 + sin(p) * .07, tz: sin(p * .5) * .08, hz: sin(p * .5) * .16, hx: sin(p) > .7 ? -.25 : .12, lx: -1.0 + sin(t * 10) * .07, le: -.55 + sin(t * 10 + 1) * .1, lez: sin(t * 1.1) * .38, lw: sin(t * 10) * .4, Rx: -1.0 + cos(t * 9) * .07, Re: -.55 + cos(t * 9 + 1) * .1, rez: sin(t * .9 + 1) * .38, rw: cos(t * 9) * .4, L: -.05, rf: abs(sin(p)) * -.3, k: 24, nolook: 1, f: 'sing' }; },
   scope: t => ({ tx: .25, hx: -.15, L: -.2, r: -.2, Lk: .35, rk: .35, y: -.03, lx: -1.5, le: -.8, Rx: -1.5, Re: -.8, f: t % 6 > 4 ? 'wow' : 'smile' }),
   petSnail: t => ({ tx: .55, y: -.14, L: -.7, r: -.7, Lk: 1.1, rk: 1.1, Rx: -1.1 + sin(t * 4) * .15, Re: -.2, lx: -.6, le: -.8, f: 'happy' }),
-  bounce: t => { const u = abs(sin(t * 3.4)); return { y: u * .95, L: -.5 * u, r: -.5 * u, Lk: .9 * u, rk: .9 * u, lx: -2.6 * u, Rx: -2.6 * u, lo: .5, ro: .5, k: 30, f: 'joy' }; },
+  bounce: t => { const u = (t * 1.12) % 1, h = 4 * u * (1 - u), tw = Math.floor(t * 1.12) % 3; return { free: 1, y: h * 1.05 - (u < .08 || u > .92 ? .12 : 0), sq: u < .1 || u > .92 ? -.14 : .05 * (1 - h), L: tw === 1 ? -1.4 * h : -.3 * h, r: tw === 1 ? -1.4 * h : -.3 * h, Lo: tw === 2 ? .9 * h : .05, rO: tw === 2 ? .9 * h : .05, Lk: tw === 1 ? 1.9 * h : .3, rk: tw === 1 ? 1.9 * h : .3, lx: -2.7 * h - .3, Rx: -2.7 * h - .3, lo: tw === 2 ? 1.1 * h : .5, ro: tw === 2 ? 1.1 * h : .5, lf: .4 * h, rf: .4 * h, k: 34, f: 'joy' }; },
   /* quirks */
-  wave: t => ({ Rx: -2.7, Re: -.3, rez: sin(t * 9) * .55, hz: .12, f: 'joy', k: 20 }),
-  pushup: t => { const u = (sin(t * 3) + 1) / 2; return { rx: 1.35, y: .2 + u * .12, bz: -.5, lx: -1.5, Rx: -1.5, le: -1.3 + u * 1.2, Re: -1.3 + u * 1.2, hx: -.5, f: 'angry' }; },
+  wave: t => { const u = t % 3.2, on = u < 2.4; return { Rx: on ? -2.75 : -.2, Re: on ? -.35 : -.3, ro: on ? .28 : .13, rez: on ? sin(t * 10) * .6 : 0, rg: on ? 0 : .35, hz: on ? .16 : 0, pz: sin(t * 5) * .04, y: on ? Math.max(0, sin(t * 10)) * .03 : 0, lf: on ? .22 : 0, rf: on ? .22 : 0, tz: on ? -.08 : 0, k: 21, f: 'joy' }; },
+  pushup: t => { const u = t % 1.9, d = kf(u, [0, 1], [.65, 0], [.85, 0], [1.5, 1], [1.9, 1]), tr = u > .85 && u < 1.4; return { rx: 1.36, y: .19 + d * .13, bz: -.5, lx: -1.5, Rx: -1.5, lo: .3 - d * .15, ro: .3 - d * .15, le: -1.5 + d * 1.4, Re: -1.5 + d * 1.4, lw: -1.3, rw: -1.3, lf: -1.1, rf: -1.1, hx: -.5, rz: tr ? sin(t * 50) * .012 : 0, k: 20, nolook: 1, f: tr || d < .4 ? 'strain' : 'pant' }; },
   yoga: t => ({ rO: .55, r: -.2, rk: 1.9, lx: -2.95, Rx: -2.95, lo: -.12, ro: -.12, tz: sin(t * .8) * .05, k: 4, f: 'sleep' }),
-  dance: t => { const s = sin(t * 7), u = t % 4 < 2; return { y: abs(s) * .06, tz: s * .14, ty: s * .3, hz: -s * .15, L: s * .3, r: -s * .3, Lk: .25, rk: .25, lx: u ? -2.4 + s * .4 : -.9, Rx: u ? -2.4 - s * .4 : -.9, le: -1, Re: -1, lo: .4, ro: .4, k: 22, f: 'joy' }; },
-  sneeze: t => { const u = t % 3; return u < 1.9 ? { hx: -.3 * u / 1.9, tx: -.1, Rx: -1.6, Re: -2, f: 'yawn', k: 6 } : u < 2.2 ? { hx: .6, tx: .5, y: -.06, L: -.3, r: -.3, Lk: .5, rk: .5, lx: .6, Rx: -1.6, Re: -2, k: 40, f: 'angry' } : { f: 'happy' }; },
+  dance: t => { const b = t * 6.6, s = sin(b), c = sin(b * 2), m = Math.floor(t / 2.86) % 4, base = { y: abs(s) * .045, pz: s * .13, py: s * .12, L: -.12 - Math.max(0, s) * .4, Lk: .24 + Math.max(0, s) * .75, r: -.12 - Math.max(0, -s) * .4, rk: .24 + Math.max(0, -s) * .75, hz: -s * .14, hx: c * .1, sq: c * .022, k: 23, f: 'joy' }; if (m === 0) return { ...base, lx: -1.5 + s * .7, Rx: -1.5 - s * .7, le: -1.3, Re: -1.3, lo: .2, ro: .2, ty: s * .3 }; if (m === 1) return { ...base, lx: -2.8, Rx: -2.8, lo: .4 + s * .35, ro: .4 - s * .35, le: -.3, Re: -.3, lg: 0, rg: 0, tz: s * .2 }; if (m === 2) return { ...base, ry: ss(.1, .9, (t % 2.86) / 2.86) * PI * 2 * (Math.floor(t / 11.44) % 2 ? -1 : 1), lo: 1.35, ro: 1.35, le: -.2, Re: -.2, lwz: s * .5, rwz: s * .5 }; return { ...base, lx: -.7, le: -1.6, lez: .9 + s * .3, Rx: s > 0 ? -2.7 : -.7, Re: s > 0 ? -.1 : -1.2, ro: s > 0 ? .7 : .1, rg: .6, bx: s * .06 }; },
+  sneeze: t => { const u = t % 3.4; return { hx: kf(u, [0, 0], [.6, -.2], [.9, -.14], [1.75, -.5], [1.9, .75], [2.3, .5], [2.9, 0]), tx: kf(u, [0, 0], [1.75, -.24], [1.9, .62], [2.3, .4], [2.9, 0]), Rx: kf(u, [.8, 0], [1.6, -1.5], [2.4, -1.5], [2.9, 0]), Re: kf(u, [.8, -.2], [1.6, -2.1], [2.4, -2.1], [2.9, -.2]), rez: -.4, lx: kf(u, [1.75, 0], [1.9, 1.0], [2.5, 0]), y: u > 1.88 && u < 2.05 ? .09 : 0, L: -.1, r: -.1, Lk: kf(u, [1.75, .1], [2.0, .5], [2.9, .1]), rk: kf(u, [1.75, .1], [2.0, .5], [2.9, .1]), sq: kf(u, [1.2, 0], [1.75, .07], [1.92, -.12], [2.3, 0]), k: u > 1.75 && u < 2.1 ? 45 : 11, f: u < 1.2 ? 'worry' : u < 1.8 ? 'yawn' : u < 2.3 ? 'strain' : 'happy' }; },
   handstand: t => ({ rx: PI, y: 1.45, lx: PI, Rx: PI, lo: 0, ro: 0, le: 0, Re: 0, L: sin(t * 2) * .2, r: -sin(t * 2) * .2, rz: sin(t * 2.4) * .06, k: 8, f: 'wow' }),
   starfish: t => ({ rx: -PI / 2, y: .16, bz: .55, lo: 1.7, ro: 1.7, le: 0, Re: 0, Lo: .5, rO: .5, k: 7, f: 'calm' }),
   argue: t => ({ ...(t % 5 < 2.8 ? { Rx: -1.4 + sin(t * 11) * .25, Re: -.6, lx: 0, lo: .6, le: -1.3, f: sin(t * 13) > 0 ? 'angry' : 'frown' } : { lx: -.9, Rx: -.9, lo: .7, ro: .7, le: -.9, Re: -.9, hz: .2, f: 'oh' }), hx: sin(t * 7) * .06, k: 20 }),
-  sweep: t => ({ tx: .22, ty: sin(t * 4) * .35, hx: .2, Rx: -.75, Re: -.6, lx: -.85, le: -.9, lez: .6, f: 'calm' }),
+  sweep: t => { const s = sin(t * 3.6), c = cos(t * 3.6); return { tx: .2, ty: s * .38, hx: .18, hy: s * .15, Rx: -.8 + c * .1, Re: -.75, ro: 0, rez: s * .25 - .15, lx: -1.0, le: -.95, lez: .85 + s * .25, L: -.1 - s * .12, r: -.1 + s * .12, Lk: .2, rk: .2, pz: s * .06, k: 15, nolook: 1, f: 'calm' }; },
   faces: t => ({ lx: -.6, le: -1.2, lo: .4, hz: sin(t * 2) * .2, f: ['joy', 'angry', 'wow', 'sad', 'sus'][Math.floor(t * 1.1) % 5] }),
   toast: t => ({ tx: .3, hx: .1, y: abs(sin(t * 5)) * .02, lx: -.7, Rx: -.7, le: -1.6, Re: -1.6, lez: .8, rez: -.8, f: 'wow' }),
   conduct: t => ({ lx: -1.7 + sin(t * 4) * .5, Rx: -1.7 + sin(t * 4) * .5, lo: .5 + cos(t * 4) * .3, ro: .5 + cos(t * 4) * .3, hx: -.1, k: 18, f: 'sing' }),
-  flex: t => ({ lx: 0, Rx: 0, lo: 1.5, ro: 1.5, le: -2.0 - sin(t * 5) * .2, Re: -2.0 - sin(t * 5) * .2, ly: 1.5, Ry: -1.5, hy: sin(t) * .7, f: 'joy' }),
+  flex: t => { const u = t % 3, p = u < 1.5; return p ? { lo: 1.5, ro: 1.5, le: -2.1 - sin(t * 7) * .16, Re: -2.1 - sin(t * 7) * .16, ly: 1.5, Ry: -1.5, lg: 1, rg: 1, hy: .7, tx: -.08, L: -.05, rO: .2, Lo: .1, k: 17, f: 'joy' } : { ty: .7, tx: .1, lx: -.6, le: -1.3, lez: .9, Rx: -.6, Re: -1.3, rez: -.9, lg: 1, rg: 1, hx: -.1, L: -.3, Lk: .5, k: 17, f: 'strain' }; },
   scheme: t => ({ tx: .22, hx: .1, hy: sin(t * 1.2) * .5, lx: -.95, le: -1.1, lez: .75 + sin(t * 9) * .15, Rx: -.95, Re: -1.1, rez: -.75 + sin(t * 9) * .15, k: 20, f: 'sus' }),
   heart: t => ({ lx: -2.7, le: -1.1, lez: .9, Rx: -2.7, Re: -1.1, rez: -.9, lo: .3, ro: .3, hx: -.25, tz: sin(t * 3) * .06, f: 'happy' }),
   /* events */
-  dangle: t => ({ lx: -2.7, Rx: -2.7, lo: .3, ro: .3, L: sin(t * 7) * .55, r: -sin(t * 7) * .55, Lk: .6, rk: .6, tz: sin(t * 3) * .07, f: 'worry' }),
-  dangleHappy: t => ({ lx: -1.1, Rx: -1.1, le: -1.4, Re: -1.4, lez: .6, rez: -.6, L: -.7, r: -.7, Lk: 1, rk: 1, tz: sin(t * 2) * .05, f: 'happy' }),
+  dangle: t => ({ free: 1, lx: -2.7, Rx: -2.7, lo: .3, ro: .3, L: sin(t * 7) * .55, r: -sin(t * 7) * .55, Lk: .6, rk: .6, tz: sin(t * 3) * .07, f: 'worry' }),
+  dangleHappy: t => ({ free: 1, lx: -1.1, Rx: -1.1, le: -1.4, Re: -1.4, lez: .6, rez: -.6, L: -.7, r: -.7, Lk: 1, rk: 1, tz: sin(t * 2) * .05, f: 'happy' }),
   scared: t => ({ lx: -2.8, Rx: -2.8, le: -.4 + sin(t * 18) * .3, Re: -.4 - sin(t * 18) * .3, lo: .4, ro: .4, bx: sin(t * 40) * .01, k: 30, f: 'scared' }),
-  cheer: t => ({ y: abs(sin(t * 8)) * .16, lx: -2.8, Rx: -2.8, lo: .35, ro: .35, le: -.2, Re: -.2, k: 24, f: 'joy' }),
-  shrug: t => ({ lx: -.5, Rx: -.5, le: -1.2, Re: -1.2, lo: .9, ro: .9, hz: .2, f: 'sus' }),
-  petted: t => ({ y: -.05, hx: .25, hz: sin(t * 4) * .1, L: -.15, r: -.15, Lk: .3, rk: .3, f: 'happy' }),
-  climb: t => ({ lx: -2.8 + sin(t * 9) * .3, Rx: -2.8 - sin(t * 9) * .3, L: -.6 + sin(t * 9) * .5, r: -.6 - sin(t * 9) * .5, Lk: 1, rk: 1, k: 24, f: 'sus' }),
-  chat: t => ({ Rx: -.9 + sin(t * 5) * .3, Re: -1.0, ro: .4, lx: -.2, hz: sin(t * 2.5) * .12, hx: sin(t * 6) * .05, f: sin(t * 7) > .2 ? 'grin' : 'happy' }),
+  cheer: t => { const u = (t * 1.75) % 1, a = u > .22 ? sin((u - .22) / .78 * PI) : 0; return { y: a * .32, sq: u < .22 ? -.1 * sin(u / .22 * PI) : .05 * a, L: -.35 + a * .2 - (a > .3 ? .3 : 0), r: -.35 + a * .3, Lk: u < .22 ? .7 : .35 + a * .6, rk: u < .22 ? .7 : .35, lf: a * .5, rf: a * .5, lx: -2.75 + (1 - a) * .7, Rx: -2.75 + (1 - a) * .7, lo: .4, ro: .4, le: -.25 - (1 - a) * .6, Re: -.25 - (1 - a) * .6, lg: 0, rg: 0, k: 27, f: 'joy' }; },
+  shrug: t => { const u = kf(t % 2.4, [0, 0], [.35, 1], [1.5, 1], [2.1, 0]); return { lx: -.45 * u, Rx: -.45 * u, le: -.2 - 1.2 * u, Re: -.2 - 1.2 * u, lo: .13 + .55 * u, ro: .13 + .55 * u, lez: -.5 * u, rez: .5 * u, lg: 0, rg: 0, hz: .24 * u, sq: .03 * u, k: 14, f: 'sus' }; },
+  petted: t => { const s = sin(t * 6); return { hx: .22, hz: s * .13, hy: s * .06, L: -.22, r: -.22, Lk: .42, rk: .42, lx: -.3, Rx: -.3, le: -.8, Re: -.8, lez: .4, rez: -.4, sq: -.04 + s * .02, k: 16, nolook: 1, f: 'happy' }; },
+  climb: t => ({ free: 1, lx: -2.8 + sin(t * 9) * .3, Rx: -2.8 - sin(t * 9) * .3, L: -.6 + sin(t * 9) * .5, r: -.6 - sin(t * 9) * .5, Lk: 1, rk: 1, k: 24, f: 'sus' }),
+  chat: t => { const b = Math.floor(t * .9) % 3; return { Rx: b === 0 ? -1.1 + sin(t * 6) * .25 : -.5, Re: b === 1 ? -1.9 : -1.0, ro: .25, rez: b === 0 ? sin(t * 5) * .3 : 0, lx: b === 2 ? -.9 : -.1, le: b === 2 ? -1.2 : -.3, lo: b === 2 ? .5 : .13, lg: 0, rg: 0, hz: sin(t * 2.5) * .12, hx: sin(t * 6) * .06, pz: sin(t * 1.3) * .07, tx: .06, k: 14, f: b === 1 ? 'joy' : 'smile' }; },
   hug: t => ({ tx: .1, lx: -1.4, Rx: -1.4, le: -.6, Re: -.6, lez: .7, rez: -.7, hz: .2, f: 'happy' })
 };
-faces.grin = faces.joy; faces.frown = faces.sad;
+
