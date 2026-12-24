@@ -1,0 +1,1 @@
+{"name":"HUMANARIUM","short_name":"Humanarium","description":"You are an alien. You have a pet human. You know nothing about humans.","start_url":"./","scope":"./","display":"standalone","background_color":"#cfe3e0","theme_color":"#cfe3e0","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

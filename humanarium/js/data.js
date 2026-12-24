@@ -1,0 +1,176 @@
+/* HUMANARIUM: everything the game knows about humans */
+'use strict';
+const D = {};
+
+D.humans = [
+  { id:'juniper', name:'Juniper', trait:'Tinkerer', blurb:'Takes things apart. Bores easily.', decay:{fun:1.35},
+    skin:0xf0b898, hair:0xc8643c, hairStyle:'puffs', top:0xf3e6c8, trim:0xdcc79c, over:0x5f8f6b, legs:0x5f8f6b, shoe:0x6b4a3a, freckles:true },
+  { id:'otis', name:'Otis', trait:'Snacker', blurb:'Extremely food motivated.', decay:{food:1.35},
+    skin:0x8a5a42, hair:0x2b2230, hairStyle:'top', top:0x9b8ac4, trim:0x7a69a6, legs:0x3a4668, shoe:0xf0e6d2 },
+  { id:'mabel', name:'Mabel', trait:'Grump', blurb:'Not impressed by you. Yet.', decay:{}, trust:.75,
+    skin:0xe0a880, hair:0xd9d6d8, hairStyle:'bob', top:0x3f7f86, trim:0x2f626a, legs:0x7a5a6c, shoe:0x4a3440, glasses:true },
+  { id:'kit', name:'Kit', trait:'Night owl', blurb:'Up late. Up to something.', decay:{sleep:1.3},
+    skin:0xd9a27e, hair:0x2f3b5c, hairStyle:'mop', top:0xe59aa0, trim:0xf5e3d0, stripe:true, legs:0x56606e, shoe:0xc9573f }
+];
+
+/* Needs are discovered in this order. r = rooms you must own before it starts. */
+D.needs = [
+  { id:'food', r:1, meter:'Food', rate:100/250, word:'FOOD', pose:'belly', name:'Fuel',
+    clues:['It rubs its middle and stares at my lunch.','A growl came out of it. Not from the mouth end.','It tried to bite the box.'],
+    learned:'Humans run on small cubes. They must be refilled. Constantly.',
+    wrong:[['battery','It hugged the battery. The growling continues.'],['button','It licked the button once. We made eye contact. Never again.'],['comb','It combed its hair. It looks lovely. It is still growling.']] },
+  { id:'water', r:1, meter:'Water', rate:100/300, word:'WATER', pose:'pant', name:'Wet',
+    clues:['Its tongue is out. Is the tongue meant to come out?','It keeps tipping an imaginary cup into its face.','It licked the wall where the damp patch is.'],
+    learned:'Humans must have wet put inside them. NOT on them. That is separate.',
+    wrong:[['sponge','It squeezed the sponge over its mouth. Dry. It sighed at me.'],['pepper','It sneezed eleven times and now the tongue is out further.'],['button','It wore the button as a hat. The tongue is still out.']] },
+  { id:'warm', r:1, word:'WARM', pose:'shiver', name:'Heat',
+    clues:['It is vibrating. I did not turn on a vibrate setting.','It is hugging itself. Is it proud?','Small clouds come out of its face.'],
+    learned:'Humans leak heat and are too small to make more. Cover them.',
+    wrong:[['icecube','It looked at the ice cube, then at me, for a very long time.'],['comb','It hid behind the comb. The comb has gaps.'],['magnet','Nothing. It is not magnetic. I checked twice.']] },
+  { id:'sleep', r:2, meter:'Rest', rate:100/330, word:'SLEEP', pose:'yawn', name:'Switching off',
+    clues:['It opened its mouth very wide and no sound came out.','It fell over slowly, on purpose, and stayed there.','Its eyes keep closing. I keep saying hello to open them.'],
+    learned:'Every night humans switch off for hours and see things that are not there. They ENJOY this.',
+    wrong:[['battery','I thought it needed charging. In a way I was right.'],['bell','I rang the bell to wake it up. This was the wrong direction.'],['pepper','Awake now. Furious.']] },
+  { id:'fun', r:2, meter:'Fun', rate:100/230, word:'PLAY', pose:'pace', name:'Fun',
+    clues:['It walks to the wall. It walks back. It walks to the wall.','It kicked a crumb and cheered.','It is throwing its own shoe and catching it.'],
+    learned:'A human with nothing to do will invent something to do. You will not like it.',
+    wrong:[['key','It tried the key on every wall. I took the key back.'],['sponge','It lay on the sponge, bored, but softer.'],['magnet','It stuck the magnet to nothing. Sad to watch.']] },
+  { id:'sit', r:3, word:'CHAIR', pose:'squat', name:'Folding',
+    clues:['It bent in the middle and hovered there, shaking.','It is leaning on the wall like the wall is a friend.','It sat on the floor and made an old noise.'],
+    learned:'Humans fold in half to relax. They need a thing to fold onto.',
+    wrong:[['cactus','It sat on the cactus. Briefly.'],['egg','It sat on the egg. Now it seems protective of the egg.'],['bell','It sat on the bell. It rang. We both jumped.']] },
+  { id:'clean', r:3, tier:1, meter:'Clean', rate:100/380, word:'BATH', pose:'itch', name:'Rinsing',
+    clues:['There are wavy lines coming off it.','It sniffed its own arm and looked betrayed.','It is scratching everywhere and avoiding my eyes.'],
+    learned:'Wet goes ON them too. In a big cup. They sing while it happens.',
+    wrong:[['pepper','I seasoned it. It did not want to be seasoned.'],['comb','Tidier. Still wavy lines.'],['flower','It smells like flower AND human now. Worse, somehow.']] },
+  { id:'loo', r:4, meter:'Loo', rate:100/270, word:'TOILET', pose:'hop', name:'The Private Matter',
+    clues:['It is doing a dance with its knees together.','It asked me something urgently. I waved. It did not wave back.','It is looking at the plant pot in a way I do not trust.'],
+    learned:'They need a special chair with a hole. You must NOT watch. I have been told.',
+    wrong:[['bell','I thought it was dancing, so I gave it music. This made things worse.'],['spool','It sat on the wrong chair. I do not want to talk about it.'],['key','It crossed its legs harder.']] },
+  { id:'cook', r:5, word:'TOAST', pose:'refuse', name:'Hot food',
+    clues:['It pushed the cubes away and folded its arms.','It held a cube up to the sun and waited.','It drew a picture of bread. There were wavy lines above the bread.'],
+    learned:'Humans prefer food they have burned themselves. The best burned food is called TOAST.',
+    wrong:[['icecube','It put the cube on the cold cube. It shook its head at me.'],['pepper','Better, apparently. But it kept pointing at the bread drawing.'],['egg','It held the egg, looked for something, and gave the egg back.']] },
+  { id:'books', r:5, word:'STORY', pose:'scribble', name:'Flat stories',
+    clues:['It is drawing on my wall. Tiny lines, all in rows.','It read the label on the box. All of it. Twice.','It is telling the wall a long story with voices.'],
+    learned:'They stare at marked paper and feel things. Free entertainment!',
+    wrong:[['coin','It read the coin. That took four seconds.'],['comb','It ran a thumb along the comb and sighed.'],['dice','It read all six sides. It knows how the dice ends now.']] },
+  { id:'nature', r:6, tier:2, word:'GARDEN', pose:'gaze', name:'Green things',
+    clues:['It has been staring out of my window all morning.','It is petting the picture of a mountain.','It found one crumb of dirt and gave it a name.'],
+    learned:'They miss dirt. They want to put seeds in it and worry about them.',
+    wrong:[['cactus','They looked at each other for an hour. Good start. Not enough dirt.'],['magnet','It buried the magnet in nothing.'],['sponge','It watered the sponge. Nothing grew. It waited anyway.']] },
+  { id:'build', r:7, word:'BUILD', pose:'measure', name:'Making',
+    clues:['It is measuring the wall with its arms and nodding.','It stacked all its things into a tower and stood back, proud.','It took the chair apart and put it back together better.'],
+    learned:'Given sticks, a human makes a thing. Then a better thing. I am a little bit afraid.',
+    wrong:[['egg','It drew plans for the egg. The egg was not consulted.'],['flower','It took the flower apart and labelled the pieces.'],['coin','It used the coin as a very small table.']] },
+  { id:'music', r:8, tier:3, word:'SONG', pose:'drum', name:'Organised noise',
+    clues:['It is hitting its knees over and over. In a pattern.','It hums the same nine notes. Now I am humming them.','It tapped my finger. I tapped back. It tapped faster.'],
+    learned:'They make noise in a special order until your chest feels strange. That is the point.',
+    wrong:[['bell','ONE note. It played it for six hours.'],['spool','It drummed the spool until the spool gave up.'],['comb','It hummed through the comb! Close. So close.']] },
+  { id:'stars', r:9, word:'HOME', pose:'stars', name:'Looking up',
+    clues:['At night it stands very still with its head tipped back.','It is pointing at one star. The same one every night.','It waved at the sky. Nobody waved back.'],
+    learned:'The small blue one. That is where it is from. I turned the lens so it could see.',
+    wrong:[['coin','It thought the coin was the moon for a second. Then it was sadder.'],['flower','It put the flower on the sill, facing up.'],['key','I am not ready to talk about the key.']] },
+  { id:'friend', r:9, word:'FRIEND', pose:'lonely', name:'Another one',
+    clues:['It drew a face on the ball. It is asking the ball about its day.','It set two places at dinner.','It saved half a cube. It keeps looking at the empty half of the room.'],
+    learned:'I was never going to be enough. That is all right. Nobody is only enough for one person.',
+    wrong:[['egg','It asked the egg about its day too. The egg is not a talker.'],['magnet','It pulled. Nothing pulled back.'],['bell','It rang the bell and looked at the door.']] }
+];
+
+/* Level 1 is junk from around your house. Level 2 is the proper thing. */
+D.items = {
+  food1:{need:'food',n:'Bottle Cap of Cubes',t:'Bits of my lunch, in a lid',f:[1.1,1.1],at:[0,-1.5,-1.4],use:{x:0,z:.95,yaw:Math.PI,pose:'eat',d:6},supply:3},
+  food2:{need:'food',n:'Dinner Table',t:'Holds 8 meals',cost:80,f:[2,1.2],use:{x:0,z:1.0,yaw:Math.PI,pose:'eatTable',d:6},supply:8},
+  water1:{need:'water',n:'Thimble of Wet',t:'I use it for sewing',f:[.7,.7],at:[0,.1,-1.6],use:{x:0,z:.75,yaw:Math.PI,pose:'drink',d:4},supply:3},
+  water2:{need:'water',n:'Water Barrel',t:'Holds 8 drinks',cost:70,f:[1,1],use:{x:0,z:.9,yaw:Math.PI,pose:'drink',d:4},supply:8},
+  warm1:{need:'warm',n:'One Sock',t:'I lost the other one',f:[1.3,1.6],at:[0,1.5,-1.2],use:{x:0,z:.5,yaw:0,pose:'sockSit',d:9,on:1,y:.12}},
+  warm2:{need:'warm',n:'Tiny Fireplace',t:'Crackles. Do not lick',cost:120,f:[1.6,.8],use:{x:0,z:1.0,yaw:Math.PI,pose:'warmHands',d:8}},
+  sleep1:{need:'sleep',n:'Kitchen Sponge',t:'Mostly clean',f:[1.5,2.1],at:[1,-1.2,-1.0],use:{x:0,z:.75,yaw:0,pose:'sleep',d:20,on:1,y:.42}},
+  sleep2:{need:'sleep',n:'Real Bed',t:'With a pillow and everything',cost:110,f:[1.5,2.3],use:{x:0,z:.8,yaw:0,pose:'sleep',d:20,on:1,y:.68}},
+  fun1:{need:'fun',n:'Marble',t:'It rolls. That is all it does',f:[.6,.6],at:[1,1.0,.9],use:{x:0,z:-.55,yaw:0,pose:'kick',d:7}},
+  fun2:{need:'fun',n:'Slide',t:'Up, down, up, down',cost:140,f:[2.4,1.1],use:{x:0,z:.0,yaw:Math.PI/2,pose:'slide',d:9,on:1}},
+  sit1:{need:'sit',n:'Thread Spool',t:'Ran out of thread',f:[.9,.9],at:[2,1.2,-1.1],use:{x:0,z:.08,yaw:0,pose:'sit',d:8,on:1,y:.55}},
+  sit2:{need:'sit',n:'Armchair',t:'It has arms. Like you',cost:90,f:[1.4,1.2],use:{x:0,z:.18,yaw:0,pose:'sitArm',d:10,on:1,y:.5}},
+  clean1:{need:'clean',n:'Teacup',t:'Big cup. Small human',f:[1.6,1.4],at:[3,-1.3,-1.2],use:{x:0,z:0,yaw:0,pose:'bathe',d:9,on:1,y:.18}},
+  clean2:{need:'clean',n:'Bathtub with Feet',t:'Why does it have feet',cost:150,f:[1.3,2],use:{x:0,z:-.2,yaw:0,pose:'bathe',d:9,on:1,y:.22}},
+  loo1:{need:'loo',n:'Egg Cup',t:'Do not tell the eggs',f:[.9,.9],at:[3,1.4,-1.5],use:{x:0,z:.05,yaw:0,pose:'loo',d:6,on:1,y:.62}},
+  loo2:{need:'loo',n:'Porcelain Throne',t:'Comes with a privacy screen',cost:120,f:[1.4,1.3],use:{x:0,z:.12,yaw:0,pose:'loo',d:6,on:1,y:.52}},
+  cook1:{need:'cook',n:'Candle Stove',t:'A pan on a candle',f:[1,1],at:[4,-1.5,-1.4],use:{x:0,z:.9,yaw:Math.PI,pose:'cook',d:8}},
+  cook2:{need:'cook',n:'Toast Kitchen',t:'Toaster included. Stand back',cost:200,f:[2.2,.9],use:{x:0,z:.95,yaw:Math.PI,pose:'cook',d:8}},
+  books1:{need:'books',n:'Postage Stamps',t:'Shortest books I own',f:[1,.7],at:[2,-1.4,-1.6],use:{x:0,z:.8,yaw:0,pose:'read',d:9}},
+  books2:{need:'books',n:'Bookshelf',t:'Forty tiny stories',cost:130,f:[1.6,.7],use:{x:0,z:.9,yaw:0,pose:'read',d:9}},
+  nature1:{need:'nature',n:'Lid of Moss',t:'I was going to throw it out',f:[1.4,1.4],at:[5,.8,-1.1],use:{x:0,z:1.0,yaw:Math.PI,pose:'garden',d:9}},
+  nature2:{need:'nature',n:'Garden Bed',t:'Tomatoes! And worry',cost:180,f:[2.2,1.3],use:{x:0,z:1.05,yaw:Math.PI,pose:'garden',d:9}},
+  build1:{need:'build',n:'Matchsticks and Glue',t:'What could go wrong',f:[1.4,1],at:[6,-1.0,-1.2],use:{x:0,z:.85,yaw:Math.PI,pose:'hammer',d:9}},
+  build2:{need:'build',n:'Workbench',t:'It made its own plans',cost:220,f:[2,1],use:{x:0,z:.95,yaw:Math.PI,pose:'hammer',d:9}},
+  music1:{need:'music',n:'Rubber Band Box',t:'Twang',f:[1.2,.9],at:[7,-1.0,-1.2],use:{x:0,z:.8,yaw:Math.PI,pose:'pluck',d:9}},
+  music2:{need:'music',n:'Tiny Piano',t:'Eighty-eight organised noises',cost:260,f:[1.8,1],use:{x:0,z:.95,yaw:Math.PI,pose:'piano',d:10}},
+  stars1:{need:'stars',n:'Spyglass Lens',t:'Pointed at the small blue one',f:[1,1],at:[8,1.0,-1.2],use:{x:.0,z:.8,yaw:Math.PI,pose:'scope',d:9}},
+  stars2:{need:'stars',n:'Telescope',t:'You can almost see their house',cost:260,f:[1.2,1.2],use:{x:0,z:.85,yaw:Math.PI,pose:'scope',d:9}},
+  friend1:{need:'friend',n:'Another Human',t:'The shelter has one more crate',f:[1,1]},
+  /* cosy extras */
+  rug:{decor:1,n:'Fringed Rug',t:'For the feet',cost:35,f:[2,1.4],flat:1},
+  lamp:{decor:1,n:'Mushroom Lamp',t:'Glows at night',cost:45,f:[.7,.7]},
+  fern:{decor:1,n:'Potted Fern',t:'It waves back',cost:40,f:[.8,.8]},
+  easel:{decor:1,n:'Mountain Picture',t:'It likes to pet this',cost:50,f:[1.2,.6]},
+  gnome:{decor:1,n:'Garden Gnome',t:'Another tiny man? No',cost:55,f:[.6,.6]},
+  radio:{decor:1,n:'Earth Radio',t:'Causes dancing',cost:75,f:[.9,.6],use:{x:0,z:.95,yaw:0,pose:'dance',d:8}},
+  snail:{decor:1,n:'Pet Snail',t:'A pet for your pet',cost:120,f:[.8,.8],use:{x:0,z:.8,yaw:Math.PI,pose:'petSnail',d:7}},
+  tramp:{decor:1,n:'Jam Lid Trampoline',t:'Ceiling not included',cost:110,f:[1.5,1.5],use:{x:0,z:0,yaw:0,pose:'bounce',d:8,on:1,y:.35}},
+  /* things that are almost never the answer */
+  battery:{decoy:1,n:'Battery',t:'Maybe it ran out?'}, button:{decoy:1,n:'Coat Button',t:'Round. Has holes'}, comb:{decoy:1,n:'Comb',t:'For its fluff'},
+  pepper:{decoy:1,n:'Pepper Pot',t:'Adds zing'}, icecube:{decoy:1,n:'Ice Cube',t:'Refreshing'}, magnet:{decoy:1,n:'Magnet',t:'Science'},
+  bell:{decoy:1,n:'Little Bell',t:'Ding'}, key:{decoy:1,n:'Old Key',t:'To what? Unknown'}, cactus:{decoy:1,n:'Cactus',t:'Green and quiet'},
+  egg:{decoy:1,n:'Egg',t:'Handle with care'}, flower:{decoy:1,n:'Flower',t:'Smells nice'}, coin:{decoy:1,n:'Shiny Coin',t:'Worth one zib'},
+  dice:{decoy:1,n:'Dice',t:'Luck cube'}, sponge:{alias:'sleep1'}, spool:{alias:'sit1'}
+};
+
+D.rooms = [
+  {n:'The Box'},
+  {n:'Second Box',t:'Taped on. Now there is somewhere to lie down.',cost:40},
+  {n:'Shoebox',t:'Smells of shoe. Extra elbow room.',cost:70},
+  {n:'Splash Room',t:'A floor that does not mind getting wet.',cost:110},
+  {n:'Snack Kitchen',t:'So it can stop looking at MY lunch.',cost:150},
+  {n:'Garden Room',t:'Real dirt. On purpose.',cost:200},
+  {n:'Workshop',t:'It has been asking for "tools".',cost:240},
+  {n:'Music Room',t:'Far away from my bedroom.',cost:300},
+  {n:'Star Room',t:'The best view of the sky.',cost:350}
+];
+D.tiers = [
+  {n:'The Cardboard Box',max:3},
+  {n:'The Wooden Pen',max:5,cost:130,t:'Proper walls, proper floor, zero cardboard.'},
+  {n:'The Little House',max:7,cost:260,t:'Wallpaper! Skirting boards! It has opinions about both.'},
+  {n:'The Humanarium',max:9,cost:460,t:'The finest human habitat on this planet.'}
+];
+
+/* Things humans do for no reason. need/item = must own it. */
+D.quirks = [
+  {id:'wave',n:'Waving',p:'wave',note:'It waved at me. I waved. It waved again. How does this END?'},
+  {id:'wallstare',n:'Staring at nothing',p:'gaze',note:'Looking at the wall. The wall has not done anything.'},
+  {id:'pushup',n:'Pushing the floor',p:'pushup',note:'It is trying to push the planet down. The planet is winning.'},
+  {id:'yoga',n:'Slow falling',p:'yoga',note:'It bent into a shape and breathed at me.'},
+  {id:'dance',n:'Dancing',p:'dance',note:'It thinks I am not looking. I am ALWAYS looking.'},
+  {id:'sneeze',n:'Exploding face',p:'sneeze',note:'A tiny explosion. It seemed pleased afterwards.'},
+  {id:'handstand',n:'Upside down',p:'handstand',note:'It is the wrong way up. I turned my head to help.'},
+  {id:'starfish',n:'Floor starfish',p:'starfish',note:'Lying on the floor right next to a perfectly good bed.',need:'sleep'},
+  {id:'argue',n:'Arguing with nobody',p:'argue',note:'It is winning an argument with someone from years ago.'},
+  {id:'sweep',n:'Sweeping',p:'sweep',note:'It cleaned, then looked at my desk, then at me.',need:'sit'},
+  {id:'mirror',n:'Making faces',p:'faces',note:'Practising its faces. It has more than four!',need:'clean'},
+  {id:'toastdance',n:'The toast wait',p:'toast',note:'It stands over the heat and whispers "come on".',need:'cook'},
+  {id:'conduct',n:'Waving at music',p:'conduct',note:'It controls the air. The air makes no sound.',need:'music'},
+  {id:'flex',n:'Showing its arms',p:'flex',note:'It showed me its arms. I also have arms. We are friends now.'},
+  {id:'tiptoe',n:'Sneaking',p:'sneak',note:'It is sneaking. In a see-through home. In front of me.',need:'fun'},
+  {id:'plan',n:'Scheming',p:'scheme',note:'It rubbed its hands together and looked at the lid.',need:'books'},
+  {id:'heart',n:'Hand shape',p:'heart',note:'It made a shape with both hands and pointed it at me. I will find out what it means.',trust:60}
+];
+/* notes for first time it uses a thing by itself */
+D.useNotes = {
+  food:'It eats the orange cubes first. Always the orange ones.', water:'It said "ahhh" after drinking. To nobody.', warm:'Only the head sticks out. Excellent design.',
+  sleep:'It makes a tiny engine noise when it is off.', fun:'Same game, forty times. It is delighted every time.', sit:'It said "oof" going down AND coming up.',
+  clean:'It sings in there. The songs have only one word.', loo:'I looked away. I am a professional.', cook:'It set off a small alarm and called it "done".',
+  books:'It laughed at the paper. The paper is flat.', nature:'It told a tomato it was doing a great job.', build:'It built a chair for me. It is the size of my fingernail. I love it.',
+  music:'My chest feels strange. Make it play the song again.', stars:'It found the small blue one and went very quiet.', radio:'The box made noise and its legs could not help it.',
+  snail:'It named the snail after me.', tramp:'Up. Down. Up. Joy is very simple.'
+};
+D.words = {ME:0,YOU:2,WANT:1,THIS:3,GOOD:4,WHAT:5,BIG:6,HAND:7,NO:2,IS:8,MY:9,THE:6};
+D.babble = ['blib','snorf','wubba','fleem','tok','grubble','nim','posh','quonk','dreeb','lum','zatch','merp','hoob','vint','skree'];

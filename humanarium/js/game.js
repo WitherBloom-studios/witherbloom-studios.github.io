@@ -1,0 +1,444 @@
+/* HUMANARIUM: watch, wonder, learn, build */
+'use strict';
+const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; };
+const esc = s => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+const need = id => D.needs.find(n => n.id === id), KEY = 'humanarium-save-1', DAY = 300;
+const icon = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+let S = null, agents = [], slots = {}, G0 = { mode: 'title', focus: null, watch: null, modal: 0 }, clock = 0, saveT = 0;
+const fresh = () => ({ v: 1, def: 'juniper', name: '', friend: null, coins: 10, trust: 6, solved: [], quirks: [], uses: [], mystery: null, wait: 5, rooms: 1, tier: 0, items: {}, decor: {}, meters: {}, t: .06, day: 1, stash: 0, ev: 110, ended: false, tips: {}, snd: true });
+const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }, set() { if (!S || !S.name) return; S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }, clear() { try { localStorage.removeItem(KEY); } catch (e) { } } };
+const has = id => S.solved.includes(id), lvl = id => (S.items[id] ? S.items[id].lv : 0), itemId = id => id + lvl(id);
+
+/* ================= floor plan ================= */
+const N = 30, blocked = new Uint8Array(N * N), gi = (x, z) => [clamp(Math.floor((x + 7.5) * 2), 0, N - 1), clamp(Math.floor((z + 2.5) * 2), 0, N - 1)], gp = (i, j) => [i / 2 - 7.25, j / 2 - 2.25];
+function rebuildGrid() {
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const [x, z] = gp(i, j), r = roomAt(x, z); blocked[j * N + i] = r < 0 || r >= S.rooms ? 1 : 0; }
+  Object.values(slots).forEach(s => { if (s.def.flat) return; const w = s.def.f[0] / 2 + .08, d = s.def.f[1] / 2 + .08; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const [x, z] = gp(i, j); if (abs(x - s.x) < w && abs(z - s.z) < d) blocked[j * N + i] = 2; } });
+}
+const doorOK = (i, j, a, b) => { // may we step between these two cells?
+  if (Math.floor(i / 10) !== Math.floor(a / 10)) { const m = j % 10; if (m < 3 || m > 6 || j !== b) return false; }
+  if (Math.floor(j / 10) !== Math.floor(b / 10)) { const m = i % 10; if (m < 3 || m > 6 || i !== a) return false; } return true;
+};
+function pathTo(x0, z0, x1, z1) {
+  let [si, sj] = gi(x0, z0); const prev = new Int32Array(N * N).fill(-2), q = [];
+  if (blocked[sj * N + si]) { let b = 1e9, bi = si, bj = sj; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) if (!blocked[j * N + i]) { const d = (i - si) ** 2 + (j - sj) ** 2; if (d < b) { b = d; bi = i; bj = j; } } si = bi; sj = bj; }
+  prev[sj * N + si] = -1; q.push(sj * N + si); let best = q[0], bd = 1e9;
+  for (let h = 0; h < q.length; h++) {
+    const c = q[h], i = c % N, j = (c / N) | 0, [x, z] = gp(i, j), d = (x - x1) ** 2 + (z - z1) ** 2; if (d < bd - .001) { bd = d; best = c; }
+    for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const ni = i + a, nj = j + b; if (ni < 0 || nj < 0 || ni >= N || nj >= N) continue; const k = nj * N + ni; if (prev[k] !== -2 || blocked[k] || !doorOK(i, j, ni, nj)) continue; if (a && b && (blocked[j * N + ni] || blocked[nj * N + i])) continue; prev[k] = c; q.push(k); }
+  }
+  const p = []; for (let c = best; c >= 0; c = prev[c]) p.push(gp(c % N, (c / N) | 0)); return p.reverse();
+}
+function fits(def, x, z, skip) {
+  const w = def.f[0] / 2, d = def.f[1] / 2, r = roomAt(x, z); if (r < 0 || r >= S.rooms) return false; const c = rc(r), dx = x - c.x, dz = z - c.z;
+  if (abs(dx) + w > 2.42 || abs(dz) + d > 2.42) return false;
+  if (!def.flat) { // keep doorways clear
+    const col = CELL[r][0], row = CELL[r][1];
+    if (col > 0 && dx - w < -1.7 && abs(dz) - d < .8) return false; if (col < 2 && dx + w > 1.7 && abs(dz) - d < .8) return false;
+    if (row > 0 && dz - d < -1.7 && abs(dx) - w < .8) return false; if (row < 2 && dz + d > 1.7 && abs(dx) - w < .8) return false;
+  }
+  for (const k in slots) { if (k === skip) continue; const s = slots[k]; if (!!s.def.flat !== !!def.flat) continue; if (abs(s.x - x) < s.def.f[0] / 2 + w + .1 && abs(s.z - z) < s.def.f[1] / 2 + d + (def.flat ? .1 : .3)) return false; }
+  return true;
+}
+function findSpot(def, x, z, skip) { let b = null, bd = 1e9; for (let i = 0; i < 60; i++) for (let j = 0; j < 60; j++) { const a = -7.375 + i * .25, c = -2.375 + j * .25, d = (a - x) ** 2 + (c - z) ** 2; if (d < bd && fits(def, a, c, skip)) { bd = d; b = [a, c]; } } return b; }
+
+/* ================= things in the habitat ================= */
+function spawn(key, id, x, z) {
+  if (slots[key]) removeSlot(key);
+  const g = G[id](), s = { key, id, def: D.items[id], g, x, z }; g.position.set(x, 0, z); g.traverse(o => o.userData.slot = key); W.scene.add(g); slots[key] = s;
+  if (g.userData.glow || g.userData.flick) { const h = new T.Sprite(new T.SpriteMaterial({ map: ptex('glow'), transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 })); h.scale.setScalar(3.6); h.position.set(0, .9, .3); h.raycast = () => { }; g.add(h); W.halos.push(h); s.halo = h; }
+  drawFill(s); return s;
+}
+function removeSlot(k) { const s = slots[k]; if (!s) return; W.scene.remove(s.g); if (s.halo) W.halos = W.halos.filter(h => h !== s.halo); delete slots[k]; }
+function drawFill(s) {
+  const it = S.items[s.key], f = s.g.userData.fill, L = s.g.userData.lump; if (L) L.visible = S.stash > 0;
+  if (!f || !it) return; const u = it.supply / s.def.supply; if (f.isGroup) f.children.forEach((c, i) => c.visible = i < Math.ceil(f.children.length * u)); else { f.visible = it.supply > 0; }
+}
+function placeNeed(id, lv) {
+  const iid = id + lv, def = D.items[iid], old = S.items[id]; let x, z;
+  if (old) { x = old.x; z = old.z; removeSlot(id); } else { const r = rc(Math.min(def.at[0], S.rooms - 1)); x = r.x + def.at[1]; z = r.z + def.at[2]; }
+  const p = findSpot(def, x, z, id) || [x, z]; S.items[id] = { lv, x: p[0], z: p[1], supply: def.supply || 0 }; const s = spawn(id, iid, p[0], p[1]); rebuildGrid(); return s;
+}
+function placeDecor(id) { const def = D.items[id], a = agents[0].h.pos, p = findSpot(def, a.x + 1, a.z, id); if (!p) return false; S.decor[id] = { x: p[0], z: p[1] }; spawn(id, id, p[0], p[1]); rebuildGrid(); return true; }
+
+/* ================= the pet's mind ================= */
+const known = w => { if (D.words[w] !== undefined) return S.solved.length >= D.words[w] * 1.3 + 1; const n = D.needs.find(n => n.word === w); return n ? has(n.id) : S.solved.length > 12; };
+const gib = w => { let h = 7; for (const c of w) h = (h * 31 + c.charCodeAt(0)) % 9973; return D.babble[h % 16]; };
+const speak = words => words.map(w => known(w) ? `<b>${w}</b>` : gib(w)).join(' ');
+class Agent {
+  constructor(def, name, main) { this.h = new Human(def); this.def = def; this.name = name; this.main = main; W.scene.add(this.h.root); this.task = null; this.mode = 'free'; this.rest = 1; this.bub = el('div', 'bub'); this.bubT = 0; this.badge = el('div', 'badge', icon('eye')); $('#world').append(this.bub, this.badge); this.vel = 0; this.vy = 0; }
+  say(words, d = 3.2) { this.bub.innerHTML = Array.isArray(words) ? speak(words) : words; this.bubT = d; Snd.chat(Math.min(6, 2 + (words.length || 2)), this.def.id === 'otis' ? .75 : this.def.id === 'mabel' ? .9 : 1.1); }
+  go(x, z, o) { this.endTask(); this.task = Object.assign({ path: pathTo(this.h.pos.x, this.h.pos.z, x, z), dur: 5, pose: 'idle', t: 0, started: false }, o); }
+  endTask() { const t = this.task; this.task = null; this.h.expr = null; if (t && t.started && t.back) { this.h.pos.x = t.back[0]; this.h.pos.z = t.back[1]; } if (t) this.h.pos.y = 0; }
+  use(key, o = {}) {
+    const s = slots[key], u = s && s.def.use; if (!u) return false; const x = s.x + u.x, z = s.z + u.z;
+    this.go(u.on ? s.x : x, u.on ? s.z + s.def.f[1] / 2 + .3 : z, Object.assign({ pose: u.pose, dur: u.d, yaw: u.yaw, kind: 'use', id: key, on: u.on ? [x, z, u.y || 0] : null, slot: key }, o)); return true;
+  }
+  randomSpot() { const r = rc(Math.floor(Math.random() * S.rooms)); return [r.x + rnd(-1.7, 1.7), r.z + rnd(-1.2, 1.9)]; }
+  choose() {
+    const m = S.meters, night = W.night > .6;
+    if (!this.main) return this.chooseFriend();
+    if (G0.guest) return;
+    if (night) { if (has('sleep')) return this.use('sleep', { dur: 999 }); if (Math.random() < .8) { const [x, z] = this.randomSpot(); return this.go(x, z, { pose: 'floorSleep', dur: 999, kind: 'idle', yaw: 0 }); } }
+    // needs it already has a thing for
+    const list = D.needs.filter(n => n.meter && has(n.id) && n.id !== 'fun').map(n => [m[n.id], n]).filter(a => a[0] < (a[1].id === 'sleep' || a[1].id === 'clean' ? 22 : 45)).sort((a, b) => a[0] - b[0]);
+    if (list.length && Math.random() < .9) {
+      const n = list[0][1], it = S.items[n.id], s = slots[n.id];
+      if (s && s.def.supply && it.supply <= 0) {
+        if (n.id === 'food' && has('cook') && Math.random() < .8) return this.use('cook', { fill: 1 });
+        return this.go(s.x + rnd(-.3, .3), s.z + 1.0, { pose: n.pose, dur: 7, kind: 'beg', id: n.id, yaw: 0, words: ['YOU', 'WANT', n.word].slice(Math.random() < .5 ? 0 : 1) });
+      }
+      return this.use(n.id);
+    }
+    const my = S.mystery; if (my && Math.random() < .68) { const n = need(my.id), [x, z] = this.randomSpot(); return this.go(x, z, { pose: n.pose, dur: 11, kind: 'mystery', id: my.id, yaw: rnd(-.5, .5), words: ['ME', 'WANT', n.word] }); }
+    const r = Math.random();
+    if (r < .42) { const own = Object.keys(slots).filter(k => slots[k].def.use && !['food', 'water', 'sleep', 'loo'].includes(k)); const unseen = own.filter(k => !S.uses.includes(k)); if (own.length) return this.use(m.fun < 55 && has('fun') ? pick(['fun', slots.tramp ? 'tramp' : 'fun', slots.radio ? 'radio' : 'fun']) : pick(unseen.length ? unseen : own)); }
+    if (r < .8) { const ok = D.quirks.filter(q => (!q.need || has(q.need)) && (!q.trust || S.trust >= q.trust)), un = ok.filter(q => !S.quirks.includes(q.id)), q = pick(un.length && Math.random() < .7 ? un : ok), [x, z] = this.randomSpot(); return this.go(x, z, { pose: q.p, dur: 9, kind: 'quirk', id: q.id, yaw: rnd(-.6, .6), words: Math.random() < .4 ? [pick(['THIS', 'MY', 'THE', 'WHAT']), pick(['BIG', 'GOOD', 'HAND', 'IS'])] : null }); }
+    const [x, z] = this.randomSpot(); this.go(x, z, { pose: 'idle', dur: rnd(2, 4), kind: 'idle', yaw: rnd(-1, 1) });
+  }
+  chooseFriend() {
+    if (W.night > .6) { const b = agents[0].h.pos; return this.go(b.x + 1.6, b.z + 1.2, { pose: 'floorSleep', dur: 999, kind: 'idle', yaw: .4 }); }
+    const a = agents[0]; const r = Math.random();
+    if (r < .4 && a.mode === 'free') return this.go(a.h.pos.x + .8, a.h.pos.z + .3, { pose: pick(['chat', 'dance', 'chat', 'wave']), dur: 7, kind: 'idle', faceOther: 1, words: [pick(['GOOD', 'THIS', 'MY']), pick(['TOAST', 'FRIEND', 'HAND', 'SONG'])] });
+    const own = Object.keys(slots).filter(k => slots[k].def.use && !['food', 'water', 'sleep', 'loo'].includes(k) && !(a.task && a.task.slot === k)); if (r < .75 && own.length) return this.use(pick(own)); const q = pick(D.quirks), [x, z] = this.randomSpot(); this.go(x, z, { pose: q.p, dur: 7, kind: 'idle', yaw: rnd(-.6, .6) });
+  }
+  isNew() { const t = this.task; if (!this.main || !t || !t.started || t.seen) return false; if (t.kind === 'mystery') return S.mystery && S.mystery.clues < 3; if (t.kind === 'quirk') return !S.quirks.includes(t.id); if (t.kind === 'use') return !S.uses.includes(t.id); return t.kind === 'gift'; }
+  update(dt) {
+    const h = this.h, p = h.pos; let sp = 0;
+    if (this.mode === 'free' && this.task) {
+      const t = this.task;
+      if (t.path.length) {
+        const [x, z] = t.path[0], dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz), v = (t.pose === 'run' ? 3 : 1.55) * dt; h.set(t.pose === 'sneak' ? 'sneak' : 'walk');
+        if (d <= v) { p.x = x; p.z = z; t.path.shift(); } else { p.x += dx / d * v; p.z += dz / d * v; } this.turn(Math.atan2(dx, dz), dt, 12); p.y = lerp(p.y, 0, .3);
+      } else {
+        if (!t.started) { t.started = true; t.back = [p.x, p.z]; t.hop = t.on ? 0 : 1; if (t.slot && !slots[t.slot]) { this.endTask(); return; } if (t.words) this.say(t.words); if (t.start) t.start(); }
+        if (t.hop < 1) { t.hop = Math.min(1, t.hop + dt * 2.6); const u = t.hop; p.x = lerp(t.back[0], t.on[0], u); p.z = lerp(t.back[1], t.on[1], u); p.y = t.on[2] * u + sin(u * PI) * .5; if (u >= 1) { h.set(t.pose); if (t.pose === 'bathe') Snd.splash(); } else h.set('climb'); }
+        else h.set(t.pose);
+        let yaw = t.yaw; if (t.faceOther) { const o = agents[0].h.pos; yaw = Math.atan2(o.x - p.x, o.z - p.z); } if (yaw !== undefined) this.turn(yaw, dt, 9);
+        const watching = G0.watch && G0.watch.a === this; if (!watching || t.t < t.dur - .5) t.t += dt; this.effects(t, dt);
+        if (t.t >= t.dur) { const done = t; if (this.main) finishTask(this, done); this.endTask(); this.rest = rnd(.5, 1.6); if (done.end) done.end(); }
+      }
+    } else if (this.mode === 'free') { h.set('idle'); this.rest -= dt; p.y = lerp(p.y, 0, .3); if (this.rest <= 0 && !this.hold) this.choose(); }
+    else if (this.mode === 'fall') { this.vy -= 14 * dt; p.y += this.vy * dt; h.set('scared'); if (p.y <= 0) { p.y = 0; this.mode = 'free'; this.rest = .8; if (this.drop > 1.3) { trust(-1); AL.feel('worry'); this.say(['NO', 'BIG', 'HAND']); } } }
+    else if (this.mode === 'esc') escTick(this, dt);
+    h.root.rotation.y = h.yaw; h.update(dt);
+  }
+  turn(y, dt, k) { let d = (y - this.h.yaw) % (PI * 2); if (d > PI) d -= PI * 2; if (d < -PI) d += PI * 2; this.h.yaw += d * (1 - Math.exp(-dt * k)); }
+  effects(t, dt) {
+    this.fxT = (this.fxT || 0) - dt; if (this.fxT > 0) return; const p = V3(this.h.pos.x, this.h.pos.y + 1.7, this.h.pos.z), P = t.pose; this.fxT = .9;
+    if (P === 'sleep' || P === 'floorSleep') { p.y -= .8; W.puff('z', p, { s: .26, l: 2, w: .5 }); this.fxT = 1.1; } else if (P === 'itch') W.puff('stink', p.add(V3(rnd(-.4, .4), -.4, .2)), { s: .34 });
+    else if (['piano', 'pluck', 'dance', 'conduct', 'bathe'].includes(P)) { W.puff('note', p.add(V3(rnd(-.4, .4), 0, 0)), { s: .26, w: .7 }); if (P === 'piano' || P === 'pluck') Snd.tone(pick([523, 587, 659, 784, 880]), .4, { type: P === 'pluck' ? 'sawtooth' : 'triangle', v: P === 'pluck' ? .03 : .07 }); this.fxT = .45; }
+    else if (P === 'cook' || P === 'toast' || P === 'shiver') W.puff('steam', p.add(V3(rnd(-.2, .2), P === 'shiver' ? -.3 : -.4, .4)), { s: .2 }); else if (P === 'hammer') { Snd.tone(900, .03, { type: 'square', v: .02 }); this.fxT = .7; }
+    if (P === 'cook') { const s = slots.cook; if (s && s.g.userData.toast) s.g.userData.pop = 1; }
+  }
+  dispose() { W.scene.remove(this.h.root); this.bub.remove(); this.badge.remove(); }
+}
+function finishTask(a, t) {
+  const m = S.meters; if (t.kind === 'use') {
+    const n = need(t.id), it = S.items[t.id]; if (it && D.items[itemId(t.id)].supply) { if (it.supply > 0) { it.supply--; m[t.id] = Math.min(100, m[t.id] + 65); } drawFill(slots[t.id]); } else if (n && n.meter) m[t.id] = Math.min(100, m[t.id] + (t.id === 'fun' ? 45 : 100)); if (['radio', 'tramp', 'snail', 'music', 'books', 'build', 'nature'].includes(t.id) && m.fun !== undefined) m.fun = Math.min(100, m.fun + 35);
+    if (t.fill && S.items.food) { const f = S.items.food; f.supply = lvl('cook') > 1 ? D.items[itemId('food')].supply : Math.min(D.items[itemId('food')].supply, f.supply + 3); drawFill(slots.food); if (!S.tips.selfcook) { S.tips.selfcook = 1; think('It cooked its OWN dinner and carried it to the bowl. I am so proud I could float.'); } }
+  }
+}
+
+/* ================= trust, coins, thoughts ================= */
+const TR = ['Terrified', 'Suspicious', 'Wary', 'Curious', 'Tolerates you', 'Likes you', 'Fond of you', 'Adores you', 'Best friends'];
+function trust(n) { const d = S.def && D.humans.find(h => h.id === S.def); if (n > 0) n *= (d && d.trust) || 1; const o = Math.floor(S.trust / 12.01); S.trust = clamp(S.trust + n, 0, 100); const w = Math.floor(S.trust / 12.01); if (w > o && G0.mode === 'play') { think(`${S.name} trusts me more now: <b>${TR[w]}</b>.`); const p = agents[0].h.pos; for (let i = 0; i < 6; i++) W.puff('heart', V3(p.x + rnd(-.5, .5), p.y + rnd(1.3, 1.9), p.z), { s: .3 }); } hud(); }
+function coins(n, at) { S.coins += n; if (n > 0) { Snd.coin(); const e = el('div', 'plus', `+${n}`); const q = at ? project(at) : [innerWidth / 2, innerHeight / 2]; e.style.left = q[0] + 'px'; e.style.top = q[1] + 'px'; $('#world').append(e); setTimeout(() => e.remove(), 1200); } hud(); }
+const bonus = () => 1 + .07 * (Object.values(S.items).filter(i => i.lv > 1).length + Object.keys(S.decor).length);
+let thinkQ = [], thinkT = 0;
+function think(h, now) { if (now) { thinkQ = [h]; thinkT = 0; } else if (thinkQ.length < 3) thinkQ.push(h); }
+function tickThink(dt) { thinkT -= dt; const e = $('#think'); if (thinkT <= 0) { if (thinkQ.length) { const h = thinkQ.shift(); e.innerHTML = h; e.classList.add('on'); thinkT = 2.6 + h.length * .045; } else e.classList.remove('on'); } }
+
+/* ================= HUD ================= */
+const METIC = { food: 'bowl', water: 'drop', sleep: 'moon', fun: 'ball', clean: 'bubble', loo: 'roll' };
+function hud() {
+  if (!S) return; $('#coins').textContent = S.coins; $('#trustfill').style.width = S.trust + '%'; $('#trustname').textContent = TR[Math.floor(S.trust / 12.01)]; $('#pname').textContent = S.name;
+  const M = $('#meters'); D.needs.filter(n => n.meter && has(n.id)).forEach(n => { let e = M.querySelector(`[data-m=${n.id}]`); if (!e) { e = el('div', 'meter', `${icon(METIC[n.id])}<i><b></b></i>`); e.dataset.m = n.id; e.setAttribute('role', 'img'); M.append(e); } const v = S.meters[n.id]; e.querySelector('b').style.width = v + '%'; e.classList.toggle('low', v < 30); e.setAttribute('aria-label', `${n.meter} ${Math.round(v)}%`); });
+  goal();
+}
+let goalNow = '';
+function nextRoomReady() { return !G0.up && D.needs.filter(n => n.r <= S.rooms && (n.tier || 0) <= S.tier).every(n => has(n.id)); }
+function goal() {
+  let g; const my = S.mystery, nm = `<b>${esc(S.name)}</b>`;
+  if (G0.mini) return; if (my) g = my.clues === 0 ? `${nm} is acting strange. Press ${icon('eye')} to watch.` : my.clues < 3 ? `${icon('gift')} Give it something, or find clue ${my.clues + 1}.` : `${icon('gift')} Three clues. Time to give ${nm} something!`;
+  else if (S.rooms < D.tiers[S.tier].max) { const r = D.rooms[S.rooms]; g = nextRoomReady() ? (S.coins >= r.cost ? `${icon('home')} You can add the <b>${r.n}</b>!` : `Next: <b>${r.n}</b>. Watch for zibs (${S.coins}/${r.cost}).`) : `Keep watching ${nm}.`; }
+  else if (S.tier < 3) { const r = D.tiers[S.tier + 1]; g = nextRoomReady() ? (S.coins >= r.cost ? `${icon('home')} Upgrade to <b>${r.n}</b>!` : `Next: <b>${r.n}</b> (${S.coins}/${r.cost} zibs).`) : `Keep watching ${nm}.`; }
+  else g = S.ended ? `Home sweet Humanarium. ${S.quirks.length}/${D.quirks.length} odd habits seen.` : nextRoomReady() ? `${nm} is writing something...` : `Keep watching ${nm}.`;
+  if (g !== goalNow) { goalNow = g; $('#goal').innerHTML = g; }
+  $('#b-give').classList.toggle('hot', !!(my && my.clues > 0)); const can = nextRoomReady() && ((S.rooms < D.tiers[S.tier].max && S.coins >= D.rooms[S.rooms].cost) || (S.rooms >= D.tiers[S.tier].max && S.tier < 3 && S.coins >= D.tiers[S.tier + 1].cost)); $('#b-home').classList.toggle('hot', can);
+}
+
+/* ================= menus ================= */
+function sheet(title, build, cls = '') { const d = $('#sheet'); d.className = 'on ' + cls; $('#sheet h2').innerHTML = title; const b = $('#sheetbody'); b.innerHTML = ''; build(b); b.scrollTop = 0; G0.modal = 1; $('#shade').classList.add('on'); Snd.tap(); $('#sheetx').focus({ preventScroll: true }); }
+function closeSheet() { $('#sheet').className = ''; if (!$('#card').classList.contains('on')) { $('#shade').classList.remove('on'); G0.modal = 0; } }
+function card(html, btns, cls = '') { const c = $('#card'); c.className = 'on ' + cls; c.innerHTML = html; const r = el('div', 'btns'); (btns || [['OK']]).forEach(([t, f, k]) => { const b = el('button', 'btn ' + (k || ''), t); b.onclick = () => { Snd.tap(); c.className = ''; $('#shade').classList.remove('on'); G0.modal = 0; closeSheet(); if (f) f(); }; r.append(b); }); c.append(r); $('#shade').classList.add('on'); G0.modal = 2; r.lastChild.focus({ preventScroll: true }); }
+const pic = id => `<img class="pic" alt="" src="${Thumb.get(id)}">`;
+function row(b, id, n, t, right, fn, off) { const e = el('button', 'row' + (off ? ' off' : ''), `${id ? pic(id) : ''}<span><b>${n}</b><small>${t}</small></span><em>${right}</em>`); e.disabled = !!off; e.onclick = fn; b.append(e); return e; }
+const price = n => `${icon('coin')}${n}`;
+function openGuide() {
+  sheet(`Human Field Guide`, b => {
+    b.append(el('p', 'lead', `Things I have learned by staring at ${esc(S.name)}.`)); b.append(el('h3', '', `What humans need <i>${S.solved.length}/${D.needs.length}</i>`));
+    D.needs.forEach(n => { const k = has(n.id), my = S.mystery && S.mystery.id === n.id; if (!k && !my) return; const e = el('div', 'note' + (k ? '' : ' open'), k ? `${pic(n.id === 'friend' ? 'friend1' : itemId(n.id))}<span><b>${n.name}</b><small>${n.learned}</small></span>` : `<div class="q">?</div><span><b>Mystery</b>${n.clues.slice(0, S.mystery.clues).map(c => `<small>${c}</small>`).join('') || '<small>It is acting strange. Watch it.</small>'}</span>`); b.append(e); });
+    const left = D.needs.length - S.solved.length - (S.mystery ? 1 : 0); if (left > 0) b.append(el('p', 'dim', `${left} more ${left > 1 ? 'pages are' : 'page is'} still blank.`));
+    b.append(el('h3', '', `Odd habits <i>${S.quirks.length}/${D.quirks.length}</i>`)); const g = el('div', 'habits'); D.quirks.forEach(q => { const k = S.quirks.includes(q.id); g.append(el('div', 'habit' + (k ? '' : ' no'), k ? `<b>${q.n}</b><small>${q.note}</small>` : '<b>Not seen yet</b>')); }); b.append(g);
+    b.append(el('h3', '', 'Human words I know')); const ws = [...Object.keys(D.words), ...D.needs.map(n => n.word)]; b.append(el('p', 'words', ws.map(w => known(w) ? `<b>${w}</b>` : `<s>${gib(w)}</s>`).join(' ')));
+  });
+}
+function openGive() {
+  const my = S.mystery; if (!my) return think(`${esc(S.name)} is not missing anything I know about. I should keep watching.`, 1); if (!my.clues) return think('I do not even know what is wrong yet. I should watch it first.', 1); if (agents[0].mode !== 'free' || W.night > .6) return think('It is not a good moment. Shh.', 1);
+  const n = need(my.id); sheet('What does it want?', b => {
+    const c = el('div', 'clues'); n.clues.slice(0, my.clues).forEach(t => c.append(el('p', '', t))); b.append(c, el('p', 'lead', 'I could give it...')); const g = el('div', 'grid');
+    const ids = [n.id + 1, ...n.wrong.map(w => w[0])].map((id, i) => [((i + 1) * 7919 + n.id.charCodeAt(0) * 31 + n.id.charCodeAt(1) * 17) % 101, id]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
+    ids.forEach(id => { const it0 = D.items[id], it = it0.alias ? D.items[it0.alias] : it0, tried = my.tried.includes(id), e = el('button', 'tile' + (tried ? ' off' : ''), `${pic(id)}<b>${it.n}</b><small>${tried ? 'Nope. Tried it.' : it.t}</small>`); e.disabled = tried; e.onclick = () => { closeSheet(); give(id); }; g.append(e); }); b.append(g);
+  });
+}
+function openShop() {
+  sheet(`Human Supplies <span class="purse">${price(S.coins)}</span>`, b => {
+    b.append(el('p', 'lead', 'Nicer things earn more zibs each time you watch.')); const up = D.needs.filter(n => D.items[n.id + 2] && has(n.id)); b.append(el('h3', '', 'Proper versions'));
+    if (!up.length) b.append(el('p', 'dim', 'Find out what your human needs first.'));
+    up.forEach(n => { const id = n.id + 2, it = D.items[id], got = lvl(n.id) > 1; row(b, id, it.n, it.t, got ? 'Owned' : price(it.cost), () => buy(it.cost, () => { closeSheet(); handPlace(id, () => { placeNeed(n.id, 2); }, S.items[n.id]); think(`I replaced the ${D.items[n.id + 1].n.toLowerCase()} with a real ${it.n.toLowerCase()}.`); }), got || S.coins < it.cost); });
+    b.append(el('h3', '', 'Cosy extras')); Object.keys(D.items).filter(k => D.items[k].decor).forEach(id => { const it = D.items[id], got = !!S.decor[id]; row(b, id, it.n, it.t, got ? 'Owned' : price(it.cost), () => { if (!findSpot(it, 0, 0)) { closeSheet(); return think('No space left. It needs a bigger home first.', 1); } buy(it.cost, () => { closeSheet(); placeDecor(id); Snd.place(); W.confetti(V3(slots[id].x, 1, slots[id].z), 12); }); }, got || S.coins < it.cost); });
+  });
+}
+const buy = (c, f) => { if (S.coins < c) return; S.coins -= c; hud(); f(); store.set(); };
+function openHome() {
+  sheet('The Habitat', b => {
+    const T0 = D.tiers[S.tier], ready = nextRoomReady(); b.append(el('div', 'plan', planSVG())); b.append(el('p', 'lead', `<b>${T0.n}</b>. Rooms: ${S.rooms} of ${T0.max}.`));
+    const why = !ready ? el('p', 'dim', 'First, work out everything your human is trying to tell you.') : null;
+    if (S.rooms < T0.max) { const r = D.rooms[S.rooms]; b.append(el('h3', '', 'Make it bigger')); row(b, null, r.n, r.t, price(r.cost), () => buy(r.cost, () => { closeSheet(); addRoom(); }), !ready || S.coins < r.cost); if (why) b.append(why); const left = T0.max - S.rooms - 1; if (S.tier < 3) b.append(el('p', 'dim', left ? `${left + 1} more rooms until you can upgrade to ${D.tiers[S.tier + 1].n}.` : `After this one you can upgrade to ${D.tiers[S.tier + 1].n}.`)); }
+    else if (S.tier < 3) { const r = D.tiers[S.tier + 1]; b.append(el('h3', '', 'A whole new enclosure')); row(b, null, r.n, r.t, price(r.cost), () => buy(r.cost, () => { closeSheet(); upgradeTier(); }), !ready || S.coins < r.cost); if (why) b.append(why); }
+    else b.append(el('p', 'dim', 'Nine rooms. It has more space than I do.'));
+    b.append(el('h3', '', 'Moving things')); b.append(el('p', 'dim', 'Press and hold any object to pick it up, then drag it somewhere new.'));
+  });
+}
+function planSVG() { let s = ''; CELL.forEach((c, i) => { const own = i < S.rooms, nx = i === S.rooms, x = c[0] * 62 + 6, y = c[1] * 42 + 6; s += `<rect x="${x}" y="${y}" width="56" height="36" rx="5" class="${own ? 'own' : nx ? 'nx' : 'no'}"/>` + (own || nx ? `<text x="${x + 28}" y="${y + 22}">${D.rooms[i].n.replace(/ (Room|Kitchen)$/, '').replace('Second Box', 'Box 2')}</text>` : ''); }); return `<svg viewBox="0 0 192 134" role="img" aria-label="Floor plan">${s}</svg>`; }
+function openMenu() { card(`<h2>Paused</h2><p>Your game saves by itself.</p>`, [[S.snd ? 'Sound: on' : 'Sound: off', () => { S.snd = !S.snd; Snd.mute(!S.snd); openMenu(); }], ['How to play', help], ['Start over', () => card('<h2>Send this human back?</h2><p>This erases your save. It cannot be undone.</p>', [['Erase it', () => { store.clear(); S = null; location.reload(); }, 'warn'], ['Keep playing', null, 'go']]), 'ghost'], ['Keep playing', null, 'go']]); }
+function help() { card(`<h2>How to keep a human</h2><ul class="how"><li>${icon('eye')}<span><b>Watch</b> when it does something. Watching earns zibs and fills your guide.</span></li><li>${icon('gift')}<span>When it acts <b>strange</b>, collect clues, then <b>give</b> it what you think it needs.</span></li><li>${icon('hand')}<span><b>Tap</b> your human to pet it. <b>Press and hold</b> to pick up humans or furniture.</span></li><li>${icon('bowl')}<span><b>Tap</b> an empty bowl or cup to refill it. Tap other things to send your human there.</span></li><li>${icon('home')}<span>Add <b>rooms</b>, then move up to a better enclosure.</span></li></ul><p class="dim">Drag to look around. Pinch or scroll to zoom.</p>`, [['Got it', null, 'go']]); }
+
+/* ================= watching and learning ================= */
+function watch() {
+  const a = agents[0]; if (G0.watch) return; if (a.mode !== 'free') return; const t = a.task;
+  if (!t || !t.started) { G0.follow = 2.5; return think(pick([`${esc(S.name)} is on the move. Wait until it stops.`, 'It is between activities.']), 1); }
+  if (t.kind === 'gift') return takeGift();
+  if (t.seen) { G0.follow = 2.5; return think('I have already watched this bit. It will do something else soon.', 1); }
+  G0.watch = { a, t, p: 0 }; G0.focus = { o: a.h.pos, d: 8.5 }; $('#b-watch').classList.add('busy'); Snd.tap();
+}
+function tickWatch(dt) {
+  const w = G0.watch; if (!w) return; if (w.a.task !== w.t || w.a.mode !== 'free') return stopWatch();
+  w.p += dt / 2.4; $('#ring').style.strokeDashoffset = 201 * (1 - Math.min(1, w.p)); if (w.p < 1) return; w.t.seen = true; stopWatch(); const at = headPos(w.a), t = w.t; let c = 8;
+  if (t.kind === 'mystery' && S.mystery) { const m = S.mystery, n = need(m.id); if (m.clues < 3) { const txt = n.clues[m.clues++]; c = 10; AL.feel('worry', 3); think(`Clue ${m.clues}: ${txt}`, 1); if (m.clues === 1 && !S.tips.give) { S.tips.give = 1; think('Something is missing. I will look for something around the house to give it.'); } Snd.boop(); } else think('Same as before. I have enough clues.', 1); }
+  else if (t.kind === 'quirk') { const q = D.quirks.find(q => q.id === t.id); if (!S.quirks.includes(q.id)) { S.quirks.push(q.id); c = 20; Snd.good(); think(`New habit! ${q.note}`, 1); AL.feel('oh', 2); } else think(pick(['Still charming.', 'A classic.', 'It is doing the thing again.', 'I could watch this all day. I do.']), 1); }
+  else if (t.kind === 'use') { if (!S.uses.includes(t.id)) { S.uses.push(t.id); c = 18; think(D.useNotes[t.id] || 'Fascinating.', 1); } else think(pick(['Good. It is using the thing.', 'I bought that. For it. I am a wonderful owner.', 'So small. So busy.']), 1); }
+  else if (t.kind === 'beg') { think(`It wants ${need(t.id).meter.toLowerCase()}. ${t.id === 'food' ? 'The bowl' : 'The cup'} is empty. I should tap it.`, 1); c = 2; } else if (t.pose.includes('leep')) think('Off. Completely off. Look at its little face.', 1); else { c = 2; think('It is standing. Standing is allowed.', 1); }
+  coins(Math.round(c * bonus()), at); if (t.kind !== 'mystery') trust(.25); store.set();
+}
+function stopWatch() { G0.watch = null; G0.focus = null; $('#b-watch').classList.remove('busy'); $('#ring').style.strokeDashoffset = 201; }
+const freeHand = x => AL.hands[x > W.cx ? 1 : 0];
+function handSeq(h, steps, done) { h.busy = 1; let i = 0; const nx = () => { if (i >= steps.length) { h.busy = null; h.spd = 7; if (done) done(); return; } const s = steps[i++]; if (s.to) h.tgt.copy(s.to); h.spd = s.spd || 7; if (s.grip !== undefined) h.grip = s.grip; if (s.fn) s.fn(); after(s.d || .5, nx); }; nx(); }
+const timers = []; const after = (d, f) => timers.push([d, f]);
+function handPlace(id, done, at) { // lower an object into the box
+  const h = freeHand(at ? at.x : 0), o = (G[D.items[id].alias || id])(), x = at ? at.x : 0, z = at ? at.z : 0; if (id === 'friend1') o.scale.setScalar(1); W.scene.add(o); h.carry = o; h.grip = .9; h.pos.set(W.cx + h.s * 9, 8, z);
+  handSeq(h, [{ to: V3(x, 3, z), d: .65, spd: 7 }, { to: V3(x, .9, z), d: .4, spd: 9 }, { fn: () => { h.carry = null; W.scene.remove(o); h.grip = 0; Snd.place(); done(); }, to: V3(x, 3, z), d: .4 }]);
+}
+function give(id) {
+  const a = agents[0], my = S.mystery, n = need(my.id), right = id === n.id + 1, p = a.h.pos; a.endTask(); a.hold = 1; a.h.expr = null; G0.focus = { o: p, d: 10 };
+  const [gx, gz] = pathTo(p.x, p.z, p.x + (p.x > W.cx ? -1.2 : 1.2), p.z + .2).pop(), it0 = D.items[id], src = it0.alias || id, o = (id === 'friend1' ? crateModel(.5) : G[src]()), h = freeHand(gx); W.scene.add(o); h.carry = o; h.grip = .9; h.pos.set(W.cx + h.s * 8, 8, p.z);
+  handSeq(h, [{ to: V3(gx, 3.2, gz), d: .7 }, { to: V3(gx, .8, gz), d: .4, spd: 9 }, { to: V3(gx + h.s * .4, 3.4, gz - .6), d: .5, grip: 0, fn: () => { h.carry = null; o.position.set(gx, 0, gz); Snd.place(); } }]);
+  after(.5, () => { a.mode = 'show'; a.h.set('idle'); a.h.yaw = Math.atan2(gx - p.x, gz - p.z); });
+  after(1.6, () => { a.h.set('petSnail'); a.h.expr = 'sus'; a.say(['WHAT', 'IS', 'THIS'], 2); });
+  after(3.4, () => {
+    a.h.yaw = 0; const at = headPos(a);
+    if (right) {
+      a.h.expr = null; a.h.set('cheer'); a.say([n.word, n.word], 2.6); W.confetti(at); Snd.big(); AL.feel('smile', 4); W.scene.remove(o);
+      after(1.9, () => { G0.focus = null; a.mode = 'free'; a.hold = 0; a.rest = .4; if (n.id === 'friend') return friendArrives(my); solve(n, my); });
+    } else {
+      a.h.expr = null; a.h.set(pick(['shrug', 'refuse'])); Snd.bad(); AL.feel('worry', 3); my.tried.push(id); think(n.wrong.find(w => w[0] === id)[1], 1); trust(-.5);
+      after(2.4, () => { W.scene.remove(o); G0.focus = null; a.mode = 'free'; a.hold = 0; a.rest = .2; store.set(); goal(); });
+    }
+  });
+}
+function solve(n, my) {
+  const c = Math.max(10, 24 + (3 - my.clues) * 8 - my.tried.length * 5); S.solved.push(n.id); S.mystery = null; S.wait = 14; if (n.meter) S.meters[n.id] = 38; if (n.id !== 'friend') { placeNeed(n.id, 1); }
+  trust(5); coins(c); const done = nextRoomReady(); if (n.id !== 'friend') { agents[0].rest = .3; after(.1, () => agents[0].use(n.id)); }
+  card(`<div class="eyebrow">New page in your guide</div>${pic(n.id + 1)}<h2>${n.name}</h2><p>${n.learned}</p><p class="gain">${price('+' + c)} &nbsp; Learned the word <b>${n.word}</b></p>`, [['Write it down', () => { if (S.solved.length === 1) think('It can be refilled by tapping the bottle cap. It WILL need refilling.'); if (n.id === 'warm') think('This box is small. When I have enough zibs I could tape a second box on.'); if (done && S.solved.length > 3) think(S.rooms < D.tiers[S.tier].max ? `It is running out of space. ${icon('home')} Time for another room.` : S.tier < 3 ? `The ${D.tiers[S.tier].n.replace('The ', '').toLowerCase()} is full. ${icon('home')} It deserves a better enclosure.` : ''); }, 'go']]); store.set(); hud();
+}
+function tickMystery(dt) {
+  if (S.mystery) return; const n = D.needs.find(n => !has(n.id) && n.r <= S.rooms && (n.tier || 0) <= S.tier); if (!n || W.night > .5) return; S.wait -= dt; if (S.wait > 0) return;
+  S.mystery = { id: n.id, clues: 0, tried: [] }; const a = agents[0]; if (a.mode === 'free' && !(a.task && a.task.kind === 'use')) { a.endTask(); a.rest = 0; } think(pick([`${esc(S.name)} is doing something new. I should watch.`, 'Hm. That is not normal. Is it? I have no idea.', 'Something is different. I will look closely.'])); goal();
+}
+
+/* ================= bigger homes ================= */
+function addRoom() { const i = S.rooms; S.rooms++; S.wait = 5; W.buildHab(S.tier, S.rooms); W.hab.scale.y = .9; rebuildGrid(); frame(true); const c = rc(i); Snd.slam(); after(.25, () => Snd.good()); W.confetti(V3(c.x, 1.4, c.z), 40); trust(3); think([, 'More box! It ran in a circle. I think that is good.', 'It smells of shoe in there. It does not seem to mind.', 'A room just for getting wet. Humans are complicated.', 'Now it can make its own food noises.', 'I put dirt in on purpose. My mother would faint.', 'It asked for "tools". What is the worst that could happen?', 'A room for noise. Far from my room.', 'From here you can see everything. Even the small blue one.'][i], 1); if (agents[0].mode === 'free') agents[0].go(c.x, c.z + .6, { pose: 'cheer', dur: 3.5, kind: 'idle', yaw: 0 }); store.set(); hud(); }
+function upgradeTier() {
+  G0.up = 1; closeSheet();
+  const f = $('#flash'), a = agents[0]; f.classList.add('on'); Snd.big(); after(.6, () => { S.tier++; W.buildHab(S.tier, S.rooms); rebuildGrid(); frame(true); a.endTask(); S.wait = 6; trust(6); const p = pathTo(a.h.pos.x, a.h.pos.z, 0, .9).pop(); a.h.pos.set(p[0], 3.5, p[1]); a.mode = 'show'; a.h.yaw = 0; a.h.set('dangleHappy'); const h = freeHand(p[0]); h.busy = 1; h.grip = 1; h.pos.copy(headPos(a)); G0.lower = { a, h, y: 3.5 }; W.scene.updateMatrixWorld(); });
+  after(1.2, () => { f.classList.remove('on'); G0.up = 0; }); after(3.4, () => card(`<div class="eyebrow">New enclosure</div><h2>${D.tiers[S.tier].n}</h2><p>${D.tiers[S.tier].t}</p><p class="dim">${S.tier < 3 ? `Room for ${D.tiers[S.tier].max} rooms now.` : 'Two rooms left to add. Make them good ones.'}</p>`, [['Show it around', null, 'go']])); store.set();
+}
+
+/* ================= surprises ================= */
+function tickEvents(dt) {
+  const a = agents[0]; if (S.solved.length < 3 || W.night > .3 || G0.modal || G0.watch || a.mode !== 'free' || a.hold) return; S.ev -= dt; if (S.ev > 0) return; if (a.task && a.task.kind === 'use') return; S.ev = rnd(80, 130);
+  const o = ['gift', 'esc']; if (has('sleep') && S.stash < 3) o.push('stash', 'stash'); if (has('sit')) o.push('mess'); const e = o.filter(x => x !== S.lastEv); S.lastEv = pick(e); EV[S.lastEv](a);
+}
+const EV = {
+  gift(a) { a.go(rc(0).x + rnd(-1, 1), rc(0).z + 1.4, { pose: 'heart', dur: 26, kind: 'gift', id: 'gift', yaw: 0, words: ['YOU', 'GOOD', 'BIG', 'HAND'], start: () => think(`${esc(S.name)} is holding something up to me. Tap it!`, 1) }); },
+  stash(a) { const s = slots.food, b = slots.sleep; a.go(s.x, s.z + 1, { pose: 'sneak', dur: 1.2, kind: 'idle', yaw: PI, end: () => { a.go(b.x + .2, b.z + 1.4, { pose: 'sneak', dur: 2.5, kind: 'idle', yaw: PI, end: () => { S.stash++; drawFill(slots.sleep); if (!S.tips.stash) { S.tips.stash = 1; think(`It hid something in its bed. It thinks I did not see. <b>Tap the ${lvl('sleep') > 1 ? 'bed' : 'sponge'}.</b>`, 1); } } }); } }); },
+  mess(a) { const p = a.h.pos; G0.crumbs = []; for (let i = 0; i < 5; i++) { const q = a.randomSpot(), c = cube(pick([C.orange, C.sun, C.sage]), .2, q[0], .1, q[1]); c.userData.crumb = c; W.scene.add(c); G0.crumbs.push(c); } a.go(p.x, p.z, { pose: 'sweep', dur: 22, kind: 'quirk', id: 'sweep', yaw: 0, words: ['YOU', 'WHAT', 'THIS'] }); think(`There are crumbs, and it is pointing the broom at ME. I think I have chores. <b>Tap the crumbs.</b>`, 1); },
+  esc(a) { startEscape(a); }
+};
+function takeGift() { const a = agents[0], g = [['a drawing of me. I have too many arms in it. Perfect.', 22], ['one single button, polished.', 18], ['a paper hat. It fits my smallest finger.', 24], ['a cube it had been saving.', 20], ['a very small medal that says "OK OWNER".', 30]], x = pick(g); a.endTask(); a.go(a.h.pos.x, a.h.pos.z, { pose: 'cheer', dur: 2, kind: 'idle', yaw: 0 }); W.confetti(headPos(a), 16); coins(x[1], headPos(a)); trust(2.5); think(`It gave me ${x[0]}`, 1); AL.feel('oh', 3); Snd.good(); }
+function stashCard() {
+  const n = S.stash; card(`${pic('food1')}<h2>A secret snack pile</h2><p>${n} hidden ${n > 1 ? 'cubes' : 'cube'}. ${esc(S.name)} is standing very still and not breathing.</p>`, [
+    ['Take it back', () => { S.stash = 0; drawFill(slots.sleep); trust(-4); coins(8); agents[0].h.expr = 'angry'; after(5, () => agents[0].h.expr = null); agents[0].say(['NO', 'MY', 'FOOD']); think('Rules are rules. It is not looking at me now. It is not looking at me very loudly.', 1); }],
+    ['Add one more', () => { S.stash = 0; drawFill(slots.sleep); trust(6); hud(); agents[0].say(['WHAT']); after(2, () => agents[0].say(['YOU', 'GOOD'])); W.puff('heart', headPos(agents[0]), { s: .4 }); think('I put an extra one in and tucked the blanket back. It found it later. It looked at me for a long time.', 1); }, 'go'],
+    ['Pretend I saw nothing', () => { trust(2); think('I looked at the ceiling. It breathed out.', 1); }]]);
+}
+/* escape! */
+function startEscape(a) {
+  const c = CELL.map((q, i) => i).filter(i => i < S.rooms && rc(i).z + HALF === W.frontZ), r = rc(pick(c)); a.go(r.x + rnd(-1, 1), r.z + 2.1, { pose: 'climb', dur: 1.6, kind: 'idle', yaw: 0, start: () => { think('Wait. Where is it going?', 1); AL.feel('oh', 4); }, end: () => { a.mode = 'esc'; a.esc = { t: 0, ph: 0, from: a.h.pos.clone(), to: V3(a.h.pos.x, -.12, W.frontZ + 1.2), T: 26, w: null, stun: 0 }; G0.mini = 'esc'; G0.focus = { o: V3(a.h.pos.x * .3, 0, W.frontZ + 1.6), d: innerWidth < innerHeight ? 21 : 15 }; $('#goal').innerHTML = `<b>It got out!</b> Tap where it is about to be.`; goalNow = ''; $('#timer').classList.add('on'); Snd.boop(); } });
+}
+function escTick(a, dt) {
+  const e = a.esc, p = a.h.pos; e.t += dt; if (e.ph === 0) { const u = Math.min(1, e.t / .7); p.lerpVectors(e.from, e.to, u); p.y = lerp(0, -.12, u) + sin(u * PI) * 1.4; a.h.set('climb'); if (u >= 1) { e.ph = 1; e.t = 0; } return; }
+  $('#timer b').style.width = 100 * (1 - e.t / e.T) + '%'; const X = innerWidth < innerHeight ? 2.7 : 5;
+  if (e.stun > 0) { e.stun -= dt; a.h.set('scared'); } else { if (!e.w || Math.hypot(e.w[0] - p.x, e.w[1] - p.z) < .25) { e.w = [rnd(-X, X), W.frontZ + rnd(.7, 3.6)]; if (Math.random() < .25) e.stun = .45; } const dx = e.w[0] - p.x, dz = e.w[1] - p.z, d = Math.hypot(dx, dz), v = (2.6 + Math.min(1.1, S.rooms * .12)) * dt; p.x += dx / d * v; p.z += dz / d * v; a.turn(Math.atan2(dx, dz), dt, 14); a.h.set('run'); }
+  if (e.t > e.T) endEscape(a, false);
+}
+function escTap(pt) { const a = agents[0], h = freeHand(pt.x); if (h.busy) return; h.grip = 0; handSeq(h, [{ to: V3(pt.x, .15, pt.z), d: .26, spd: 22, grip: .4 }, { d: .3, fn: () => { Snd.slam(); const p = a.h.pos; if (a.mode === 'esc' && a.esc.ph === 1 && Math.hypot(p.x - pt.x, p.z - pt.z) < 1.05) endEscape(a, true); else if (a.mode === 'esc') { a.esc.w = [clamp(p.x * 2 - pt.x, -4, 4), clamp(p.z * 2 - pt.z, W.frontZ + .7, W.frontZ + 3.6)]; } } }]); }
+function endEscape(a, got) {
+  G0.mini = null; $('#timer').classList.remove('on'); a.mode = 'show'; a.h.set(got ? 'dangle' : 'sneak'); const p = pathTo(clamp(a.h.pos.x, W.minX + .6, W.maxX - .6), W.frontZ - 1, clamp(a.h.pos.x, W.minX + .6, W.maxX - .6), W.frontZ - 1).pop(), f = a.h.pos.clone(); let u = 0; const step = dt => { u += dt / 1.3; const k = Math.min(1, u); a.h.pos.set(lerp(f.x, p[0], k), sin(k * PI) * 2.4, lerp(f.z, p[1], k)); if (got) { const h = freeHand(a.h.pos.x); h.busy = 1; h.grip = 1; h.tgt.copy(a.h.pos).add(V3(0, 1.3, 0)); h.pos.copy(h.tgt); } if (k >= 1) { AL.hands.forEach(h => h.busy = null); ticks.delete(step); a.mode = 'free'; a.rest = 1; a.h.pos.y = 0; G0.focus = null; } }; ticks.add(step);
+  if (got) { coins(20, headPos(a)); trust(1); think(pick(['Got you. The outside is mostly desk. You would not like it.', 'Back in the box. That was the most fun I have had all week.', 'It was three steps from the mug. THREE.']), 1); } else { coins(6, headPos(a)); trust(1.5); think('It ran all over my desk, got hungry, and climbed back in. I pretended not to notice.', 1); } goal();
+}
+const ticks = new Set();
+/* bath time */
+function startBath() {
+  const a = agents[0], s = slots.clean; if (a.mode !== 'free' || G0.watch) return; if (S.meters.clean > 85) return think('It is already so clean it squeaks.', 1); a.use('clean', { dur: 999, kind: 'bath', start: () => { a.h.root.updateMatrixWorld(true); const b = G0.bath = { a, blobs: [], t: 0 }; const spots = [[a.h.H, .1, .12, .235], [a.h.H, -.17, -.06, .2], [a.h.H, .2, -.02, .16], [a.h.H, 0, .26, .12], [a.h.J.torso, .1, .3, .2], [a.h.J.torso, -.11, .22, .21], [a.h.J.torso, .02, .4, .17], [a.h.J.la, 0, -.06, .09], [a.h.J.ra, 0, -.06, .09]]; spots.forEach(q => { const m = noCast(sph(.062, SM(0x7a5b42), q[1], q[2], q[3], 1.25, .95, .5, 8)); m.userData.hp = 1; q[0].add(m); b.blobs.push(m); }); G0.mini = 'bath'; G0.focus = { o: V3(s.x, .5, s.z), d: 6.2 }; $('#goal').innerHTML = '<b>Bath time!</b> Rub the mud off.'; goalNow = ''; $('#timer').classList.add('on'); } });
+}
+function bathRub(x, y, mv) { const b = G0.bath; if (!b) return; const v = V3(0, 0, 0), h = freeHand(b.a.h.pos.x); h.busy = 1; h.grip = .5; const w = rayPlane(x, y, .9); if (w) { h.tgt.set(w.x + h.s * .5, 1.15, w.z - .25); h.spd = 16; } let hit = 0; b.blobs.forEach(m => { if (!m.parent) return; m.getWorldPosition(v); const q = project(v); if (Math.hypot(q[0] - x, q[1] - y) < 46) { m.userData.hp -= mv / 210; hit = 1; m.scale.setScalar(.062 * Math.max(.3, m.userData.hp)); if (m.userData.hp <= 0) { m.parent.remove(m); Snd.squish(); for (let i = 0; i < 5; i++) W.puff('bubble', v.clone().add(V3(rnd(-.2, .2), rnd(0, .3), .1)), { s: rnd(.1, .26), l: 1.6, w: .6 }); } } }); if (hit && Math.random() < .2) { Snd.splash(); W.puff('bubble', V3(b.a.h.pos.x + rnd(-.5, .5), 1, b.a.h.pos.z + .4), { s: rnd(.1, .2) }); } const left = b.blobs.filter(m => m.parent).length; $('#timer b').style.width = 100 * (1 - left / b.blobs.length) + '%'; if (!left) endBath(); }
+function endBath() { const b = G0.bath, a = b.a; G0.bath = null; G0.mini = null; $('#timer').classList.remove('on'); AL.hands.forEach(h => h.busy = null); S.meters.clean = 100; a.endTask(); a.h.pos.y = 0; a.go(a.h.pos.x, a.h.pos.z, { pose: 'cheer', dur: 2.5, kind: 'idle', yaw: 0 }); G0.focus = null; coins(15, headPos(a)); trust(3); Snd.good(); think(pick(['Squeaky. Actually squeaky. I tested.', 'It fluffed up like a dandelion.', 'The water is a new colour now.']), 1); goal(); }
+
+/* ================= friend and ending ================= */
+function friendArrives(my) { S.mystery = null; S.wait = 999; chooseHuman('friend', (def, name) => { S.friend = { def, name }; const n = need('friend'); addFriend(); after(.6, () => solve(n, my)); S.endT = 45; }); }
+function addFriend() { const f = new Agent(D.humans.find(h => h.id === S.friend.def), S.friend.name, false); const p = pathTo(0, 1, 1, 1.4).pop(); f.h.pos.set(p[0], 0, p[1]); agents[1] = f; }
+function tickEnd(dt) { if (S.ended || !has('friend') || G0.modal || W.night > .3 || agents[0].mode !== 'free') return; S.endT = (S.endT === undefined ? 20 : S.endT) - dt; if (S.endT > 0) return; S.ended = true; ending(); }
+function ending() {
+  const a = agents[0], b = agents[1], nm = esc(S.name), f = esc(S.friend.name); a.go(rc(0).x - .5, 1.5, { pose: 'wave', dur: 60, kind: 'idle', yaw: 0 }); b.go(rc(0).x + .5, 1.5, { pose: 'wave', dur: 60, kind: 'idle', yaw: 0 }); G0.focus = { o: V3(0, .6, 1.5), d: 11 };
+  after(3.5, () => card(`<div class="eyebrow">They are holding up a sign</div><div class="sign">WE CAN UNDERSTAND YOU TOO.<br>WE LEARNED BY WATCHING.</div><p>All this time I was keeping a guide to humans, ${nm} and ${f} were keeping a guide to me. It says I hum when I am happy. It says I run on snacks and must be refilled. The last page says:</p><div class="sign small">IT THINKS IT IS THE OWNER. DO NOT TELL IT.</div><p>The lid has been open since Tuesday. Nobody left.</p>`, [
+    ['Offer them a ride home', () => card(`<h2>The small blue one</h2><p>I built a ship out of the old cardboard box. It seemed right. I packed cubes, one sock, and the marble. They waved until I could not see them.</p><p>Nine days later there was a knock on the box.</p><div class="sign small">EARTH IS FINE. YOUR SNACKS ARE BETTER. ALSO WE MISSED YOU.</div>`, [['Put the kettle on', finale, 'go']])],
+    ['Ask them to stay', () => card(`<h2>They already had</h2><p>${nm} patted my finger, the way I pat its head. Then ${f} handed me a broom.</p><p>I have so many chores now. I have never been happier.</p>`, [['Pick up the broom', finale, 'go']]), 'go']]));
+}
+function finale() { W.confetti(V3(0, 2, 1.5), 70); Snd.big(); agents.forEach(a => { a.endTask(); a.go(a.h.pos.x, a.h.pos.z, { pose: 'dance', dur: 9, kind: 'idle', yaw: 0 }); }); G0.focus = null; coins(200); trust(20); after(3, () => card(`<div class="logo sm">${LOGO}</div><p>Day ${S.day}. Habits spotted: ${S.quirks.length} of ${D.quirks.length}.</p><p>Thank you for keeping a human.</p><p class="dim">A Witherbloom Studios game</p>`, [['Keep playing', null, 'go']])); store.set(); hud(); }
+
+/* ================= touch ================= */
+const ray = new T.Raycaster(), v2 = new T.Vector2();
+const project = v => { const p = v.clone().project(W.cam); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight, p.z]; };
+const headPos = a => V3(a.h.pos.x, a.h.pos.y + (a.h.pose.includes('leep') ? .7 : 1.65), a.h.pos.z);
+function rayPlane(x, y, h = 0) { v2.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2); ray.setFromCamera(v2, W.cam); const o = ray.ray.origin, d = ray.ray.direction, t = (h - o.y) / d.y; return t > 0 ? V3(o.x + d.x * t, h, o.z + d.z * t) : null; }
+function hitAt(x, y) {
+  for (const a of agents) { const b = project(V3(a.h.pos.x, a.h.pos.y + .8, a.h.pos.z)), t = project(V3(a.h.pos.x, a.h.pos.y + 1.6, a.h.pos.z)), r = Math.max(26, Math.hypot(b[0] - t[0], b[1] - t[1]) * 1.05); if (Math.hypot(b[0] - x, b[1] - y) < r) return { human: a }; }
+  v2.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2); ray.setFromCamera(v2, W.cam); if (G0.crumbs) for (const c of G0.crumbs) { const q = project(c.position); if (Math.hypot(q[0] - x, q[1] - y) < 34) return { crumb: c }; }
+  const o = ray.intersectObjects(Object.values(slots).map(s => s.g), true)[0]; if (o) return { slot: slots[o.object.userData.slot] }; return {};
+}
+const ptr = new Map(); let press = null, pinch = 0;
+function down(e) {
+  Snd.start(); if (G0.mode !== 'play' || G0.modal) return; ptr.set(e.pointerId, [e.clientX, e.clientY]); try { e.target.setPointerCapture(e.pointerId); } catch (x) { }
+  if (ptr.size === 2) { const p = [...ptr.values()]; pinch = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); if (press && press.drag) dropIt(); press = null; return; }
+  const x = e.clientX, y = e.clientY; if (G0.mini === 'esc') { const w = rayPlane(x, y, 0); if (w) escTap(w); return; } if (G0.mini === 'bath') { press = { x, y, bath: 1 }; return; } if (G0.mini) return;
+  press = { x, y, lx: x, ly: y, t: 0, hit: hitAt(x, y), moved: 0 };
+}
+function move(e) {
+  if (!ptr.has(e.pointerId)) return; const old = ptr.get(e.pointerId), x = e.clientX, y = e.clientY; ptr.set(e.pointerId, [x, y]);
+  if (ptr.size === 2) { const p = [...ptr.values()], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); if (pinch) zoom(pinch / d); pinch = d; return; }
+  if (!press) return; if (press.bath) return bathRub(x, y, Math.hypot(x - old[0], y - old[1])); press.moved += Math.hypot(x - old[0], y - old[1]);
+  if (press.drag) { press.lx = x; press.ly = y; press.speed = Math.hypot(x - old[0], y - old[1]); return; }
+  if (press.moved > 9) { press.pan = 1; const a = rayPlane(old[0], old[1]), b = rayPlane(x, y); if (a && b) { cam.ox = clamp(cam.ox + clamp(a.x - b.x, -3, 3), -7, 7); cam.oz = clamp(cam.oz + clamp(a.z - b.z, -3, 3), -6, 9); } }
+}
+function up(e) { ptr.delete(e.pointerId); pinch = 0; const p = press; press = null; if (!p || p.bath) return; if (p.drag) { press = p; dropIt(); press = null; return; } if (!p.pan && G0.mode === 'play' && !G0.modal) tap(p); }
+function tickPress(dt) {
+  if (!press || press.bath || press.pan) return; press.t += dt; if (!press.drag && press.t > .32 && press.moved < 9 && !G0.mini && !G0.watch) {
+    const h = press.hit; if (h.human && h.human.mode === 'free' && !h.human.hold) { const a = h.human; if (a.task && a.task.kind === 'bath') return; a.endTask(); a.mode = 'held'; a.h.expr = null; press.drag = { a }; Snd.boop(); a.say(S.trust > 40 ? ['BIG', 'HAND'] : ['NO', 'NO', 'NO']); } else if (h.slot && !agents.some(a => a.task && a.task.slot === h.slot.key && a.task.started)) { press.drag = { s: h.slot, x: h.slot.x, z: h.slot.z }; Snd.boop(); } else return;
+    if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) { }
+  }
+  const d = press.drag; if (!d) return; const w = rayPlane(press.lx, press.ly, d.a ? 1.2 : .6); if (!w) return; w.x = clamp(w.x, W.minX + .3, W.maxX - .3); w.z = clamp(w.z, -HALF + .3, W.frontZ - .3); const h = d.h || (d.h = freeHand(w.x)); h.busy = 1; h.grip = 1; h.spd = 12;
+  if (d.a) { h.tgt.set(w.x, 2.7, w.z); d.a.h.pos.set(h.pos.x, Math.max(0, h.pos.y - 1.42), h.pos.z); d.a.h.set(S.trust > 45 ? 'dangleHappy' : 'dangle'); d.a.h.yaw = lerp(d.a.h.yaw, 0, .1); if (press.speed > 45) { d.shake = (d.shake || 0) + dt; if (d.shake > .5) { d.shake = 0; trust(-1.5); d.a.say(['NO', 'BIG', 'HAND']); AL.feel('worry'); } } press.speed = 0; }
+  else { h.tgt.set(w.x, 1.8, w.z); d.s.g.position.set(h.pos.x, Math.max(.05, h.pos.y - 1.2), h.pos.z); }
+}
+function dropIt() {
+  const d = press.drag; if (d.h) { d.h.busy = null; d.h.grip = 0; } if (d.a) { const a = d.a, p = pathTo(a.h.pos.x, a.h.pos.z, a.h.pos.x, a.h.pos.z).pop(); a.h.pos.x = p[0]; a.h.pos.z = p[1]; a.drop = a.h.pos.y; a.vy = 0; a.mode = 'fall'; if (a.drop > 1.3) a.drop = 1.25; return; }
+  const s = d.s, p = findSpot(s.def, s.g.position.x, s.g.position.z, s.key), ok = p && Math.hypot(p[0] - s.g.position.x, p[1] - s.g.position.z) < 2.2; s.x = ok ? p[0] : d.x; s.z = ok ? p[1] : d.z; s.g.position.set(s.x, 0, s.z); const r = S.items[s.key] || S.decor[s.key]; r.x = s.x; r.z = s.z; rebuildGrid(); Snd.place(); if (!ok) think('That does not fit there.', 1); store.set();
+}
+function tap(p) {
+  const h = p.hit; if (h.crumb) { const c = h.crumb; W.scene.remove(c); G0.crumbs = G0.crumbs.filter(q => q !== c); Snd.squish(); coins(3, c.position); if (!G0.crumbs.length) { G0.crumbs = null; trust(3); agents[0].say(['GOOD', 'HAND']); think('I did my chores. It nodded at me. I have never felt so proud.', 1); } return; }
+  if (h.human) return pet(h.human); const s = h.slot; if (!s) return; const it = S.items[s.key], a = agents[0]; Snd.tap();
+  if (it && s.def.supply) { if (it.supply >= s.def.supply) return think(s.key === 'food' ? 'The snacks are full.' : 'It is full to the brim.', 1); it.supply = s.def.supply; const hd = freeHand(s.x); handSeq(hd, [{ to: V3(s.x, 2.4, s.z), d: .5, grip: .8, spd: 9 }, { d: .5, fn: () => { Snd.pour(); drawFill(s); for (let i = 0; i < 5; i++) W.puff('star', V3(s.x + rnd(-.4, .4), .7, s.z), { s: .16 }); } }]); trust(.6); if (a.task && a.task.kind === 'beg') a.endTask(); return; }
+  if (s.key === 'sleep' && S.stash) return stashCard(); if (s.key === 'clean') return startBath(); if (s.key === 'loo') return think('I am NOT looking. I have learned my lesson.', 1);
+  if (s.def.use) { if (a.mode !== 'free' || a.hold) return; if (a.task && (a.task.pose.includes('leep') || a.task.slot === s.key || a.task.kind === 'gift')) return; if (s.key === 'sleep' && S.meters.sleep > 80 && W.night < .5) return think('It is not tired. It has told me this loudly.', 1); if (S.trust < 14 && Math.random() < .5) { a.say(['NO']); return think('I pointed at it. It looked at my finger instead.', 1); } a.use(s.key); } else think(s.def.t + '.', 1);
+}
+let petT = 0;
+function pet(a) {
+  if (a.mode !== 'free' || a.hold) return; const t = a.task; if (t && t.kind === 'gift') return takeGift(); if (t && t.kind === 'bath') return; if (t && t.started && t.pose.includes('leep')) return think('Shh. It is off.', 1); if (petT > 0) return a.say(['WHAT']);
+  petT = 9; a.endTask(); a.mode = 'show'; const p = a.h.pos, h = freeHand(p.x), shy = S.trust < 18 && Math.random() < .55; a.h.set(shy ? 'scared' : 'petted'); handSeq(h, [{ to: V3(p.x + h.s * .15, 1.75, p.z - .1), d: .45, grip: .5, spd: 9 }, { to: V3(p.x - h.s * .15, 1.65, p.z), d: .25, fn: () => Snd.boop() }, { to: V3(p.x + h.s * .15, 1.68, p.z), d: .25 }, { to: V3(p.x - h.s * .1, 1.65, p.z), d: .25 }], () => { a.mode = 'free'; a.rest = .6; });
+  if (shy) { a.say(['NO', 'BIG', 'HAND']); trust(.5); think('It flinched. I will be slower next time.', 1); } else { a.say(['BIG', 'HAND', 'GOOD']); trust(1.2); after(.5, () => { for (let i = 0; i < 3; i++) W.puff('heart', headPos(a).add(V3(rnd(-.3, .3), 0, .2)), { s: .28 }); }); }
+}
+/* ================= camera ================= */
+const cam = { ox: 0, oz: 0, z: 1, x: 0, y: 1, zz: 0, d: 24 };
+const zoom = k => cam.z = clamp(cam.z * k, .45, 1.7);
+function frame(snap) { cam.ox = cam.oz = 0; cam.z = 1; }
+function baseDist() { const a = W.cam.aspect, hw = Math.tan(W.cam.fov * PI / 360), w = (W.maxX - W.minX) + 1.1, wantW = a < .8 ? Math.min(w, 9.6) : w + 3, dW = wantW / 2 / (hw * a) + 2, dH = (a < .8 ? 5 : 7.4 + W.frontZ * .45) / hw * .8 + W.cz * .5; return Math.max(dW, dH, 15); }
+function tickCam(dt) {
+  const portrait = W.cam.aspect < .8, pitch = portrait ? .6 : .56; let x = W.cx + cam.ox, z = W.cz + cam.oz, y = portrait ? 2.7 : 2.5, d = baseDist() * cam.z; const f = G0.focus;
+  if (G0.mode === 'title') { x = sin(clock * .15) * .6; z = -1.5; y = portrait ? 1.7 : 2.4; d = portrait ? 31 : 20; } if (G0.mode === 'choose') { x = 0; z = 0; y = portrait ? -.2 : .9; d = portrait ? 20 : 15; }
+  if (f) { x = f.o.x; z = f.o.z; y = .9 + (portrait ? -.3 : -.2); d = f.d * (portrait ? 1.25 : 1); } else if (G0.follow > 0) { G0.follow -= dt; x = agents[0].h.pos.x; z = agents[0].h.pos.z; }
+  else if (portrait && G0.mode === 'play' && S.rooms > 1 && !press && cam.ox === 0) { x = clamp(agents[0].h.pos.x, W.minX + 3.6, W.maxX - 3.6); }
+  const k = 1 - Math.exp(-dt * (f ? 3.4 : 2.6)); cam.x = lerp(cam.x, x, k); cam.zz = lerp(cam.zz, z, k); cam.y = lerp(cam.y, y, k); cam.d = lerp(cam.d, d, k); cam.p = lerp(cam.p || pitch, f ? pitch - .12 : pitch, k);
+  W.cam.position.set(cam.x, cam.y + sin(cam.p) * cam.d, cam.zz + cos(cam.p) * cam.d); W.cam.lookAt(cam.x, cam.y, cam.zz);
+}
+
+/* ================= start ================= */
+const LOGO = `<span>HUMANAR</span><svg viewBox="0 0 30 62" aria-hidden="true"><circle cx="15" cy="12" r="11"/><path d="M4 28q0-4 4-4h14q4 0 4 4v13q0 3-2.500 3t-2.500-3v18q0 3-2.500 3t-2.500-3V46h-2v13q0 3-2.500 3T9 59V41q0 3-2.500 3T4 41z"/></svg><span>UM</span>`;
+function chooseHuman(kind, done) {
+  G0.mode = 'choose'; const list = D.humans.filter(h => kind !== 'friend' || h.id !== S.def); let i = 0, h = null; const cr = crateModel(1.15), dais = grp(cr); W.scene.add(dais); document.body.dataset.mode = 'choose'; if (W.hab) W.hab.visible = false; Object.values(slots).forEach(s => s.g.visible = false); agents.forEach(a => a.h.root.visible = false);
+  const show = () => { if (h) W.scene.remove(h.root); const d = list[i]; h = new Human(d); h.root.position.set(0, .15, .35); h.root.scale.setScalar(1.25); h.set(pick(['wave', 'refuse', 'scheme', 'shrug'])); W.scene.add(h.root); $('#c-name').value = d.name; $('#c-trait').textContent = d.trait; $('#c-blurb').textContent = d.blurb; Snd.boop(); }; show(); const up = dt => { h.update(dt); h.root.rotation.y = sin(clock * .8) * .35; }; ticks.add(up); const go = k => { i = (i + k + list.length) % list.length; show(); };
+  $('#c-title').textContent = kind === 'friend' ? 'The shelter had one more crate' : 'Your human has arrived'; $('#c-prev').onclick = () => go(-1); $('#c-next').onclick = () => go(1); $('#c-ok').onclick = () => { const nm = $('#c-name').value.trim().slice(0, 12) || list[i].name; ticks.delete(up); W.scene.remove(h.root); W.scene.remove(dais); W.hab && (W.hab.visible = true); Object.values(slots).forEach(s => s.g.visible = true); agents.forEach(a => a.h.root.visible = true); G0.mode = 'play'; document.body.dataset.mode = 'play'; done(list[i].id, nm); };
+}
+function loadWorld() {
+  Object.keys(slots).forEach(removeSlot); agents.forEach(a => a.dispose()); agents = []; W.buildHab(S.tier, S.rooms); Object.keys(S.items).forEach(k => { const i = S.items[k]; spawn(k, k + i.lv, i.x, i.z); }); Object.keys(S.decor).forEach(k => spawn(k, k, S.decor[k].x, S.decor[k].z)); rebuildGrid(); const a = new Agent(D.humans.find(h => h.id === S.def), S.name, true); agents[0] = a; const p = pathTo(0, 1, 0, .9).pop(); a.h.pos.set(p[0], 0, p[1]); if (S.friend) addFriend(); $('#meters').innerHTML = ''; hud();
+}
+function startNew() { S = fresh(); $('#title').classList.remove('on'); if (G0.demo) { W.scene.remove(G0.demo.root); G0.demo = null; } chooseHuman('first', (def, name) => { S.def = def; S.name = name; loadWorld(); const a = agents[0]; a.h.pos.y = 3.2; a.mode = 'fall'; a.drop = 0; a.vy = 0; Snd.good(); think('It is here! I put it in a cardboard box. I believe that is how it is done.'); think(`I know nothing about humans. I will press ${icon('eye')} when ${esc(name)} does something, and take notes.`); store.set(); }); }
+function resume() { $('#title').classList.remove('on'); if (G0.demo) { W.scene.remove(G0.demo.root); G0.demo = null; } S = Object.assign(fresh(), store.get()); const away = (Date.now() - (S.last || Date.now())) / 60000; Object.keys(S.meters).forEach(k => S.meters[k] = Math.max(38, S.meters[k] - away * .5)); if (S.t > .7) { S.t = .02; S.day++; } S.snd = S.snd !== false; Snd.mute(!S.snd); G0.mode = 'play'; document.body.dataset.mode = 'play'; loadWorld(); if (has('friend') && !S.friend) { S.friend = { def: D.humans.find(h => h.id !== S.def).id, name: 'Pal' }; addFriend(); } think(away > 60 ? `I was gone a while. ${esc(S.name)} looked after itself and is pretending not to have missed me.` : `${esc(S.name)} looked up when I came in!`); }
+
+function tickLife(dt) {
+  const a = agents[0], asleep = a.task && a.task.started && a.task.pose.includes('leep'), fast = asleep && W.night > .6; S.t += dt / DAY * (fast ? 5 : 1); if (S.t >= 1) { S.t -= 1; S.day++; if (asleep) { a.endTask(); a.rest = .5; } if (has('sleep')) S.meters.sleep = 100; think(pick([`Day ${S.day}. ${esc(S.name)} is back on.`, `Day ${S.day}. Its fluff is pointing in new directions.`])); Snd.good(); store.set(); }
+  if (asleep && a.task && a.task.dur > 900 && W.night < .1 && S.t < .7) { a.endTask(); a.rest = .5; } if (agents[1]) { const b = agents[1]; if (b.task && b.task.dur > 900 && W.night < .1) b.endTask(); }
+  const dc = a.def.decay; D.needs.forEach(n => { if (!n.meter || !has(n.id)) return; if (n.id === 'sleep' && asleep) { S.meters.sleep = Math.min(100, S.meters.sleep + dt * 5); return; } S.meters[n.id] = Math.max(0, S.meters[n.id] - n.rate * (dc[n.id] || 1) * dt * (asleep ? .3 : 1)); if (S.meters[n.id] <= 1) S.trust = Math.max(0, S.trust - dt * .02); });
+  a.h.dirt.visible = has('clean') && S.meters.clean < 50 && !G0.bath; if (a.h.dirt.visible && !S.tips.bath) { S.tips.bath = 1; think(`It is getting grubby. <b>Tap the teacup</b> for bath time.`); } petT -= dt;
+}
+let hudT = 0;
+function step(dt) {
+  clock += dt; for (let i = timers.length - 1; i >= 0; i--) { timers[i][0] -= dt; if (timers[i][0] <= 0) { const f = timers.splice(i, 1)[0][1]; f(); } } ticks.forEach(f => f(dt));
+  const play = G0.mode === 'play'; if (play && G0.modal !== 2) {
+    if (!G0.modal) { tickLife(dt); tickMystery(dt); tickEvents(dt); tickEnd(dt); tickWatch(dt); tickPress(dt); if ((hudT -= dt) < 0) { hudT = .5; hud(); } if ((saveT += dt) > 6) { saveT = 0; store.set(); } }
+    agents.forEach(a => a.update(dt)); if (G0.lower) { const L = G0.lower; L.y = Math.max(0, L.y - dt * 1.7); L.a.h.pos.y = L.y; L.h.tgt.set(L.a.h.pos.x, L.y + 1.42, L.a.h.pos.z); L.h.pos.lerp(L.h.tgt, .5); if (L.y <= 0) { L.h.busy = null; L.a.mode = 'free'; L.a.rest = .1; G0.lower = null; L.a.go(L.a.h.pos.x, L.a.h.pos.z, { pose: 'cheer', dur: 3, kind: 'idle', yaw: 0 }); } }
+  }
+  if (G0.demo) { G0.demo.update(dt); G0.demo.root.rotation.y = 0; } tickThink(dt);
+  const fo = play && agents[0] ? agents[0].h.pos : V3(sin(clock * .5) * 2, 0, 1); AL.update(dt, clock, fo); AL.hands.forEach(h => { if (h.carry) h.carry.position.copy(h.pos).add(V3(0, -.75, 0)); });
+  if (W.hab && W.hab.scale.y < 1) W.hab.scale.y = Math.min(1, W.hab.scale.y + dt * .4);
+  Object.values(slots).forEach(s => { const u = s.g.userData; if (u.flick) u.flick.scale.y = 1 + sin(clock * 13) * .1 + sin(clock * 23) * .06; if (u.ball) { const a = agents.find(a => a.task && a.task.slot === s.key && a.task.started), t = a ? a.h.pt % 2.2 : 0, k = a && t > .55 ? Math.min(1, (t - .55) * 1.3) : 0; u.ball.position.z = a ? k * .9 : 0; u.ball.position.y = .3 + (a ? abs(sin(k * PI * 2)) * .3 * (1 - k) : 0); u.ball.rotation.x = k * 6; } if (u.toast) { u.pop = Math.max(0, (u.pop || 0) - dt * 1.4); u.toast.position.y = sin((u.pop || 0) * PI) * .5; } if (u.snail) u.snail.position.x = sin(clock * .25) * .2; });
+  W.light(S && play ? S.t : .3); W.fxTick(dt); tickCam(dt);
+}
+function overlay() {
+  if (G0.mode !== 'play') { agents.forEach(a => { a.bub.style.opacity = a.badge.style.opacity = 0; }); return; } agents.forEach(a => { a.bubT -= 1 / 60; const p = project(headPos(a).add(V3(0, .28, 0))); const show = a.bubT > 0; a.bub.style.opacity = show ? 1 : 0; if (show) { const w = a.bub.offsetWidth / 2 + 8; a.bub.style.transform = `translate(${clamp(p[0], w, innerWidth - w)}px,${p[1]}px) translate(-50%,-100%)`; } const n = !show && a.isNew() && !G0.watch && !G0.mini && !G0.modal; a.badge.style.opacity = n ? 1 : 0; if (n) a.badge.style.transform = `translate(${p[0]}px,${p[1] + sin(clock * 5) * 4}px) translate(-50%,-100%)`; });
+  $('#b-watch').classList.toggle('hot', !!(agents[0] && agents[0].isNew() && !G0.watch)); document.body.classList.toggle('mini', !!G0.mini); document.body.classList.toggle('nighty', W.night > .5);
+}
+let last = 0, music = 0;
+function loop(t) { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (document.hidden) return; step(dt); overlay(); W.ren.render(W.scene, W.cam); if ((music += dt) > .1) { music = 0; Snd.tick(W.night > .5); } }
+function boot() {
+  document.querySelectorAll('.logo').forEach(l => l.innerHTML = LOGO); try { W.init($('#c')); } catch (e) { $('#title').innerHTML = '<div class="panel"><h2>This browser cannot draw 3D</h2><p>Try a newer browser, or turn on hardware acceleration in its settings.</p></div>'; return; }
+  S = null; W.buildHab(0, 1); G0.demo = new Human(D.humans[0]); G0.demo.root.position.set(0, 0, .6); G0.demo.set('wave'); W.scene.add(G0.demo.root); const sv = store.get(); if (sv && sv.name) { $('#t-go').innerHTML = `Continue with ${esc(sv.name)}`; $('#t-go').onclick = () => { Snd.start(); resume(); }; $('#t-new').hidden = false; $('#t-new').onclick = () => { Snd.start(); card('<h2>Adopt a new human?</h2><p>This replaces your saved game.</p>', [['Adopt a new one', () => { store.clear(); startNew(); }, 'warn'], ['Go back', null, 'go']]); }; } else $('#t-go').onclick = () => { Snd.start(); startNew(); };
+  const c = $('#c'); c.addEventListener('pointerdown', down); c.addEventListener('pointermove', move); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', e => { ptr.delete(e.pointerId); if (press && press.drag) dropIt(); press = null; pinch = 0; }); c.addEventListener('wheel', e => { e.preventDefault(); if (G0.mode === 'play') zoom(1 + clamp(e.deltaY, -80, 80) * .0015); }, { passive: false }); c.addEventListener('contextmenu', e => e.preventDefault());
+  addEventListener('resize', W.resize); document.addEventListener('visibilitychange', () => { if (document.hidden) { store.set(); Snd.ctx && Snd.ctx.suspend(); } else Snd.ctx && Snd.ctx.resume(); }); addEventListener('pagehide', () => store.set());
+  const act = f => () => { if (G0.mode === 'play' && !G0.mini && !G0.watch) f(); }; $('#b-guide').onclick = act(openGuide); $('#b-give').onclick = act(openGive); $('#b-watch').onclick = act(watch); $('#b-shop').onclick = act(openShop); $('#b-home').onclick = act(openHome); $('#b-menu').onclick = act(openMenu); $('#sheetx').onclick = closeSheet; $('#shade').onclick = () => { if ($('#sheet').classList.contains('on')) closeSheet(); };
+  addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'Escape') return $('#sheet').classList.contains('on') ? closeSheet() : 0; if (G0.modal || e.repeat) return; const m = { ' ': '#b-watch', w: '#b-watch', g: '#b-give', b: '#b-guide', s: '#b-shop', h: '#b-home' }[e.key.toLowerCase()]; if (m && G0.mode === 'play') { e.preventDefault(); $(m).click(); } });
+  document.body.dataset.mode = 'title'; W.resize(); requestAnimationFrame(loop); if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+}
+boot();
