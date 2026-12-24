@@ -3,8 +3,8 @@
 const V3 = (x, y, z) => new T.Vector3(x, y, z);
 const RW = 5, HALF = 2.5;
 const CELL = [[1,0],[0,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]];      // order rooms are added
-const rc = i => ({ x: (CELL[i][0] - 1) * RW, z: CELL[i][1] * RW });
-const roomAt = (x, z) => { const c = Math.floor((x + 7.5) / RW), r = Math.floor((z + 2.5) / RW); if (c < 0 || c > 2 || r < 0 || r > 2) return -1; return CELL.findIndex(a => a[0] === c && a[1] === r); };
+const rc = i => W.big ? { x: 0, z: 0 } : ({ x: (CELL[i][0] - 1) * RW, z: CELL[i][1] * RW });
+const roomAt = (x, z) => { if (W.big) return abs(x) < 5 && abs(z) < 2.5 ? 0 : -1; const c = Math.floor((x + 7.5) / RW), r = Math.floor((z + 2.5) / RW); if (c < 0 || c > 2 || r < 0 || r > 2) return -1; return CELL.findIndex(a => a[0] === c && a[1] === r); };
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 const W = { scene: new T.Scene(), hab: null, night: 0 };
@@ -52,6 +52,7 @@ W.init = canvas => {
   // warm window light lying across the table
   W.beam = new T.MeshBasicMaterial({ color: 0xfff0c4, transparent: true, opacity: .3, depthWrite: false }); [[-6, 0], [3.4, 0], [12.8, 0]].forEach(a => { const g = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 7.6, 0, 0, 12.4, 0, 14, 0, 0, 0, 12.4, 0, 14, 4.8, 0, 14].map((v, i) => i % 3 === 2 ? v : v), 3)); const m = new T.Mesh(g, W.beam); W.beam.side = 2; m.position.set(a[0] - 11, -.105, 3); m.renderOrder = 1; s.add(m); });
   W.motes = []; for (let i = 0; i < 26; i++) { const m = new T.Sprite(new T.SpriteMaterial({ map: ptex('mote'), transparent: true, depthWrite: false, opacity: 0 })); m.scale.setScalar(.09 + R() * .08); m.raycast = () => { }; s.add(m); W.motes.push([m, (R() - .5) * 18, 1 + R() * 6, -3 + R() * 12, R() * 9]); }
+  W.deskG = new T.Group(); [...s.children].forEach(o => { if (!o.isLight && o !== W.sun.target && o !== W.sky) W.deskG.add(o); }); s.add(W.deskG);
   buildAlien();
   W.fx = []; W.halos = []; W.halos0 = W.halos0.map(h => { const m = new T.Sprite(new T.SpriteMaterial({ map: ptex('glow'), transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, opacity: 0 })); m.position.set(h[0], h[1], h[2]); m.scale.setScalar(h[3]); m.raycast = () => { }; s.add(m); return m; });
   W.resize();
@@ -67,7 +68,7 @@ W.live = (dt, t) => {
   W.birds.forEach((b, i) => { const u = (t * .035 + i * .035) % 1.6, day = 1 - W.night; b.visible = u < 1 && day > .4; b.position.set(-46 + u * 92, 16 + sin(u * 9 + i) * 1.6 + i * 1.1, -46 - i * 2); b.rotation.y = PI / 2; b.scale.setScalar(1.5); const f = sin(t * 7 + i * 2) * .6; b.w[0].rotation.z = -f; b.w[1].rotation.z = f; });
   W.beam.opacity = .3 * (1 - W.night) * (.9 + sin(t * .4) * .1); W.halos0.forEach(h => h.material.opacity = W.night * .42);
   W.motes.forEach(m => { const n = W.night > .5; m[0].position.set(m[1] + sin(t * .3 + m[4]) * 1.2, m[2] + sin(t * .4 + m[4] * 2) * .8, m[3] + cos(t * .25 + m[4]) * .9); m[0].material.opacity = n ? Math.max(0, sin(t * 1.4 + m[4] * 3)) * .9 : .4 + sin(t + m[4]) * .2; m[0].material.color.set(n ? 0xffe27a : 0xffffff); });
-  if (Math.random() < dt * 1.6) W.puff('steam', V3(12.4 + (Math.random() - .5) * 1.6, 4.8, -4.5), { s: .9, l: 3.2, w: .5, v: V3(0, .75, 0), a: .35 });
+  if (W.deskG.visible && Math.random() < dt * 1.6) W.puff('steam', V3(12.4 + (Math.random() - .5) * 1.6, 4.8, -4.5), { s: .9, l: 3.2, w: .5, v: V3(0, .75, 0), a: .35 });
 };
 
 /* ---- you ---- */
@@ -109,7 +110,7 @@ const _a = V3(), _b = V3(), _e = V3(); W.restY = 2.2; W.restX = 3.4;
 AL.sp = (n, v, w, z, dt) => { const s = AL.v[n] || (AL.v[n] = { x: v, v: 0 }), k = Math.max(1, Math.ceil(dt * w / .45)), h = dt / k; for (let i = 0; i < k; i++) { s.v += (w * w * (v - s.x) - 2 * z * w * s.v) * h; s.x += s.v * h; } return s.x; };
 AL.update = (dt, t, focus) => {
   AL.look.lerp(focus, 1 - Math.exp(-dt * 4)); if (AL.moodT > 0 && (AL.moodT -= dt) <= 0) AL.mood = 'smile'; const md = AL.lean > .5 && AL.mood === 'smile' ? 'focus' : AL.mood, m = AMOOD[md] || AMOOD.smile, F = AL.F, k = 1 - Math.exp(-dt * 11); for (const n of ['mc', 'mw', 'mo', 'b', 'by', 'ear', 'h', 'mx', 'ar']) F[n] += ((m[n] || 0) - F[n]) * k;
-  const br = sin(t * 1.25), ln = AL.sp('ln', AL.lean || 0, 5, .8, dt), lx = AL.look.x; AL.bd.scale.set(1 + br * .008, 1 + br * .012, 1 + br * .02); AL.g.position.x = AL.sp('gx', clamp(lx * .13, -1, 1), 3, .9, dt); AL.g.position.z = -6.7 + ln * .9; AL.g.position.y = -1.75 + br * .03 - ln * .25;
+  const br = sin(t * 1.25), ln = AL.sp('ln', AL.lean || 0, 5, .8, dt), lx = AL.look.x; AL.bd.scale.set(1 + br * .008, 1 + br * .012, 1 + br * .02); AL.g.position.x = AL.sp('gx', clamp(lx * .13, -1, 1), 3, .9, dt); AL.g.position.z = -6.7 + ln * .9; AL.g.position.y = -1.75 - (AL.drop || 0) + br * .03 - ln * .25;
   const hd = AL.head, tilt = md === 'worry' ? .13 : md === 'focus' ? sin(t * .7) * .1 : md === 'oh' ? -.05 : sin(t * .45) * .05; hd.rotation.set(AL.sp('hx', .24 + ln * .14 + (md === 'joy' ? sin(t * 9) * .05 : 0), 6, .55, dt), AL.sp('hy', clamp(lx * .06, -.45, .45), 5, .6, dt), AL.sp('hz', tilt, 5, .5, dt)); hd.position.y = 6.1 + br * .05; const vy = AL.v.hx.v, vz = AL.v.hz.v + AL.v.hy.v * .6;
   AL.fins.forEach((f, i) => { const s = i ? 1 : -1; f.rotation.z = s * AL.sp('ear' + i, F.ear + sin(t * 1.7 + i) * .05 + (t % 7.3 < .25 && i ? .25 : 0) - vz * s * .12, 9, .3, dt); f.rotation.y = AL.sp('ey' + i, vy * .2, 8, .35, dt); }); AL.stalk.rotation.z = AL.sp('s1', sin(t * 1.4) * .06 - vz * .35, 9, .22, dt); AL.stalk.rotation.x = AL.sp('s2', sin(t * 1.1) * .05 - vy * .5, 9, .22, dt); AL.tip.rotation.z = AL.sp('s3', AL.stalk.rotation.z * 1.6, 11, .16, dt); AL.tip.rotation.x = AL.sp('s4', AL.stalk.rotation.x * 1.6, 11, .16, dt); AL.bulb.scale.setScalar(.34 * (1 + sin(t * 2.6) * .04 + (md === 'joy' || md === 'oh' ? .15 : 0)));
   AL.gt -= dt; if (AL.gt < 0) { AL.gt = .8 + Math.random() * 2; AL.jx = (Math.random() - .5) * .14; AL.jy = (Math.random() - .5) * .08; } const gx = clamp((lx - AL.g.position.x) * .045 - hd.rotation.y * .25, -.3, .3) + (AL.jx || 0), gy = -.1 + clamp(AL.look.z * -.015, -.12, .05) + (AL.jy || 0); AL.gx += (gx - AL.gx) * Math.min(1, dt * 14); AL.gy += (gy - AL.gy) * Math.min(1, dt * 14);
@@ -117,11 +118,11 @@ AL.update = (dt, t, focus) => {
   AL.brows.forEach((b, i) => { const s = i ? 1 : -1; b.set(b.x + AL.gx * .4, 2.72 + F.by, .36, 0, .05, .13, .02, -s * F.b * -1); }); const my = .86; AL.lips.set((F.mx || 0) + AL.gx * .3, my + F.mc * .4, F.mw, F.mo, -F.mc, .085, .03, F.mx ? .12 : 0); AL.tong.m.visible = F.mo > .1; if (F.mo > .1) AL.tong.set(AL.gx * .3, my - F.mc * .5 - F.mo * .6, F.mw * .55, F.mo * .3, 0, .02, .045);
   hd.updateWorldMatrix(true, false); hd.localToWorld(AL.face.set(0, 1.9, 1.8));
   AL.hands.forEach(h => {
-    const s = h.s; if (!h.busy) { h.tap += dt; const u = h.tap % 11, dr = u < 1.5; h.tgt.set(s * W.restX, W.restY - .38 + br * .03 - ln * .1, -2.72); h.grip = .12; h.dr = dr ? sin(u / 1.5 * PI) : 0; } else h.dr = 0;
+    const s = h.s; if (!h.busy) { h.tap += dt; const u = h.tap % 11, dr = u < 1.5; h.tgt.set(s * W.restX, W.restY - .38 + br * .03 - ln * .1, (W.restZ || -2.75) + .03); h.grip = .12; h.dr = dr ? sin(u / 1.5 * PI) : 0; } else h.dr = 0;
     const w = (h.spd || 7) * 1.75, n = Math.max(1, Math.ceil(dt * w / .4)), dd = dt / n; for (let i = 0; i < n; i++) { _a.subVectors(h.tgt, h.pos).multiplyScalar(w * w).addScaledVector(h.vel, -2 * .82 * w); h.vel.addScaledVector(_a, dd); h.pos.addScaledVector(h.vel, dd); } const gw = 22, gn = Math.max(1, Math.ceil(dt * gw / .4)); for (let i = 0; i < gn; i++) { h.gv += ((h.grip - h.g) * gw * gw - 2 * .55 * gw * h.gv) * dt / gn; h.g += h.gv * dt / gn; }
     h.up = lerp(h.up || 0, h.wave ? 1 : 0, Math.min(1, dt * 7)); h.rx = lerp(h.rx, (h.busy ? .12 : .28) + clamp(h.vel.z * .02, -.3, .3), Math.min(1, dt * 10)); h.rz = lerp(h.rz, clamp(-h.vel.x * .025, -.35, .35), Math.min(1, dt * 10)); h.H.position.copy(h.pos); h.H.rotation.set(h.rx + h.up * .2, s * .12, h.rz * (1 + h.up) + h.up * PI * .93 * s);
     h.fing.forEach((f, i) => { const r = sin(h.tap * 9 - i * 1.1 * s) * .5 + .5; f.rotation.x = .08 - h.g * .5 - h.dr * r * .45 + (h.busy ? 0 : sin(t * .9 + i) * .04); f.k.rotation.x = .12 + h.g * .75 + h.dr * r * .25; f.rotation.z = (i - 1) * .16 * (1 - h.g); }); h.th.rotation.set(-.1 + h.g * .2, 0, -s * (.45 - h.g * .85));
-    _a.set(AL.g.position.x + s * 2.7, 1.5 + br * .03, AL.g.position.z + .1); _b.copy(h.pos).add(_e.set(0, 2.42, -.1).applyEuler(h.H.rotation)); const d = _b.distanceTo(_a); _e.addVectors(_a, _b).multiplyScalar(.5); _e.x += s * Math.max(.7, 4.4 - d * .28); _e.y += Math.max(.8, 2.6 - d * .12); h.sl.set(_a, _e, _b);
+    _a.set(AL.g.position.x + s * 2.7, 1.5 - (AL.drop || 0) + br * .03, AL.g.position.z + .1); _b.copy(h.pos).add(_e.set(0, 2.42, -.1).applyEuler(h.H.rotation)); const d = _b.distanceTo(_a); _e.addVectors(_a, _b).multiplyScalar(.5); _e.x += s * Math.max(.7, 4.4 - d * .28); _e.y += Math.max(.8, 2.6 - d * .12); h.sl.set(_a, _e, _b);
   });
 };
 AL.feel = (m, d = 3) => { AL.mood = m; AL.moodT = d; };
@@ -136,7 +137,7 @@ const LOOK = [
 const FLOORS = { 3: 0xb9d9d6, 4: 0xeed9a8, 5: 0xc3cf9f, 6: 0xc9ab8a, 7: 0xcdbbd6, 8: 0x8f9cc4 }, WALLS = { 3: 0x8fc0c0, 4: 0xefcf8e, 5: 0xb5c99a, 6: 0xd3a98a, 7: 0xbfa8cf, 8: 0x7c8abc };
 W.buildHab = (tier, rooms) => {
   if (W.hab) { W.scene.remove(W.hab); unbake(W.hab); }
-  const g = W.hab = new T.Group(), L = LOOK[tier], own = i => i >= 0 && i < rooms; W.scene.add(g); W.tier = tier; W.rooms = rooms;
+  W.big = 0; const g = W.hab = new T.Group(), L = LOOK[tier], own = i => i >= 0 && i < rooms; W.scene.add(g); W.tier = tier; W.rooms = rooms;
   const at = (c, r) => CELL.findIndex(a => a[0] === c && a[1] === r);
   const maxR = Math.max(...CELL.slice(0, rooms).map(a => a[1])); W.frontZ = maxR * RW + HALF;
   const xs = CELL.slice(0, rooms).map(a => (a[0] - 1) * RW); W.minX = Math.min(...xs) - HALF; W.maxX = Math.max(...xs) + HALF;
@@ -200,7 +201,7 @@ W.buyer = side => {
 };
 
 /* security: everything you add to keep them in */
-const FRONTS = () => { const o = []; for (let i = 0; i < W.rooms; i++) { const [c, r] = CELL[i], b = CELL.findIndex(a => a[0] === c && a[1] === r + 1); if (b < 0 || b >= W.rooms) o.push({ i, x: rc(i).x, z: rc(i).z + HALF }); } return o; };
+const FRONTS = () => { if (W.big) return [{ i: 0, x: -2.5, z: HALF }, { i: 1, x: 2.5, z: HALF }]; const o = []; for (let i = 0; i < W.rooms; i++) { const [c, r] = CELL[i], b = CELL.findIndex(a => a[0] === c && a[1] === r + 1); if (b < 0 || b >= W.rooms) o.push({ i, x: rc(i).x, z: rc(i).z + HALF }); } return o; };
 W.secure = sec => {
   if (W.secG) { W.scene.remove(W.secG); unbake(W.secG); } const g = W.secG = new T.Group(), L = LOOK[W.tier], add = (...o) => o.forEach(m => g.add(m)); W.scene.add(g); if (!sec) return; const pane = M(0xcfeeee, { transparent: true, opacity: .3, depthWrite: false }), wl = sec.wall || 0, H = L.front + wl * .36; W.fenceH = H;
   FRONTS().forEach(f => {
@@ -243,7 +244,7 @@ function boxDeco(g, rooms, L) {
 }
 /* your human keeps count of the days, and later draws you */
 W.marks = () => {
-  if (typeof S === 'undefined' || !S || !W.hab) return; if (W.tally) { W.hab.remove(W.tally); unbake(W.tally); } const g = new T.Group(), ink = W.tier ? 0x8a7f78 : 0x6b4632, z = -HALF + .02, x0 = .95, y0 = W.tier ? .8 : .95, n = Math.min(25, S.day);
+  if (typeof S === 'undefined' || !S || !W.hab || W.big) return; if (W.tally) { W.hab.remove(W.tally); unbake(W.tally); } const g = new T.Group(), ink = W.tier ? 0x8a7f78 : 0x6b4632, z = -HALF + .02, x0 = .95, y0 = W.tier ? .8 : .95, n = Math.min(25, S.day);
   for (let i = 0; i < n; i++) { const k = Math.floor(i / 5), q = i % 5, x = x0 + (k % 3) * .42, y = y0 - Math.floor(k / 3) * .3; g.add(noCast(q === 4 ? rot(box(.38, .022, .01, ink, x + .1, y, z), 0, 0, .5) : rot(box(.022, .2, .01, ink, x + q * .07, y, z), 0, 0, (i * 7 % 5 - 2) * .05))); }
   if (S.solved.length > 5) { const x = -.35, y = W.tier ? .82 : .92; g.add(noCast(tor(.17, .012, C.coral, x, y, z)), noCast(sph(.022, C.coral, x - .06, y + .02, z, 1, 1, .4, 6)), noCast(sph(.022, C.coral, x + .06, y + .02, z, 1, 1, .4, 6)), noCast(sph(.022, C.coral, x, y + .07, z, 1, 1, .4, 6)), noCast(rot(tor(.07, .01, C.coral, x, y - .04, z, PI, 10), 0, 0, PI)), noCast(rot(box(.012, .14, .01, C.coral, x + .02, y + .24, z), 0, 0, -.2)), noCast(rot(box(.2, .012, .01, C.coral, x - .26, y, z), 0, 0, .3)), noCast(rot(box(.2, .012, .01, C.coral, x + .26, y, z), 0, 0, -.3))); }
   W.tally = bake(g); W.hab.add(g);
@@ -259,7 +260,7 @@ W.light = t => {
   W.sky.material.color.copy(cA.set(a[1])).lerp(cB.set(b[1]), u); W.amb.color.copy(cA.set(a[2])).lerp(cB.set(b[2]), u); W.sun.color.copy(cA.set(a[3])).lerp(cB.set(b[3]), u);
   W.amb.intensity = lerp(a[4], b[4], u) * PI; W.sun.intensity = lerp(a[5], b[5], u) * PI;
   W.night = t > .66 && t < .76 ? (t - .66) / .1 : t >= .76 && t < .94 ? 1 : t >= .94 ? 1 - (t - .94) / .06 : 0;
-  W.stars.material.opacity = W.night; W.earth.material.opacity = W.night; W.moons.forEach(m => m.material.opacity = .25 + .75 * W.night); W.scene.background = W.sky.material.color;
+  W.stars.material.opacity = W.night; W.earth.material.opacity = W.night; W.moons.forEach(m => m.material.opacity = .25 + .75 * W.night); W.scene.background = W.bgDark ? (W.darkC || (W.darkC = new T.Color(0x39424f))) : W.sky.material.color; if (W.bedHalo) W.bedHalo.material.opacity = .12 + W.night * .5;
   W.halos.forEach(h => h.material.opacity = W.night * .34);
 };
 
