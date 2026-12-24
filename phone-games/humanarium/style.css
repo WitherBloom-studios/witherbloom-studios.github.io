@@ -24,6 +24,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar b{display:block;height:100%;background:var(--coral);border-radius:9px;transition:width .5s}
 .sq{width:44px;padding:0;justify-content:center;font-size:19px;margin-left:auto}
 #goal{align-self:flex-start;margin-top:8px;background:var(--teal);color:#fffaf0;border-radius:14px;padding:8px 13px;font-size:15px;max-width:min(430px,100%)}
+#b-mission{align-self:flex-start;margin-top:6px;background:var(--paper);border-radius:14px;min-height:38px;padding:6px 12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px;text-align:left;max-width:min(430px,100%);line-height:1.25}#b-mission[hidden]{display:none}#b-mission .ic{color:#c98a1e}#b-mission>b{color:var(--coral);white-space:nowrap}.mini #b-mission{display:none}
+button.who{text-align:left}.who .ic{width:14px;height:14px;color:var(--teal);align-self:center;margin-right:auto}.who .ic[hidden]{display:none}
+.badge.alert{background:var(--coral);color:#fffaf0;animation:shake .35s infinite alternate}@keyframes shake{from{rotate:-7deg}to{rotate:7deg}}
+.tag-price.fix{background:var(--coral);color:#fffaf0}
+.ms{display:flex;gap:10px;align-items:center;padding:9px 0}.ms span{flex:1;min-width:0}.ms em{font-style:normal;font-weight:800;white-space:nowrap}.ms.done{color:var(--soft);padding:5px 0;font-size:15px}.ms.done .ic{color:var(--teal)}.ms.now{background:#fffaf0;border-radius:16px;padding:12px 14px;margin:4px 0 6px}.ms.now>.ic{color:#c98a1e;font-size:22px}.ms.now .bar{display:block;margin-top:7px}.ms.now span>b{display:block;font-weight:800}.ms .z{background:var(--sun);padding:6px 9px;border-radius:12px}
+.row u{text-decoration:none;color:var(--coral);letter-spacing:.1em;font-size:13px;margin-left:4px;white-space:nowrap}
 #timer{display:none;height:12px;margin-top:8px;max-width:430px;border-radius:9px;background:#fbf3d9;overflow:hidden}#timer.on{display:block}#timer b{display:block;height:100%;width:0;background:var(--sun)}
 #meters{margin-top:8px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
 .meter{display:flex;align-items:center;gap:6px;background:#fbf3d9;border-radius:10px;padding:4px 8px 4px 6px;font-size:15px;color:var(--teal)}

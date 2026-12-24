@@ -16,6 +16,7 @@ It starts in an empty cardboard box. Watch what it does, work out what it needs,
 - **Tap** an empty bowl or cup to refill it.
 - **Sell** things: hold an object, drag it out onto the table in front, and a neighbor buys it.
 - After the fourth room you can adopt a **friend** for your human.
+- Once you have two pets they each get **missions**, and they start plotting **breakouts**. Catch them, tap **Fix** on the damage, and buy security in Habitat.
 - Add rooms one at a time, then move up: Cardboard Box, Wooden Pen, Little House, Humanarium.
 
 Computer keys: `W` or `Space` watch, `G` give, `B` guide, `S` shop, `H` habitat. Drag to look around, scroll to zoom.

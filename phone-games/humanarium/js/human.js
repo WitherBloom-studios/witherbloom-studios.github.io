@@ -144,6 +144,11 @@ faces.grin = faces.joy; faces.frown = faces.sad;
 const SITL = { seat: 1, L: -1.45, r: -1.45, Lk: 1.4, rk: 1.4, Lo: .1, rO: .1 };
 const sitY = -.44;
 const poses = {
+  /* breaking out */
+  paraglide: t => ({ free: 1, lx: -2.9, Rx: -2.9, lo: .35, ro: .35, le: -.1, Re: -.1, lg: 1, rg: 1, L: -.5 + sin(t * 5) * .25, r: -.5 - sin(t * 5) * .25, Lk: .8, rk: .8, tz: sin(t * 2.4) * .12, k: 14, f: 'joy' }),
+  hoist: t => ({ L: -.32, r: -.32, Lk: .6, rk: .6, Lo: .16, rO: .16, tx: .05, bx: sin(t * 3) * .025, lx: -2.7, Rx: -2.7, lo: .45, ro: .45, le: -1.2, Re: -1.2, lg: .7, rg: .7, hx: -.12, nolook: 1, k: 15, f: 'strain' }),
+  innocent: t => ({ lx: .55, Rx: .55, le: -.5, Re: -.5, hx: -.35, hz: sin(t * 1.6) * .16, pz: sin(t * 1.6) * .06, nolook: 1, k: 14, f: 'oh' }),
+  slump: t => ({ ...SITL, y: sitY, L: -1.4, r: -1.4, Lk: .15, rk: .15, tx: .2, hx: .2, hz: sin(t * 7) * .08, lx: -.3, Rx: -.3, k: 14, f: 'sad' }),
   /* for two */
   five: t => { const u = t % 2.7, a = ss(.62, .92, u) * (1 - ss(1.0, 1.3, u)); return { y: Math.max(0, sin(ss(.6, 1.25, u) * PI)) * .24, sq: u < .6 ? -ss(.3, .55, u) * .07 : 0, L: -.1 - a * .3, r: -.1, Lk: .2 + ss(.3, .55, u) * .5 * (1 - ss(.6, .8, u)), rk: .2 + ss(.3, .55, u) * .5 * (1 - ss(.6, .8, u)), lx: kf(u, [0, -.3], [.55, .7], [.92, -2.25], [1.05, -2.2], [1.5, -.4], [2.7, -.3]), Rx: kf(u, [0, -.3], [.55, .7], [.92, -2.25], [1.05, -2.2], [1.5, -.4], [2.7, -.3]), le: kf(u, [0, -.6], [.55, -.9], [.92, -.15], [1.05, -.35], [1.5, -.8], [2.7, -.6]), Re: kf(u, [0, -.6], [.55, -.9], [.92, -.15], [1.05, -.35], [1.5, -.8], [2.7, -.6]), lo: .08, ro: .08, lg: 0, rg: 0, tx: kf(u, [0, 0], [.55, -.1], [.92, .12], [1.4, -.04], [2.7, 0]), k: 27, f: u > .7 && u < 2 ? 'joy' : 'smile' }; },
   hugDuo: t => ({ tx: .13, bz: .03, lx: -1.42, Rx: -1.42, le: -.5, Re: -.5, lez: .62, rez: -.62, lo: .22, ro: .22, hz: .24, hx: .1, pz: sin(t * 1.9) * .05, tz: sin(t * 1.9) * .06, L: -.05, r: -.05, Lk: .1, rk: .1, lg: .5, rg: .5, nolook: 1, k: 9, f: 'happy' }),

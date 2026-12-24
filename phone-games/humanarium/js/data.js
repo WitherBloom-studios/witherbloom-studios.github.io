@@ -184,3 +184,29 @@ D.useNotes = {
 };
 D.words = {ME:0,YOU:2,WANT:1,THIS:3,GOOD:4,WHAT:5,BIG:6,HAND:7,NO:2,IS:8,MY:9,THE:6};
 D.babble = ['blib','snorf','wubba','fleem','tok','grubble','nim','posh','quonk','dreeb','lum','zatch','merp','hoob','vint','skree'];
+
+/* Missions. k: pet, watch, use (item), own (item), duo, trust. {n} is the pet's name. */
+D.missions = {
+  juniper:[{k:'pet',n:3,t:'Pet {n} so it settles in',z:30},{k:'use',id:'fun',n:2,t:'Let {n} test the toy',z:40},{k:'own',id:'lamp',n:1,t:'{n} wants a lamp to take apart',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'tramp',n:2,t:'{n} has ideas about a trampoline',z:80},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  otis:[{k:'pet',n:3,t:'Pet {n}. It may sniff you for snacks',z:30},{k:'use',id:'food',n:3,t:'Let {n} eat',z:40},{k:'own',id:'fern',n:1,t:'{n} wants a fern. Not as a salad, it says',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'cook',n:2,t:'Let {n} loose in the kitchen',z:80},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  mabel:[{k:'watch',n:3,t:'Watch {n}. It is watching you back',z:30},{k:'own',id:'rug',n:1,t:'{n} says the floor is cold. Get a rug',z:40},{k:'use',id:'sit',n:3,t:'Let {n} have a good sit',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'radio',n:2,t:'{n} would like some decent music',z:80},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}],
+  kit:[{k:'pet',n:3,t:'Pet {n}, slowly',z:30},{k:'watch',n:4,t:'Find out what {n} is up to',z:40},{k:'own',id:'easel',n:1,t:'{n} wants a picture to stare at',z:60},{k:'duo',n:3,t:'Watch the two of them together',z:60},{k:'use',id:'snail',n:2,t:'{n} would like a pet. For your pet',z:80},{k:'trust',n:60,t:'Earn the trust of {n}',z:120}]
+};
+D.favors = [{k:'pet',n:4,t:'{n} would like more petting',z:45},{k:'watch',n:5,t:'{n} has been practicing. Watch',z:55},{k:'duo',n:3,t:'Watch them get along',z:60},{k:'use',id:'food',n:3,t:'Keep {n} fed',z:50}];
+
+/* Ways out, what stops each one, and what it leaves broken */
+D.breakouts = {
+  climb:{sec:'wall',work:'scheme',d:4,fix:1,out:'{n} climbed right over the front wall.',foil:'{n} jumped for the top, missed, and pretended to be stretching.'},
+  boost:{sec:'wall',work:'climb',d:5,pair:1,out:'They stood on each other. They made a TALLER human.',foil:'Two humans high is still not high enough.'},
+  ladder:{sec:'rim',work:'hammer',d:7,fix:1,out:'{n} built a ladder. From MY matchsticks.',foil:'{n} reached the top, met the spinning rail, and arrived back at the bottom.'},
+  dig:{sec:'floor',work:'garden',d:8,fix:1,out:'{n} dug a tunnel. With a spoon.',foil:'{n} dug down, hit metal, and looked at the spoon for a long time.'},
+  saw:{sec:'patch',work:'sweep',d:7,fix:1,out:'{n} cut a tiny door in the wall. It is quite well made.',foil:'{n} sawed for ages. The steel did not notice.'},
+  bounce:{sec:'net',work:'bounce',d:5,needs:'tramp',out:'{n} left by trampoline. With a napkin for a parachute.',foil:'{n} bounced up, rang every bell on the way, and came down embarrassed.'}
+};
+D.security = [
+  {id:'wall',n:'Taller Walls',t:'Stops climbing and standing on each other',cost:[50,110,190]},
+  {id:'floor',n:'Metal Floor Plates',t:'Stops tunnels',cost:[45,100,180]},
+  {id:'patch',n:'Steel Braces',t:'Stops sawing through the wall',cost:[45,100,180]},
+  {id:'rim',n:'Spinning Rail',t:'Stops ladders',cost:[45,100,180]},
+  {id:'net',n:'Bell Strings',t:'Stops trampoline launches',cost:[40,90,160]}
+];

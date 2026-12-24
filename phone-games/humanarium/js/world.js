@@ -199,6 +199,28 @@ W.buyer = side => {
   return { set(p, g, dt) { if (!init) { last.copy(p); init = 1; } const vx = clamp((p.x - last.x) / Math.max(dt, .005) * -.02, -.4, .4); last.copy(p); H.position.set(p.x, p.y - .35, p.z); H.rotation.z = lerp(H.rotation.z, vx, .2); F.forEach((f, i) => { const o = 1 - g; f.rotation.x = i === 3 ? .55 * o - .12 * g : -.5 * o + .12 * g; f.rotation.z = (i === 3 ? 0 : i - 1) * (.3 * o); }); sl.set(V3(W.cx + side * 19, 7.5, p.z + 3), V3(p.x + side * 6, p.y + 6.5, p.z + 1), V3(p.x - sin(H.rotation.z) * 2.2, p.y + 2.1, p.z)); }, done() { W.scene.remove(H, sl.m); unbake(H); sl.m.geometry.dispose(); } };
 };
 
+/* security: everything you add to keep them in */
+const FRONTS = () => { const o = []; for (let i = 0; i < W.rooms; i++) { const [c, r] = CELL[i], b = CELL.findIndex(a => a[0] === c && a[1] === r + 1); if (b < 0 || b >= W.rooms) o.push({ i, x: rc(i).x, z: rc(i).z + HALF }); } return o; };
+W.secure = sec => {
+  if (W.secG) { W.scene.remove(W.secG); unbake(W.secG); } const g = W.secG = new T.Group(), L = LOOK[W.tier], add = (...o) => o.forEach(m => g.add(m)); W.scene.add(g); if (!sec) return; const pane = M(0xcfeeee, { transparent: true, opacity: .3, depthWrite: false }), wl = sec.wall || 0, H = L.front + wl * .36; W.fenceH = H;
+  FRONTS().forEach(f => {
+    const z = f.z + L.t / 2; if (wl) { add(noCast(box(RW, wl * .36, .05, pane, f.x, L.front + wl * .18, z)), box(RW + .1, .09, .13, W.tier === 3 ? C.sun : C.teal, f.x, H, z)); for (let k = 0; k <= 4; k++) add(box(.08, wl * .36, .1, W.tier === 3 ? C.sun : C.tealD, f.x - HALF + k * 1.25, L.front + wl * .18, z)); }
+    if (sec.rim) { const q = .07 + sec.rim * .025; add(rot(cyl(q, q, RW, C.cream, f.x, H + .1 + q, z, 14), 0, 0, PI / 2)); for (let k = 0; k < 8; k++) add(noCast(rot(cyl(q + .006, q + .006, .16, C.coral, f.x - 2.2 + k * .63, H + .1 + q, z, 14), 0, 0, PI / 2))); }
+    if (sec.patch) { const n = [0, 2, 4, 6][sec.patch]; for (let k = 0; k < n; k++) { const x = f.x - 2.1 + k * (4.2 / (n - 1)); add(noCast(box(.42, L.front * .8, .03, C.steel, x, L.front * .5, f.z + L.t + .03)), noCast(sph(.035, 0x7e8d94, x - .13, L.front * .72, f.z + L.t + .05, 1, 1, .6, 7)), noCast(sph(.035, 0x7e8d94, x + .13, L.front * .28, f.z + L.t + .05, 1, 1, .6, 7))); } }
+    if (sec.floor) { const n = sec.floor; for (let k = 0; k < 4; k++) for (let j = 0; j < n; j++) { const x = f.x - 1.8 + k * 1.2, zz = f.z - .5 - j * .85; add(noCast(box(1.1, .012, .76, j % 2 ? 0xb4c1c6 : C.steel, x, .008, zz))); [[-.45, -.28], [.45, -.28], [-.45, .28], [.45, .28]].forEach(p => add(noCast(cyl(.03, .03, .012, 0x7e8d94, x + p[0], .016, zz + p[1], 7)))); } }
+  });
+  if (sec.net) { const n = 2 + sec.net * 2, z0 = -HALF, z1 = W.frontZ, len = z1 - z0; for (let k = 0; k < n; k++) { const x = W.minX + (k + .5) / n * (W.maxX - W.minX), a = L.H, b = H; const s = cyl(.013, .013, Math.hypot(len, a - b), C.coral, x, (a + b) / 2, (z0 + z1) / 2, 5); s.rotation.x = PI / 2 + Math.atan2(a - b, len); if (FRONTS().some(f => abs(f.x - x) < HALF && f.z === z1)) { add(noCast(s)); for (let j = 1; j < 4; j++) { const u = j / 4; add(noCast(cyl(.03, .085, .12, C.sun, x, lerp(a, b, u) - .08, lerp(z0, z1, u), 9))); } } } }
+  bake(g);
+};
+/* what they leave behind */
+W.damage = (m, x, z) => {
+  const g = new T.Group(), L = LOOK[W.tier], h = Math.min(.5, L.front + .02), dirt = 0x7a5b42; if (m === 'dig') { g.add(noCast(cyl(.42, .42, .02, 0x2b2430, x, .02, z, 20)), noCast(cyl(.4, .4, .02, 0x2b2430, x + 1.1, -.1, W.frontZ + 1.25, 20))); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.28, q = .1 + (i * 7 % 5) * .018; g.add(sph(q, i % 2 ? dirt : 0x8f6d50, x + cos(a) * .5, .04, z + sin(a) * .5, 1, .8, 1, 7), sph(q, i % 2 ? dirt : 0x8f6d50, x + 1.1 + cos(a) * .48, -.07, W.frontZ + 1.25 + sin(a) * .48, 1, .8, 1, 7)); } g.add(rot(cyl(.02, .02, .5, C.steel, x + .62, .2, z + .1, 6), 0, 0, -.4), sph(.08, C.steel, x + .72, .44, z + .1, .7, 1, .4, 9)); }
+  if (m === 'saw') { const zz = W.frontZ + L.t / 2; g.add(noCast(box(.78, h, L.t + .05, 0x2b2430, x, h / 2, zz)), rot(box(.74, h * .95, .06, W.tier ? C.woodL : C.card, x + .75, h * .45, W.frontZ + L.t + .2), .25, -.6, 0)); for (let i = 0; i < 12; i++) g.add(noCast(box(.06, .03, .05, C.woodL, x - .5 + (i * .37 % 1), .02, W.frontZ - .15 - (i * .23 % .5)))); }
+  if (m === 'ladder') { const top = (W.fenceH || L.front) + .15, z0 = W.frontZ - .75, z1 = W.frontZ - .02, len = Math.hypot(z1 - z0, top), a = Math.atan2(z1 - z0, top); [-.2, .2].forEach(k => g.add(rot(box(.06, len, .06, C.woodL, x + k, top / 2, (z0 + z1) / 2), a), sph(.05, C.coral, x + k, top, z1, 1, 1, 1, 8))); for (let i = 1; i < 6; i++) { const u = i / 6; g.add(box(.42, .045, .05, C.woodL, x, top * u, lerp(z0, z1, u) - .03)); } }
+  if (m === 'climb') { const zz = W.frontZ + L.t / 2; g.add(rot(box(1.1, .12, .12, W.tier ? C.woodL : 0xdcb083, x + .1, L.front + .12, zz + .1), 0, .12, -.32), noCast(box(.9, .1, L.t + .03, 0x5b4238, x, L.front - .04, zz)), rot(box(.3, .04, .1, C.woodD, x - .6, -.08, zz + .6), 0, .7, 0)); }
+  const o = bake(g); W.scene.add(o); return o;
+};
+
 /* pictures, shelves and hooks, so walls are not just walls */
 const frameZ = (w, h, c, ...o) => { const f = grp(box(w, h, .07, C.woodD, 0, 0, 0), noCast(box(w - .1, h - .1, .075, C.cream, 0, 0, .004)), noCast(box(w - .2, h - .2, .08, c, 0, 0, .006))); o.forEach(m => f.add(noCast(m))); return f; };
 function roomDeco(g, tier, rooms, L) {
