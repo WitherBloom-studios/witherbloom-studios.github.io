@@ -33,6 +33,6 @@ The game saves by itself in your browser.
 
 - `js/data.js`: every need, clue, item, room, price and habit. The easiest place to add your own.
 - `js/models.js`: item models. `js/human.js`: humans and their animations.
-- `js/world.js`: the alien, the room and the habitats. `js/wall.js`: the Wall. `js/life.js`: habits, tastes, the menu and the wardrobe. `js/fun.js`: winter, visitors and the show. `js/vet.js`: the vet. `js/out.js`: tricks and walks. `js/game.js`: the game itself.
+- `js/world.js`: the alien, the room and the habitats. `js/wall.js`: the Wall. `js/life.js`: habits, tastes, the menu and the wardrobe. `js/fun.js`: winter, visitors and the show. `js/vet.js`: the vet. `js/out.js`: tricks and walks. `js/beds.js`: beds for two. `js/game.js`: the game itself.
 
 A Witherbloom Studios game. Concept inspired by the "pet human" animations of @papermoonclips. All characters, art, sound and writing here are original. 3D drawing uses [three.js](https://threejs.org) (MIT license, see `js/three-LICENSE.txt`).
