@@ -42,3 +42,5 @@ A Witherbloom Studios game. Concept inspired by the "pet human" animations of @p
 
 - Turn furniture: tap or move an item, then press **Turn** (or **R** on a keyboard, or tap a second finger while holding it).
 - When something new arrives, every human comes to look and reacts in its own way.
+- Pet shop: twelve tiny animals, bought for a specific human. Each human loves, likes and dislikes different ones.
+- Items can sit flush against every wall.
