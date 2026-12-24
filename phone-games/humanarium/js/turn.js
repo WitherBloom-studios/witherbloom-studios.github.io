@@ -59,9 +59,9 @@ const Crowd = {
   react(good, o = {}) { // each in its own way, one after the other
     const n = this.now; this.now = null; if (!n) return 0; let k = 0;
     n.who.forEach((a, i) => after(.12 + i * .28, () => {
-      if (a.mode !== 'free' || !a.task || a.task.kind !== 'crowd') return; const p = a.h.pos, A = D.about[a.def.id] || {}, love = good && (o.thing && A.thing === o.thing || o.dish && (A.loves || []).includes(o.dish)), hate = o.dish && (A.hates || []).includes(o.dish), h = [...a.def.id].reduce((s, c) => s * 7 + c.charCodeAt(0), i) % 97;
+      if (a.mode !== 'free' || !a.task || a.task.kind !== 'crowd') return; const p = a.h.pos, A = D.about[a.def.id] || {}, love = good && (o.pet && petTaste(a.def.id, o.pet) === 3 || o.thing && A.thing === o.thing || o.dish && (A.loves || []).includes(o.dish)), hate = o.dish && (A.hates || []).includes(o.dish), h = [...a.def.id].reduce((s, c) => s * 7 + c.charCodeAt(0), i) % 97;
       const P = love ? 'cheer' : hate ? 'yuck' : good ? ['cheer', 'dance', 'wave', 'nod'][(h + S.day + i) % 4] : ['shrug', 'refuse', 'shrug'][(h + i) % 3], you = good && !hate && P !== 'nod' && P !== 'dance';
-      a.go(p.x, p.z, { pose: P, kind: 'idle', dur: love ? 3.4 : 2.4 + (h % 5) * .16, you, face: you ? undefined : n.at, faceOther: you ? 0 : 1, words: love ? ['MY', 'MY', 'MY'] : hate ? ['NO', 'NO'] : i < 2 ? (o.dish ? ['ME', 'WANT'] : good ? [pick(['GOOD', 'BIG']), 'THIS'] : ['WHAT']) : undefined });
+      a.go(p.x, p.z, { pose: P, kind: 'idle', dur: love ? 3.4 : 2.4 + (h % 5) * .16, you, face: you ? undefined : n.at, faceOther: you ? 0 : 1, end: () => { if (o.thing && good && live(o.thing) && a.mode === 'free' && !(a.guest && a.guest.visit)) { const q = mNow(a); if (q.k === 'use' && q.id === o.thing && !busyBy(o.thing, a)) a.use(o.thing); } }, words: love ? ['MY', 'MY', 'MY'] : hate ? ['NO', 'NO'] : i < 2 ? (o.dish ? ['ME', 'WANT'] : good ? [pick(['GOOD', 'BIG']), 'THIS'] : ['WHAT']) : undefined });
       if (love) { for (let j = 0; j < 3; j++) after(j * .2, () => W.puff('heart', headPos(a), { s: .3, l: 1.6 })); trust(1, a); } else if (good && !hate) trust(.4, a);
     })); k = n.who.length; return k;
   },

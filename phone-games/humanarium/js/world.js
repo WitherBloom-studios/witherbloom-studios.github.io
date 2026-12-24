@@ -298,5 +298,5 @@ const Thumb = { cache: {}, face(id) { // a little portrait
   if (id.startsWith('h:')) return this.face(id); if (this.cache[id]) return this.cache[id];
   if (!this.r) { this.r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); this.r.setSize(192, 192); this.s = new T.Scene(); this.s.add(new T.AmbientLight(0xf6f1ff, .64 * PI)); const d = new T.DirectionalLight(0xfffaf0, .43 * PI); d.position.set(-4, 8, 6); this.s.add(d); this.c = new T.PerspectiveCamera(24, 1, .1, 60); }
   const o = (G[(D.items[id] && D.items[id].alias) || id] || G.button)(); this.s.add(o); const b = new T.Box3().setFromObject(o), c = b.getCenter(V3()), r = b.getSize(V3()).length() / 2;
-  this.c.position.set(c.x - r * .9, c.y + r * 2.4, c.z + r * 4.6); this.c.lookAt(c); this.r.render(this.s, this.c); this.s.remove(o); return this.cache[id] = this.r.domElement.toDataURL();
+  const q = id.startsWith('pet:') ? .74 : 1; this.c.position.set(c.x - r * .9 * q, c.y + r * (q < 1 ? 1.35 : 2.4), c.z + r * 4.6 * q); this.c.lookAt(c); this.r.render(this.s, this.c); this.s.remove(o); return this.cache[id] = this.r.domElement.toDataURL();
 } };
