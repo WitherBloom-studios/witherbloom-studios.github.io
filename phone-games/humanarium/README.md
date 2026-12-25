@@ -85,3 +85,8 @@ A Witherbloom Studios game. Concept inspired by the "pet human" animations of @p
 - **Comfort** has three settings for how much the view moves. Steady is the default.
 - Everything spotted goes in the Field Guide, under Eyes. The mode runs on a copy of the home, so nothing else in the save changes.
 - Files: `js/peek.js`, `js/peekdata.js` (all the words and drawings) and `peek.css`.
+
+### The title screen
+- A lit-up glass home at night with the alien peering in. Your own humans are inside if you have a save.
+- The name is built from big 3D letters, and the "I" is a living human. Tap a letter and it plays a note. Tap a human and it reacts.
+- The season outside the window is the real one. Files: `js/title.js`.

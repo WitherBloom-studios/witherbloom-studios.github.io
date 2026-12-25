@@ -37,10 +37,10 @@ const HABITS = {
 const Idle = {
   c: null, n: 3, last: [],
   stop() { this.c = null; AL.im = null; AL.hands.forEach(h => { h.idle = null; }); },
-  pool() { if (W.night > .55) return ['doze', 'doze', 'yawn', 'chin', 'stretch']; const o = []; for (const k in HABITS) { const w = k === 'nudge' ? (VIS && !VIS.leaving && VIS.on ? 5 : 0) : HABITS[k].w; for (let i = 0; i < w * 5; i++) o.push(k); } if (all().some(a => a.h.pose === 'dance')) for (let i = 0; i < 14; i++) o.push('hum', 'clap'); return o.filter(k => !this.last.includes(k)); },
+  pool() { if (Title.on) return ['hum', 'hum', 'sway', 'ears', 'sniff', 'sway', 'peek'].filter(k => !this.last.includes(k)); if (W.night > .55) return ['doze', 'doze', 'yawn', 'chin', 'stretch']; const o = []; for (const k in HABITS) { const w = k === 'nudge' ? (VIS && !VIS.leaving && VIS.on ? 5 : 0) : HABITS[k].w; for (let i = 0; i < w * 5; i++) o.push(k); } if (all().some(a => a.h.pose === 'dance')) for (let i = 0; i < 14; i++) o.push('hum', 'clap'); return o.filter(k => !this.last.includes(k)); },
   start(k, s) { this.c = { k, h: HABITS[k], t: 0, s: s || (Math.random() < .5 ? -1 : 1), did: 0 }; this.last.push(k); if (this.last.length > 5) this.last.shift(); },
   tick(dt) {
-    const A = AL.A, T0 = { hx: 0, hy: 0, hz: 0, gx: 0, ln: 0, by: 0, ear: 0 }, busy = AL.hands.some(h => h.busy || h.carry) || AL.moodT > 0 || AL.lean > .5 || G0.mode !== 'play' || G0.view === 'wall' || !AL.g.visible;
+    const A = AL.A, T0 = { hx: 0, hy: 0, hz: 0, gx: 0, ln: 0, by: 0, ear: 0 }, busy = AL.hands.some(h => h.busy || h.carry) || AL.moodT > 0 || AL.lean > .6 || G0.mode !== 'play' && !Title.on || G0.view === 'wall' || !AL.g.visible;
     if (busy) { if (this.c) this.stop(); this.n = Math.max(this.n, .8); } else if (this.c) { const c = this.c; c.t += dt; if (c.t >= c.h.d) { this.stop(); this.n = rnd(1.6, 4.6); } else { AL.im = c.h.m || null; c.h.f(c.t, c.h.d, T0, AL.hands[0], AL.hands[1], c.s, AL.g.position.x, c); } } else if ((this.n -= dt) < 0) this.start(pick(this.pool()));
     const k = 1 - Math.exp(-dt * 7); for (const n in T0) A[n] += (T0[n] - A[n]) * k;
   }
