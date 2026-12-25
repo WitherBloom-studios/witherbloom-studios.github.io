@@ -17,7 +17,7 @@ const Pad = {
   },
   /* what is on top right now; the stick can only reach that */
   top() {
-    if (this.kb) return this.kb; const c = $('#card'), s = $('#sheet'), d = document.body.dataset; if (c.classList.contains('on')) return c; if (s.classList.contains('on')) return s; if (d.mode === 'intro') return $('#intro'); if (d.trip) return $('#tr-end').classList.contains('on') ? $('#tr-end') : $('#trip'); if (G0.walk) return $('#w-end').classList.contains('on') ? $('#w-end') : $('#walk'); if (d.mode === 'title') return $('#title'); if (d.dress) return $('#dress'); if (d.show) return $('#show'); if (d.mode === 'choose') return $('#choose'); if (d.photo) return $('#photo'); return document.body;
+    if (this.kb) return this.kb; const c = $('#card'), s = $('#sheet'), d = document.body.dataset; if (c.classList.contains('on')) return c; if (s.classList.contains('on')) return s; if (d.mode === 'intro') return $('#intro'); if (d.jar) return $('#jar'); if (d.trip) return $('#tr-end').classList.contains('on') ? $('#tr-end') : $('#trip'); if (G0.walk) return $('#w-end').classList.contains('on') ? $('#w-end') : $('#walk'); if (d.mode === 'title') return $('#title'); if (d.dress) return $('#dress'); if (d.show) return $('#show'); if (d.mode === 'choose') return $('#choose'); if (d.photo) return $('#photo'); return document.body;
   },
   ctl(e) { return e && e.closest ? e.closest('button,input,#meters,.tag-price') : null; },
   all(root) {

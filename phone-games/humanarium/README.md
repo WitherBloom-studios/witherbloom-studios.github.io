@@ -71,3 +71,8 @@ A Witherbloom Studios game. Concept inspired by the "pet human" animations of @p
 - **One small strip** on the main screen. Six little circles show the needs, with a face on whoever needs it most. Hold one for details, or tap the arrow to open everything.
 - **The Habitat menu is pictures now**, and the guide is a real notebook: tabs, pages you flip, and a drawing for every habit you have seen.
 - **Menus go dark at night.** Settings can keep them always dark or always light.
+
+### The cloud jar
+- Before the Wall, the alien keeps a **jar of clouds**. It carries the jar to the table, twists off the lid, and the clouds climb out and hang high above the habitat: rain, storm, snow, sun, leaves or petals, and sometimes a rainbow after the rain.
+- Each kind gets a short scene the first time (tap or press to skip). Later the alien does it in the background. **Habitat > Cloud jar** opens it whenever you like, or puts the clouds away.
+- Once everyone lives in the Wall there is no indoor weather, only the weather outside the window.
