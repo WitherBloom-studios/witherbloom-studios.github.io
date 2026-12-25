@@ -8,7 +8,6 @@ const Snd = {
     try { this.ctx = new A(); } catch (e) { return; }
     this.out = this.ctx.createGain(); this.out.connect(this.ctx.destination); this.fx = this.ctx.createGain(); this.fx.connect(this.out);
     this.mus = this.ctx.createGain(); this.mus.connect(this.out); this.level(1);
-    this.next = this.ctx.currentTime + .4; this.step = 0;
   },
   level(now) { // 70 on the sliders is how it always sounded
     this.on = SET.on !== false; if (!this.out) return; const t = this.ctx.currentTime, k = v => Math.pow(v / 70, 1.5); [[this.out, this.on ? .8 : 0], [this.fx, k(SET.sfx)], [this.mus, .32 * k(SET.mus)]].forEach(([g, v]) => now ? g.gain.value = v : g.gain.setTargetAtTime(v, t, .04));
@@ -38,19 +37,5 @@ const Snd = {
   foot() { this.noise(.035, 900 + Math.random() * 500, .022, 1.5); }, crunch() { this.noise(.06, 2600, .07, 1); setTimeout(() => this.noise(.05, 2100, .05, 1), 90); },
   knock() { this.tone(520, .05, { to: 300, type: 'triangle', v: .1 }); this.noise(.03, 2400, .05, 1); }, page() { this.noise(.14, 3400, .035, .6); }, sweep() { this.noise(.18, 3000, .022, .5); },
   sizzle() { this.noise(.35, 5200, .04, .5); }, sneeze() { this.tone(500, .12, { to: 900, type: 'square', v: .02 }); setTimeout(() => { this.noise(.16, 1800, .13, .6); this.tone(800, .14, { to: 260, type: 'square', v: .03 }); }, 40); },
-  /* tiny human voice */
-  chat(n = 4, pitch = 1) { for (let i = 0; i < n; i++) { const f = (330 + Math.random() * 190) * pitch; this.tone(f, .09, { to: f * (.8 + Math.random() * .5), type: 'square', v: .022, delay: i * .1 }); } },
-  tick(night) {
-    if (!this.ctx || !this.on || !SET.mus || this.ctx.state !== 'running') return;
-    const c = this.ctx; if (this.next < c.currentTime - 1) this.next = c.currentTime + .1;
-    while (this.next < c.currentTime + .3) {
-      const s = this.step++, bar = Math.floor(s / 8) % 8, beat = s % 8, len = night ? .46 : .34;
-      const roots = [130.8, 110, 146.8, 98, 130.8, 164.8, 146.8, 98], r = roots[bar], sc = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2, 9 / 4, 5 / 2];
-      if (beat === 0) { this.tone(r, len * 6, { type: 'triangle', v: .16, a: .03, at: this.next, bus: this.mus }); [1.5, 2, 2.5].forEach(m => this.tone(r * m, len * 8, { v: .035, a: .5, at: this.next, bus: this.mus })); }
-      if (beat === 4) this.tone(r * 1.5, len * 3, { type: 'triangle', v: .09, a: .02, at: this.next, bus: this.mus });
-      const seed = Math.sin(s * 12.9898) * 43758.5453, x = seed - Math.floor(seed);
-      if (x < (night ? .22 : .5)) this.tone(261.6 * sc[Math.floor(x * 997) % (night ? 5 : 8)], len * 2.2, { type: 'triangle', v: .075, at: this.next, bus: this.mus });
-      this.next += len;
-    }
-  }
+  chat(n = 4, pitch = 1) { Voice.say(pitch > 1.15 ? 'kit' : 'rosa', n, 'ask'); } // somebody we cannot see yet
 };

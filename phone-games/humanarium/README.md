@@ -57,3 +57,7 @@ A Witherbloom Studios game. Concept inspired by the "pet human" animations of @p
 - Settings page: separate music and sound volume, bigger text, picture quality for slower phones.
 - Three saved games, each with a backup file that can be moved to another device.
 - A short opening where the crate arrives, then one gentle hint at a time.
+- Music for each moment: day, summer, rain, winter, night, escapes, visitors, the amusement park, walks, shows, the Wall and the opening. Tunes fade into each other.
+- All fourteen humans have their own voice, plus laughs, yawns, snores and humming.
+- Weather and four seasons outside the window, 23 human reactions to find, and a button to look outside. The season can also be chosen in Settings.
+- Smoother changes of scene, and a celebration for new rooms, new humans and friendships.
