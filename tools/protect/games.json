@@ -11,6 +11,7 @@
     "unClaimed":            { "repo": "unClaimed", "title": "Unclaimed" },
     "hullabaloo-hotel":     { "repo": "hullabaloo-hotel", "title": "Hullabaloo Hotel" },
     "a-kingdom-of-thorns":  { "repo": "a-kingdom-of-thorns", "title": "A Kingdom of Thorns", "skip": ["build-single-file.js"] },
-    "the-ebb-road":         { "repo": "the-ebb-road", "title": "The Ebb Road", "skip": ["test/"] }
+    "the-ebb-road":         { "repo": "the-ebb-road", "title": "The Ebb Road", "skip": ["test/"] },
+    "chick-ball":           { "repo": "chick-ball/browser", "title": "Chick-Ball" }
   }
 }
