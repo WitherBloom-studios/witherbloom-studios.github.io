@@ -220,16 +220,11 @@ figcaption{margin-top:10px;font-size:1rem;color:var(--soft)}
 /* Effects (effects.js). Without scripts, every picture simply shows as normal. */
 .hero-art .pond{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .scene{position:relative;overflow:hidden;aspect-ratio:12/5;border-radius:3px 24px;box-shadow:var(--shadow);background:var(--raise)}
-.scene img,.scene canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scene canvas{pointer-events:none}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scene+.btns{margin-top:20px}
-.scene.wide{aspect-ratio:16/9}
 @media(max-width:679px){.scene.tall{aspect-ratio:4/5}}
 .scene.dark{cursor:none;touch-action:pan-y}
 .scene.dark::after{content:"";position:absolute;inset:0;--r:clamp(120px,17vw,230px);
  background:radial-gradient(circle var(--r) at var(--x) var(--y),
   hsl(12 40% 3% / 0) 0%,hsl(12 40% 3% / .06) 30%,hsl(12 40% 3% / .22) 50%,hsl(12 40% 3% / .48) 66%,
   hsl(12 40% 3% / .74) 80%,hsl(12 40% 3% / .9) 91%,hsl(12 40% 3% / .965) 100%)}
-.front{display:none}
-.whole .front{display:block}
-.whole{cursor:pointer}

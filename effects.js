@@ -1,7 +1,6 @@
 // One effect per world. Each runs only while someone is using it.
 //   Home:    touch the garden and it ripples like pond water   [data-ripple]
 //   Exit 13: find the Hollow with a flashlight                 [data-light]
-//   Genesis: break the containment glass                       [data-glass]
 (function () {
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -101,62 +100,6 @@
     put();
   }
 
-  /* ---------- Breaking glass ---------- */
-  function glass(box) {
-    var front = box.querySelector('.front'), b = box.parentNode.querySelector('button'), broken = false, cv = null;
-    b.hidden = false; box.classList.add('whole');
-    function smash(px, py) {
-      if (broken) return; broken = true; box.classList.remove('whole'); b.textContent = 'Put the glass back';
-      if (calm || !front.complete || !front.naturalWidth) return;
-      var W = box.clientWidth, H = box.clientHeight, k = Math.min(devicePixelRatio || 1, 2);
-      cv = document.createElement('canvas'); cv.width = W * k; cv.height = H * k; cv.setAttribute('aria-hidden', 'true'); box.appendChild(cv);
-      var g = cv.getContext('2d'), mine = cv, S = 15, far = Math.hypot(Math.max(px, W - px), Math.max(py, H - py)) * 1.08;
-      // cracks run out from the point that was hit
-      var rings = [0, .07, .17, .32, .55, 1].map(function (r, ri) {
-        return Array.from({ length: S }, function (_, i) {
-          var a = (i + (ri % 2) * .5 + (ri > 4 ? 0 : (Math.random() - .5) * .6)) / S * Math.PI * 2;
-          var q = r * far * (ri > 4 ? 1.15 : .85 + Math.random() * .3);
-          return [px + Math.cos(a) * q, py + Math.sin(a) * q];
-        });
-      });
-      var shards = [];
-      function add(p) {
-        var cx = (p[0][0] + p[1][0] + p[2][0]) / 3, cy = (p[0][1] + p[1][1] + p[2][1]) / 3, dx = cx - px, dy = cy - py, d = Math.hypot(dx, dy) + 1;
-        var kick = 260 * Math.exp(-d / (far * .35)) + 30;
-        shards.push({ p: p, cx: cx, cy: cy, vx: dx / d * kick, vy: dy / d * kick - 60, spin: (Math.random() - .5) * 5, wait: d / far * .28 + Math.random() * .1, shine: Math.random() });
-      }
-      for (var r = 0; r < 5; r++) for (var i = 0; i < S; i++) {
-        var j = (i + 1) % S, A = rings[r], B = rings[r + 1], o = r % 2;
-        if (r) add(o ? [A[i], A[j], B[j]] : [A[i], A[j], B[i]]);
-        add(o ? [A[i], B[i], B[j]] : [A[j], B[i], B[j]]);
-      }
-      var t0 = performance.now();
-      (function frame(now) {
-        if (mine !== cv) return;
-        var t = Math.max(0, now - t0) / 1000, left = 0;
-        g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H); g.lineWidth = 1;
-        shards.forEach(function (s) {
-          var u = Math.max(0, t - .12 - s.wait), y = s.vy * u + 1050 * u * u, x = s.vx * u;
-          if (s.cy + y - 260 > H) return; left++;
-          g.save(); g.translate(s.cx + x, s.cy + y); g.rotate(s.spin * u * .6); g.scale(1, Math.cos(s.spin * u) * .5 + .5); g.translate(-s.cx, -s.cy);
-          g.beginPath(); g.moveTo(s.p[0][0], s.p[0][1]); g.lineTo(s.p[1][0], s.p[1][1]); g.lineTo(s.p[2][0], s.p[2][1]); g.closePath();
-          g.strokeStyle = 'hsl(170 60% 88% / .55)'; g.stroke(); g.clip();
-          g.drawImage(front, 0, 0, W, H);
-          g.fillStyle = 'hsl(170 60% 88% / ' + (Math.min(u * 2, 1) * s.shine * .3).toFixed(3) + ')'; g.fillRect(0, 0, W, H);
-          g.restore();
-        });
-        if (left && t < 4) requestAnimationFrame(frame); else { mine.remove(); cv = null; }
-      })(t0);
-    }
-    box.addEventListener('click', function (e) { var r = box.getBoundingClientRect(); smash(e.clientX - r.left, e.clientY - r.top); });
-    b.addEventListener('click', function () {
-      if (!broken) return smash(box.clientWidth * .5, box.clientHeight * .4);
-      if (cv) { cv.remove(); cv = null; }
-      broken = false; box.classList.add('whole'); b.textContent = 'Break the glass';
-    });
-  }
-
   document.querySelectorAll('[data-ripple]').forEach(ripple);
   document.querySelectorAll('[data-light]').forEach(light);
-  document.querySelectorAll('[data-glass]').forEach(glass);
 })();
