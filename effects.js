@@ -1,5 +1,6 @@
-// One effect per world. Each runs only while someone is using it.
+// One effect per page. Each runs only while someone is using it.
 //   Home:    touch the garden and it ripples like pond water   [data-ripple]
+//   Phone games: the sun sets and the colors change as you scroll   [data-dusk]
 //   Exit 13: find the Hollow with a flashlight                 [data-light]
 (function () {
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -100,6 +101,28 @@
     put();
   }
 
+  /* ---------- Sunset scroll ---------- */
+  function dusk(list) {
+    var sky = document.querySelector('.sky'), root = document.documentElement;
+    if (calm || !sky) return;
+    var sun = sky.querySelector('.sun'), stars = sky.querySelector('.stars'), games = list.querySelectorAll('[data-hue]'), wait = false, hue = '';
+    sky.hidden = false;
+    function look() {
+      wait = false;
+      var mid = innerHeight * .55, r = list.getBoundingClientRect(), h = games[0].dataset.hue;
+      var p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
+      sun.style.transform = 'translateY(' + (p * 78).toFixed(2) + 'svh)';
+      stars.style.opacity = Math.max(0, (p - .3) / .7).toFixed(3);
+      games.forEach(function (g) { if (g.getBoundingClientRect().top < mid) h = g.dataset.hue; });
+      if (r.bottom < mid) h = '';
+      if (h !== hue) { hue = h; if (h) root.style.setProperty('--h', h); else root.style.removeProperty('--h'); }
+    }
+    function ask() { if (!wait) { wait = true; requestAnimationFrame(look); } }
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+    look(); root.offsetWidth; root.classList.add('dusk');
+  }
+
+  document.querySelectorAll('[data-dusk]').forEach(dusk);
   document.querySelectorAll('[data-ripple]').forEach(ripple);
   document.querySelectorAll('[data-light]').forEach(light);
 })();
