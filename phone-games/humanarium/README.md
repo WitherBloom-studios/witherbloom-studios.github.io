@@ -73,6 +73,15 @@ A Witherbloom Studios game. Concept inspired by the "pet human" animations of @p
 - **Menus go dark at night.** Settings can keep them always dark or always light.
 
 ### The cloud jar
-- Before the Wall, the alien keeps a **jar of clouds**. It carries the jar to the table, twists off the lid, and the clouds climb out and hang high above the habitat: rain, storm, snow, sun, leaves or petals, and sometimes a rainbow after the rain.
+- Before the Wall, the alien keeps a **jar of clouds**. It carries the jar to the table, twists off the lid, and the clouds climb out and hang high above the habitat: snow, a small sun, leaves or petals.
 - Each kind gets a short scene the first time (tap or press to skip). Later the alien does it in the background. **Habitat > Cloud jar** opens it whenever you like, or puts the clouds away.
 - Once everyone lives in the Wall there is no indoor weather, only the weather outside the window.
+
+### Through their eyes
+- **A new mode in the pause menu**, open once day 3 is finished. Leaving it brings you back to the same moment in your game. The alien puts on the Tri-Scope and looks out through a human's own eyes. You cannot steer. You only see what they see.
+- **Any of the fourteen humans.** Each has four secrets to spot: a drawing hung where the alien cannot see it, a hidden snack, a whispered plan and what it really thinks of you.
+- **Eight things the alien does** that look very different from down there. Some only happen at night.
+- When a ring appears, tap it (or press `Space`) to note what you saw. `N` skips to night or morning, `Esc` leaves.
+- **Comfort** has three settings for how much the view moves. Steady is the default.
+- Everything spotted goes in the Field Guide, under Eyes. The mode runs on a copy of the home, so nothing else in the save changes.
+- Files: `js/peek.js`, `js/peekdata.js` (all the words and drawings) and `peek.css`.
