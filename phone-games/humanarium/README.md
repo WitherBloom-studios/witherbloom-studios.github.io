@@ -51,3 +51,4 @@ A Witherbloom Studios game. Concept inspired by the "pet human" animations of @p
 - The need bars show the family average and name whoever needs something most.
 - Rooms on the Wall can be labeled (bedroom, kitchen, restroom and more) and limited to certain humans: two to a bedroom, up to fourteen elsewhere.
 - Humans travel between rooms through the tube. A room only ever holds the humans who are really in it.
+- Fixed the flicker around the bottom edge of a room when it is pulled out onto the table.
