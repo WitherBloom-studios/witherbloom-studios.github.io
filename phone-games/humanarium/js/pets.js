@@ -71,8 +71,9 @@ const Pets = {
   hit(x, y) { let b = null, bd = 1e9; this.L.forEach(c => { if (!c.g.visible) return; const p = project(V3(c.pos.x, c.g.position.y + .24, c.pos.z)), t = project(V3(c.pos.x, c.g.position.y + .6, c.pos.z)), r = Math.max(18, Math.hypot(p[0] - t[0], p[1] - t[1]) * .85), d = Math.hypot(p[0] - x, p[1] - y); if (d < r && d < bd) { bd = d; b = c; } }); return b; },
   pat(c) { if (c.cool > clock) return c.jump(1.6); c.cool = clock + 2; const d = c.d, [f, t] = d.snd; c.calm = 3; c.path = []; c.jump(2.8); Snd.tone(f, .12, { to: t, type: 'triangle', v: .12 }); after(.16, () => Snd.tone(f * 1.06, .1, { to: t, type: 'triangle', v: .1 })); W.puff('heart', V3(c.pos.x, .8, c.pos.z), { s: .28, l: 1.6 }); if (!(c.told > clock)) { c.told = clock + 25; trust(.4, c.a); think(`<b>${esc(c.r.n)}</b> the ${d.n.toLowerCase()}. ${d.says}`, 1); } },
   tag(id, k) { const v = this.known(id, k); return v === 3 ? '<u class="t3">Loves it</u>' : v === 1 ? '<u class="t1">Likes it</u>' : v === 0 ? '<u>Fine</u>' : v < 0 ? '<u class="t0">Not sure about it</u>' : ''; },
-  shop(id) {
-    const F = family(); let cur = F.find(f => f.def === id) || F[0]; sheet(`Pet shop <span class="purse">${price(S.coins)}</span>`, b => {
+  shop(id) { if (S.wall && G0.view !== 'table') { sheet(`Pet shop <span class="purse">${price(S.coins)}</span>`, b => this.fill(b, id)); return; } Shop.open('pets', id); },
+  fill(b, id) {
+    const F = family(); let cur = F.find(f => f.def === id) || F[0]; {
       const draw = () => {
         b.innerHTML = ''; const nm = esc(cur.name), own = petsOf(cur.def), L = D.petLike[cur.def]; b.append(el('p', 'lead', F.length > 1 ? 'Who is it for?' : `Tiny animals for ${nm} to look after.`));
         if (F.length > 1) { const r = el('div', 'pwho'); F.forEach(f => { const e = el('button', 'face' + (f === cur ? ' on' : ''), pic('h:' + f.def)); e.setAttribute('aria-label', f.name); e.setAttribute('aria-pressed', f === cur); e.onclick = () => { Snd.tap(); cur = f; draw(); }; r.append(e); }); b.append(r); }
@@ -81,7 +82,7 @@ const Pets = {
         const full = own.length >= PMAXN; if (full) b.append(el('p', 'dim', `${nm} has two pets. That is all ${nm} can carry. One would need a new home first.`));
         const g = el('div', 'grid dishes pets'); Object.keys(D.pets).forEach(k => { const d = D.pets[k], has1 = own.some(p => p.k === k), off = full || has1 || S.coins < d.cost, e = el('button', 'tile' + (off ? ' off' : ''), `${pic('pet:' + k)}<b>${d.n}</b>${this.tag(cur.def, k) || `<small>${d.t}</small>`}<em>${has1 ? 'Has one' : price(d.cost)}</em>`); e.disabled = off; e.onclick = () => this.ask(cur, k); g.append(e); }); b.append(g);
       }; draw();
-    });
+    }
   },
   ask(f, k) { const d = D.pets[k]; closeSheet(); let v = d.call; card(`${pic('pet:' + k)}<h2>${/^[aeiou]/i.test(d.n) ? 'An' : 'A'} ${d.n.toLowerCase()} for ${esc(f.name)}?</h2><div class="rename"><input maxlength="14" aria-label="Pet name" autocomplete="off"></div>`, [['Not this one', () => this.shop(f.def)], [`Bring it home for ${d.cost}`, () => this.buy(f, k, v), 'go']]); const i = $('#card input'); i.value = v; i.oninput = () => { v = i.value; }; },
   edit(f, p) { closeSheet(); let v = p.n; const back = Math.round(D.pets[p.k].cost * .6); card(`${pic('pet:' + p.k)}<h2>${esc(f.name)}'s ${D.pets[p.k].n.toLowerCase()}</h2><div class="rename"><input maxlength="14" aria-label="Pet name" autocomplete="off"></div>`, [[`Find it a new home (${back} back)`, () => { S.pets[f.def] = petsOf(f.def).filter(q => q !== p); coins(back); store.set(); think(`${esc(p.n)} has moved in with my neighbor. There is a garden. I checked.`, 1); }], ['Done', () => { p.n = v.trim().slice(0, 14) || p.n; store.set(); }, 'go']]); const i = $('#card input'); i.value = v; i.oninput = () => { v = i.value; }; },

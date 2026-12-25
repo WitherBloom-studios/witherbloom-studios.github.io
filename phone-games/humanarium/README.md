@@ -65,3 +65,9 @@ A Witherbloom Studios game. Concept inspired by the "pet human" animations of @p
 - Four room themes for the Wall (space, jungle, candy, haunted) with 20 new things. A finished set wakes the room up.
 - A trophy shelf on the table with 28 trophies. Old saves get credit for what they already did.
 - An ending when all 40 rooms are open, with credits. The game carries on afterwards.
+
+### A tidier screen
+- **The shop has a shopkeeper.** Auntie Plum has something to say about whatever you look at. Tabs for Needs, Fun, Decor, Beds, Pets, Themes and your box, and one thing on sale each day.
+- **One small strip** on the main screen. Six little circles show the needs, with a face on whoever needs it most. Hold one for details, or tap the arrow to open everything.
+- **The Habitat menu is pictures now**, and the guide is a real notebook: tabs, pages you flip, and a drawing for every habit you have seen.
+- **Menus go dark at night.** Settings can keep them always dark or always light.

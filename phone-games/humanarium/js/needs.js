@@ -33,7 +33,7 @@ const Needs = {
   },
   bar(n, M) { // one bar on the left
     let e = M.querySelector(`[data-m=${n.id}]`); if (!e) { e = el('div', 'meter', `${icon(METIC[n.id])}<i><b></b></i><span class="who1" hidden></span>`); e.dataset.m = n.id; e.setAttribute('role', 'img'); M.append(e); }
-    const v = this.avg(n.id), w = this.most(n.id), q = e.lastChild; e.querySelector('b').style.width = v + '%'; e.classList.toggle('low', v < 30); const h = w ? `${pic('h:' + w.id)}<u>${esc(w.name)}</u>` : ''; if (q._h !== h) { q.innerHTML = q._h = h; q.hidden = !w; } q.classList.toggle('now', !!w && w.v < 30);
+    const v = this.avg(n.id), w = this.most(n.id), q = e.lastChild; e.querySelector('b').style.width = v + '%'; e.style.setProperty('--v', v + '%'); e.classList.toggle('low', v < 30); const h = w ? `${pic('h:' + w.id)}<u>${esc(w.name)}</u>` : ''; if (q._h !== h) { q.innerHTML = q._h = h; q.hidden = !w; } q.classList.toggle('now', !!w && w.v < 30);
     e.setAttribute('aria-label', `${n.meter} ${Math.round(v)}%${family().length > 1 ? ' for everyone together' : ''}${w ? `. ${w.name} needs it most, ${Math.round(w.v)}%` : ''}`);
   },
   card(id) { // what the pop-up says

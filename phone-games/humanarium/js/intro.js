@@ -35,7 +35,7 @@ const Hints = {
     ['pet', () => (S.hints.watch > 8 || S.day > 1) && Hints.calm(), () => Hints.feet(), () => `${Pad.on ? 'Press' : 'Tap'} your human to <b>pet</b> it.`],
     ['home', () => nextRoomReady() && S.rooms < D.tiers[S.tier].max && S.coins >= D.rooms[S.rooms].cost, '#b-home', () => 'Enough zibs for <b>another room</b>!'],
     ['carry', () => S.solved.length > 1 && Hints.calm(), () => Hints.feet(), () => `<b>Hold</b> ${Pad.on ? Pad.n[0] + ' on' : 'your finger on'} your human to pick it up.`],
-    ['need', () => S.solved.length > 1 && METERS().some(n => Needs.avg(n.id) < 60), '#meters', () => Pad.on ? 'Point at a bar to see what it means.' : 'Hold a finger on a bar to see what it means.'],
+    ['need', () => S.solved.length > 1 && METERS().some(n => Needs.avg(n.id) < 60), '#meters', () => Pad.on ? 'Point at a circle to see what it means.' : 'Hold a finger on a circle to see what it means.'],
     ['shop', () => S.solved.length > 2 && S.coins >= 40, '#b-shop', () => 'I have zibs to spend. Something nice from the <b>shop</b>?'],
     ['swap', () => all().length > 1, '#b-who', () => `${Pad.on ? 'Press a bumper' : 'Tap the name'} to look after the other one.`]
   ],
