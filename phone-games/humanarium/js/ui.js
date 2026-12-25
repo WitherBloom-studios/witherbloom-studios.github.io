@@ -10,4 +10,4 @@ const Strip = { // closed: six little gauges and a star. Open: everything, the w
 };
 /* two bubbles never sit on top of each other */
 const spread = L => { L.sort((a, b) => b.y - a.y); const put = []; L.forEach(q => { for (let i = 0; i < 6; i++) { const o = put.find(p => Math.abs(p.x - q.x) < p.w + q.w + 4 && q.y > p.y - p.h - 4 && q.y - q.h < p.y + 4); if (!o) break; q.y = o.y - o.h - 5; } put.push(q); q.e.style.transform = `translate(${q.x}px,${q.y}px) translate(-50%,-100%)`; }); };
-const Dark = { on: null, tick() { const m = SET.dark || 'auto', v = m === 'on' || m === 'auto' && !!S && G0.mode !== 'title' && G0.mode !== 'intro' && (S.t > .72 && S.t < .955) && !(Stage.st && !Stage.st.night); if (v !== this.on) { this.on = v; document.body.classList.toggle('dark', v); } } };
+const Dark = { on: null, tick() { const m = SET.dark || 'auto', v = m === 'on' || m === 'auto' && Title.on || m === 'auto' && !!S && G0.mode !== 'title' && G0.mode !== 'intro' && (S.t > .72 && S.t < .955) && !(Stage.st && !Stage.st.night); if (v !== this.on) { this.on = v; document.body.classList.toggle('dark', v); } } };

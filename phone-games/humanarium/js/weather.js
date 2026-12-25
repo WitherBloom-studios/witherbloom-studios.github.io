@@ -43,7 +43,7 @@ const Look = { // a look out of the window
 const Weather = {
   v: { wet: 0, dark: 0, snow: 0, hot: 0, wind: 0, fly: 0, bow: 0 }, j: { wet: 0, dark: 0, snow: 0, hot: 0, wind: 0, fly: 0, bow: 0 }, fl: 0, flT: 9, rt: 6, land: null, t: 0,
   season() { if (typeof S === 'undefined' || !S) return this.real(); if (SEAS.includes(S.sea)) return S.sea; if (!S.sea0) S.sea0 = { d: S.day, i: SEAS.indexOf(this.real()) }; return SEAS[(S.sea0.i + Math.floor(Math.max(0, S.day - S.sea0.d) / SEAL)) % 4]; },
-  real: () => SEAS[Math.floor(((new Date().getMonth() + 1) % 12) / 3)], now: () => typeof S !== 'undefined' && S && S.wx && G0.mode !== 'intro' ? S.wx.k : 'clear',
+  real: () => SEAS[Math.floor(((new Date().getMonth() + 1) % 12) / 3)], now: () => Title.on ? { winter: 'snow', autumn: 'leaves', spring: 'petals' }[Weather.real()] || 'clear' : typeof S !== 'undefined' && S && S.wx && G0.mode !== 'intro' ? S.wx.k : 'clear',
   next() { // a spell of something, then a rest, then something else that suits the time of year
     const w = S.wx || (S.wx = { k: 'clear', t: 25 }), was = w.k, day = W.night < .3; if (w.in) { return this.set('clear', rnd(45, 90)); } if (was !== 'clear' && was !== 'bow') { if ((was === 'rain' || was === 'storm') && day && Math.random() < .55) return this.set('bow', rnd(38, 55)); return this.set('clear', rnd(45, 100)); }
     if (!S.wall && S.solved.length > 1 && W.night < .45 && (!(S.jar && S.jar.snow) || !w.o && Math.random() < .75 || w.o)) return Jar.ask();
