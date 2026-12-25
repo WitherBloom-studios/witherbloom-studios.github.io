@@ -1,0 +1,217 @@
+/* Witherbloom Studios: shared styles for every page.
+   Every color comes from one number, --h (the hue). To recolor a page or a
+   section, give it a hue class such as hue-exit. */
+
+@font-face{font-family:"Cardo";src:url("fonts/cardo.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3.woff") format("woff");font-weight:200 900;font-display:swap}
+
+:root{--h:110}
+.hue-exit{--h:12}
+.hue-genesis{--h:187}
+.hue-chick{--h:44}
+
+:root,[class*="hue-"]{
+ --bg:hsl(var(--h) 30% 7%);
+ --raise:hsl(var(--h) 26% 11%);
+ --line:hsl(var(--h) 18% 26%);
+ --edge:hsl(var(--h) 16% 48%);
+ --text:hsl(var(--h) 24% 93%);
+ --soft:hsl(var(--h) 14% 76%);
+ --accent:hsl(var(--h) 46% 76%);
+ --accent-hi:hsl(var(--h) 60% 86%);
+ --on-accent:hsl(var(--h) 45% 10%);
+ --shadow:0 18px 44px hsl(var(--h) 60% 2% / .6);
+ /* eased, so art melts into the page with no hard line */
+ --melt:linear-gradient(to bottom,
+  hsl(var(--h) 30% 7% / 0) 0%,hsl(var(--h) 30% 7% / .04) 16%,
+  hsl(var(--h) 30% 7% / .15) 30%,hsl(var(--h) 30% 7% / .34) 44%,
+  hsl(var(--h) 30% 7% / .58) 58%,hsl(var(--h) 30% 7% / .8) 72%,
+  hsl(var(--h) 30% 7% / .94) 86%,hsl(var(--h) 30% 7%) 100%);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;background:hsl(110 30% 7%)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.125rem/1.6 "Source Sans 3",system-ui,sans-serif;overflow-wrap:break-word}
+img,video,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--accent-hi);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent-hi);outline-offset:3px}
+h1,h2{font-family:"Cardo",Georgia,serif;font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.75rem,8vw,5.75rem);line-height:1;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4.4vw,3.25rem);line-height:1.1;letter-spacing:-.01em}
+h3{font-size:1.3125rem;line-height:1.3;font-weight:650;margin:0}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+p+p{margin-top:1em}
+.lead{font-size:clamp(1.1875rem,2vw,1.375rem);line-height:1.5;color:var(--soft);max-width:54ch}
+.soft{color:var(--soft)}
+.small{font-size:1rem;color:var(--soft)}
+/* PC specs and email addresses get slashed zeros, so 0 and O can't be mixed up */
+.exact{font-feature-settings:"zero" 1}
+
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,48px)}
+.skip{position:absolute;left:12px;top:-80px;z-index:30;background:var(--accent);color:var(--on-accent);padding:12px 18px}
+.skip:focus{top:12px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font:400 1.375rem/1 "Cardo",Georgia,serif;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand:hover{color:var(--accent-hi)}
+.brand img{width:40px;height:40px;border-radius:50%}
+.nav{display:flex;gap:2px;margin-right:-12px}
+.nav a{padding:9px 12px;font-size:1.0625rem;font-weight:500;line-height:1.4;color:var(--soft);text-decoration:none;white-space:nowrap;border-radius:2px 10px}
+.nav a:hover{color:var(--text)}
+.nav a[aria-current]{background:hsl(var(--h) 24% 18%);color:var(--text)}
+.menu{display:none}
+@media(max-width:959px){
+ .js .menu{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-right:-12px;padding:0 12px;background:none;border:0;color:var(--text);font:500 1.0625rem/1 "Source Sans 3",sans-serif;cursor:pointer}
+ .menu i{position:relative;width:20px;height:12px}
+ .menu i::before,.menu i::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+ .menu i::before{top:1px}.menu i::after{bottom:1px}
+ .menu[aria-expanded=true] i::before{transform:translateY(4px) rotate(45deg)}
+ .menu[aria-expanded=true] i::after{transform:translateY(-4px) rotate(-45deg)}
+ .top .wrap{flex-wrap:wrap;gap:0}
+ .nav{flex-direction:column;width:calc(100% + 24px);margin:0 -12px 16px}
+ .nav a{padding:11px 12px;font-size:1.1875rem}
+ .js .nav{position:absolute;top:100%;left:0;right:0;width:auto;margin:0;padding:10px calc(clamp(20px,5vw,48px) - 12px) 20px;max-height:calc(100svh - 68px);overflow-y:auto;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transform:translateY(-10px);transition:transform .22s cubic-bezier(.2,.7,.2,1),opacity .22s,visibility 0s .22s}
+ .js .nav.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+}
+
+/* Buttons: a leaf shape, always one line */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:1px solid var(--accent);border-radius:3px 16px;background:var(--accent);color:var(--on-accent);font:650 1.0625rem/1 "Source Sans 3",sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn:hover{background:var(--accent-hi);border-color:var(--accent-hi);color:var(--on-accent)}
+.btn.line{background:transparent;color:var(--text);border-color:var(--edge)}
+.btn.line:hover{border-color:var(--accent-hi);color:var(--accent-hi)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* Opening screen: art on top, melting into the title below */
+.hero{display:flex;flex-direction:column;min-height:calc(100svh - 69px);background:var(--bg)}
+.hero-art{position:relative;flex:1 1 0;min-height:44svh}
+.hero-art img,.hero-art svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
+.hero-art::after{content:"";position:absolute;inset:35% 0 -1px;background:var(--melt)}
+.hero-text{position:relative;margin-top:-72px;padding-bottom:clamp(36px,7svh,72px)}
+.hero-text .lead{margin-top:18px}
+.state{margin-top:18px;font-weight:600;color:var(--accent)}
+
+/* Page title without art */
+.page-head{padding-block:clamp(56px,10vw,120px) clamp(20px,3vw,36px)}
+.page-head .lead{margin-top:20px}
+
+/* Sections */
+.sec{padding-block:clamp(56px,8vw,104px);background:var(--bg)}
+.sec.up{background:var(--raise)}
+.sec-head{margin-bottom:clamp(28px,4vw,48px)}
+.sec-head p{margin-top:16px}
+.two{display:grid;gap:clamp(28px,5vw,72px)}
+.two.mid{align-items:center}
+@media(min-width:860px){
+ .two{grid-template-columns:1fr 1fr}
+ .two.wide-r{grid-template-columns:5fr 7fr}
+}
+.two h2+p,.two h2+.lead{margin-top:20px}
+.three{display:grid;gap:36px clamp(24px,4vw,52px)}
+@media(min-width:760px){.three{grid-template-columns:repeat(3,1fr)}}
+.four{display:grid;gap:32px clamp(24px,5vw,72px)}
+@media(min-width:680px){.four{grid-template-columns:1fr 1fr}}
+.point h3+p{margin-top:8px}
+.point p{color:var(--soft)}
+.point .pic{margin-bottom:18px}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s}
+ol.steps li::before{content:counter(s);display:block;font:400 2.5rem/1 "Cardo",serif;color:var(--accent);margin-bottom:10px}
+
+.pic{width:100%;height:auto;border-radius:3px 24px;box-shadow:var(--shadow)}
+.pic.r{aspect-ratio:16/9;object-fit:cover}
+.pic.east{object-position:88% 50%}
+.stills{display:grid;gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,48px)}
+@media(min-width:680px){.stills{grid-template-columns:1fr 1fr}}
+figure{margin:0}
+figcaption{margin-top:10px;font-size:1rem;color:var(--soft)}
+.film{width:100%;aspect-ratio:12/5;object-fit:cover;background:var(--raise);border-radius:3px 24px;box-shadow:var(--shadow)}
+
+/* Two coming games, side by side, each in its own color */
+.pair{display:grid}
+@media(min-width:860px){.pair{grid-template-columns:1fr 1fr}}
+.panel{display:flex;flex-direction:column;background:var(--raise)}
+.panel-art{position:relative;aspect-ratio:16/9;overflow:hidden}
+.panel-art img,.panel-art svg{width:100%;height:100%;object-fit:cover}
+.panel-text{padding:clamp(24px,4vw,48px) clamp(20px,5vw,48px) clamp(40px,5vw,64px);flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.panel-text p{margin-top:14px;color:var(--soft)}
+.panel-text .btns{margin-top:auto;padding-top:26px}
+@media(min-width:1240px){.pair .panel:first-child .panel-text{padding-left:calc((100vw - 1240px)/2 + 48px)}}
+
+/* Browser games */
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin:0;padding:0;list-style:none}
+@media(min-width:860px){.shelf{grid-template-columns:repeat(3,1fr);gap:40px 28px}}
+.shelf a{display:block;color:var(--text);text-decoration:none}
+.shelf img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px 18px;box-shadow:var(--shadow)}
+.shelf b{display:block;margin-top:12px;font-size:1.1875rem;font-weight:650;line-height:1.25}
+.shelf span{display:block;margin-top:2px;font-size:1rem;line-height:1.4;color:var(--soft)}
+.shelf a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+
+.game{display:grid;gap:22px;padding-block:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+.game h2{font-size:clamp(1.875rem,3.4vw,2.625rem)}
+.game p{margin-top:12px}
+.game .kind{margin-top:8px;font-weight:600;color:var(--accent)}
+.game .btns{margin-top:22px}
+@media(min-width:860px){.game{grid-template-columns:7fr 5fr;gap:clamp(32px,4vw,56px);align-items:center}}
+
+/* Facts */
+.facts{margin:0}
+.facts div{display:grid;grid-template-columns:minmax(7.5rem,.6fr) 1fr;gap:16px;padding-block:13px;border-top:1px solid var(--line)}
+.facts dt{color:var(--soft)}
+.facts dd{margin:0;font-weight:600}
+.plain{margin:0;padding-left:1.15em;color:var(--soft);max-width:62ch}
+.plain li+li{margin-top:.6em}
+.plain li::marker{color:var(--accent)}
+
+/* Quotes: the mark hangs outside, so every line starts on one edge */
+.quote{margin:0}
+.quote p{font:400 clamp(1.625rem,3.6vw,2.625rem)/1.25 "Cardo",Georgia,serif;text-indent:-.42em;max-width:24em;text-wrap:balance}
+.quote cite{display:block;margin-top:18px;font-style:normal;color:var(--soft)}
+
+.notice{padding:clamp(20px,3vw,32px);background:var(--raise);border:1px solid var(--line);border-radius:3px 24px}
+.up .notice{background:var(--bg)}
+.notice p{margin-top:10px;color:var(--soft)}
+.mail{font-size:clamp(1.125rem,4.6vw,1.75rem);font-weight:600}
+.rows{display:grid}
+.row{display:grid;gap:4px 40px;padding-block:24px;border-top:1px solid var(--line)}
+.row p{color:var(--soft)}
+@media(min-width:760px){.row{grid-template-columns:4fr 8fr}}
+
+/* Forms */
+.form{display:grid;gap:22px 24px;max-width:860px}
+@media(min-width:680px){.form{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
+.form>div{display:flex;flex-direction:column}
+.form label{font-weight:600;margin-bottom:7px}
+.form label em{font-style:normal;font-weight:400;color:var(--soft)}
+.form input:not([type=checkbox]),.form select,.form textarea{width:100%;min-height:50px;margin-top:auto;padding:11px 14px;background:var(--bg);color:var(--text);border:1px solid var(--edge);border-radius:3px 12px;font:400 1.0625rem/1.5 "Source Sans 3",sans-serif;color-scheme:dark}
+.sec:not(.up) .form input:not([type=checkbox]),.sec:not(.up) .form select,.sec:not(.up) .form textarea{background:var(--raise)}
+.form textarea{min-height:130px;resize:vertical}
+.form ::placeholder{color:hsl(var(--h) 10% 64%);opacity:1}
+.form .hint{margin-top:7px;font-size:1rem;color:var(--soft)}
+.form .tick{flex-direction:row;gap:14px;align-items:flex-start}
+.form .tick input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--accent)}
+.form .tick label{font-weight:400;margin:0}
+
+/* Footer */
+.foot{border-top:1px solid var(--line);padding-block:clamp(44px,6vw,72px) 32px;background:var(--bg)}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px 24px}
+.foot-grid>:first-child{grid-column:1/-1}
+@media(min-width:860px){.foot-grid{grid-template-columns:5fr 2fr 2fr 3fr}.foot-grid>:first-child{grid-column:auto}}
+.foot-name{font:400 1.75rem/1.1 "Cardo",Georgia,serif}
+.foot p.soft{margin-top:12px;max-width:34ch}
+.foot h2{font:650 1.0625rem/1.4 "Source Sans 3",sans-serif;letter-spacing:0;margin-bottom:8px}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li a{display:inline-block;padding-block:5px;color:var(--soft);text-decoration:none}
+.foot li a:hover{color:var(--accent-hi);text-decoration:underline}
+.foot-mail{grid-column:1/-1}
+@media(min-width:860px){.foot-mail{grid-column:auto}}
+.legal{margin-top:44px;font-size:1rem;color:var(--soft)}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important}
+}

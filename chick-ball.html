@@ -1,699 +1,174 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="hue-chick">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" type="image/png" href="DDBC48D9-8A93-4B95-B9CB-DB2A1D3E04D7.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chick Ball | Witherbloom Studios</title>
 <meta name="description" content="Choose your chick, take the field, and compete for the farmyard crown in Chick Ball, a competitive PC sports game from Witherbloom Studios.">
-<style>
-:root {
-  --ink: #171911;
-  --deep: #202319;
-  --panel: #292d20;
-  --cream: #f1eddf;
-  --muted: #b9b6a5;
-  --gold: #d5ad62;
-  --line: rgba(213,173,98,.25);
-  --green: #89936b;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--ink);
-  color: var(--cream);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.75;
-}
-a { color: inherit; text-decoration: none; }
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  padding: 19px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  background: rgba(19,21,15,.97);
-  border-bottom: 1px solid var(--line);
-}
-.logo {
-  color: var(--cream);
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  white-space: nowrap;
-}
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-}
-nav a {
-  color: #c6c3b5;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  transition: color .2s;
-}
-nav a:hover,
-nav a.active { color: var(--gold); }
-/* HERO */
-.hero {
-  min-height: 610px;
-  padding: 105px 8%;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 82% 48%, rgba(213,173,98,.15), transparent 38%),
-    linear-gradient(115deg, #20251b 0%, #303323 55%, #202117 100%);
-  border-bottom: 1px solid var(--line);
-}
-.hero::after {
-  content: "003";
-  position: absolute;
-  right: 7%;
-  bottom: -75px;
-  font-size: clamp(190px, 30vw, 390px);
-  line-height: 1;
-  font-weight: 900;
-  letter-spacing: -20px;
-  color: rgba(241,237,223,.035);
-  pointer-events: none;
-}
-.hero-content {
-  max-width: 850px;
-  position: relative;
-  z-index: 1;
-}
-.eyebrow,
-.section-label {
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-h1 {
-  margin: 25px 0 12px;
-  color: var(--cream);
-  font-size: clamp(65px, 11vw, 125px);
-  line-height: .88;
-  letter-spacing: -7px;
-}
-.hero h2 {
-  max-width: 690px;
-  margin: 27px 0 18px;
-  font-size: clamp(18px, 2.5vw, 25px);
-  line-height: 1.4;
-  letter-spacing: 2px;
-}
-.hero p {
-  max-width: 620px;
-  color: var(--muted);
-  font-size: 16px;
-}
-.status {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 8px 14px;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-/* GENERAL SECTIONS */
-section { padding: 90px 8%; }
-.section-title {
-  margin: 13px 0 22px;
-  color: var(--cream);
-  font-size: clamp(31px, 5vw, 49px);
-  line-height: 1.13;
-  letter-spacing: -1.5px;
-}
-.intro {
-  max-width: 820px;
-  color: var(--muted);
-  font-size: 17px;
-}
-.opening {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 65px;
-  align-items: center;
-}
-.opening-note {
-  padding: 30px 0 30px 28px;
-  border-left: 2px solid var(--gold);
-  color: var(--muted);
-  font-size: 15px;
-}
-.opening-note strong {
-  display: block;
-  margin-bottom: 12px;
-  color: var(--cream);
-  font-size: 18px;
-}
-/* FIELD SECTION */
-.field-section {
-  background: #22251b;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.field-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 65px;
-  align-items: center;
-}
-.field-art {
-  min-height: 330px;
-  padding: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(135deg, rgba(137,147,107,.16), transparent 60%),
-    #303525;
-  border: 1px solid rgba(213,173,98,.22);
-}
-.field-art::before,
-.field-art::after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(213,173,98,.15);
-  border-radius: 50%;
-  width: 270px;
-  height: 270px;
-}
-.field-art::after {
-  width: 190px;
-  height: 190px;
-}
-.field-art-content {
-  position: relative;
-  z-index: 1;
-}
-.field-art strong {
-  display: block;
-  color: var(--cream);
-  font-size: clamp(35px, 6vw, 61px);
-  line-height: .98;
-  letter-spacing: -2px;
-}
-.field-art span {
-  display: block;
-  margin-top: 18px;
-  color: var(--gold);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
-.field-copy p { color: var(--muted); }
-/* FEATURE CARDS */
-.features-intro {
-  max-width: 700px;
-  color: var(--muted);
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 40px;
-}
-.card {
-  min-height: 245px;
-  padding: 29px;
-  background: var(--deep);
-  border: 1px solid rgba(213,173,98,.16);
-  transition: border-color .25s, transform .25s;
-}
-.card:hover {
-  transform: translateY(-5px);
-  border-color: var(--gold);
-}
-.card-number {
-  color: var(--gold);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-.card h3 {
-  margin: 22px 0 12px;
-  color: var(--cream);
-  font-size: 22px;
-  line-height: 1.2;
-}
-.card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-/* EGG NEST */
-.nest-section {
-  background: #292b20;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.nest-layout {
-  display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  gap: 65px;
-  align-items: center;
-}
-.nest-art {
-  min-height: 310px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 35px;
-  background:
-    radial-gradient(circle at center, rgba(213,173,98,.16), transparent 58%),
-    #1c2018;
-  border: 1px solid var(--line);
-}
-.nest-art strong {
-  display: block;
-  color: var(--gold);
-  font-size: clamp(42px, 7vw, 70px);
-  line-height: .95;
-  letter-spacing: -3px;
-}
-.nest-art span {
-  display: block;
-  margin-top: 17px;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-.nest-copy p { color: var(--muted); }
-/* PROJECT INFORMATION */
-.project-info {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-top: 35px;
-}
-.info-box {
-  padding: 22px;
-  background: var(--deep);
-  border-top: 2px solid var(--gold);
-}
-.info-box small {
-  display: block;
-  margin-bottom: 7px;
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-.info-box strong {
-  color: var(--cream);
-  font-size: 14px;
-}
-/* CTA */
-.cta {
-  text-align: center;
-  background: #202319;
-  border-top: 1px solid var(--line);
-}
-.cta p {
-  max-width: 650px;
-  margin: 0 auto 28px;
-  color: var(--muted);
-}
-.button {
-  display: inline-block;
-  padding: 13px 24px;
-  background: var(--gold);
-  color: #1b1c14;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  transition: background .2s;
-}
-.button:hover { background: #ebcb8b; }
-
-/* PLAYTEST NOTICE */
-.playtest-notice {
-  max-width: 760px;
-  margin: 35px auto 0;
-  padding: 25px 28px;
-  text-align: left;
-  background: #292d20;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--gold);
-}
-.playtest-notice h3 {
-  margin: 0 0 9px;
-  color: var(--cream);
-  font-size: 20px;
-}
-.playtest-notice p {
-  margin: 0 0 17px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-}
-.playtest-notice a {
-  color: var(--gold);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-}
-.playtest-notice a:hover {
-  color: #ebcb8b;
-}
-
-/* FOOTER */
-footer {
-  padding: 55px 8% 25px;
-  background: #10110d;
-  border-top: 1px solid var(--line);
-  color: #aaa795;
-  font-size: 13px;
-}
-.footer-main {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1.2fr;
-  gap: 55px;
-  padding-bottom: 40px;
-}
-.footer-brand {
-  margin: 0 0 14px;
-  color: var(--cream);
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-.footer-description {
-  max-width: 310px;
-  color: #96917d;
-  line-height: 1.8;
-}
-.footer-heading {
-  margin: 5px 0 18px;
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-.footer-links a,
-.footer-contact a {
-  color: #aaa795;
-  transition: color .2s;
-}
-.footer-links a:hover,
-.footer-contact a:hover { color: var(--gold); }
-.footer-contact p {
-  margin: 0 0 8px;
-  color: #96917d;
-}
-.footer-contact > a {
-  color: var(--gold);
-  overflow-wrap: anywhere;
-}
-.footer-bottom {
-  padding-top: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  border-top: 1px solid rgba(213,173,98,.14);
-  color: #777363;
-  font-size: 11px;
-}
-.footer-bottom p { margin: 0; }
-.footer-bottom a {
-  color: #a99b72;
-  font-size: 10px;
-  letter-spacing: 1.2px;
-}
-/* RESPONSIVE */
-@media(max-width: 800px) {
-  header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  nav { gap: 12px 17px; }
-  .opening,
-  .field-layout,
-  .nest-layout {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-  .grid { grid-template-columns: 1fr; }
-  .project-info { grid-template-columns: 1fr 1fr; }
-  .footer-main {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px 25px;
-  }
-  .footer-brand-column { grid-column: 1 / -1; }
-  section { padding: 70px 7%; }
-  .hero { padding: 90px 7%; }
-}
-@media(max-width: 480px) {
-  h1 { letter-spacing: -4px; }
-  .project-info,
-  .footer-main { grid-template-columns: 1fr; }
-  .footer-brand-column { grid-column: auto; }
-  .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-</style>
+<meta name="theme-color" content="#17150d">
+<link rel="canonical" href="https://witherbloom-studios.github.io/chick-ball.html">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Witherbloom Studios">
+<meta property="og:title" content="Chick Ball | Witherbloom Studios">
+<meta property="og:description" content="Choose your chick, take the field, and compete for the farmyard crown in Chick Ball, a competitive PC sports game from Witherbloom Studios.">
+<meta property="og:url" content="https://witherbloom-studios.github.io/chick-ball.html">
+<meta property="og:image" content="https://witherbloom-studios.github.io/og/chick-ball.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A chick watches its ball sail over a farmyard fence">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/cardo.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
-  <nav aria-label="Main navigation">
-    <a href="index.html">HOME</a>
-    <a href="index.html#games">GAMES</a>
-    <a href="phone-games.html">PHONE GAMES</a>
-    <a href="about.html">ABOUT</a>
-    <a href="news.html">NEWS</a>
-    <a href="playtest.html">PLAYTEST</a>
-    <a href="contact.html">CONTACT</a>
-    <a href="press-kit.html">PRESS KIT</a>
-  </nav>
-</header>
-<main>
-  <section class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">WITHERBLOOM STUDIOS / PROJECT 003</div>
-      <h1>CHICK<br>BALL.</h1>
-      <h2>THE FARMYARD HAS A COMPETITIVE SIDE.</h2>
-      <p>
-        A backyard-inspired sports game where little chicks take the field,
-        big hits make the difference, and special abilities can change the
-        course of a match. Choose your player and play for the win.
-      </p>
-      <span class="status">IN DEVELOPMENT</span>
-    </div>
-  </section>
-  <section>
-    <div class="opening">
-      <div>
-        <div class="section-label">WELCOME TO THE FARM</div>
-        <h2 class="section-title">A Little Competition Never Hurt.</h2>
-        <p class="intro">
-          Chick Ball takes the familiar spirit of backyard baseball and
-          kickball and gives it a farmyard twist. Pick the chick you want
-          to play, step onto the field, and get ready to compete.
-        </p>
-      </div>
-      <div class="opening-note">
-        <strong>YOUR CHICK. YOUR GAME.</strong>
-        You choose your player. Your AI teammates are randomly assigned,
-        giving every match a different lineup and a new combination
-        of players on the field.
-      </div>
-    </div>
-  </section>
-  <section class="field-section">
-    <div class="field-layout">
-      <div class="field-copy">
-        <div class="section-label">TAKE THE FIELD</div>
-        <h2 class="section-title">Swing for Something Bigger.</h2>
-        <p>
-          Step up, make your play, and send the ball beyond the fence.
-          Home runs earn points, and every point brings your team closer
-          to victory.
-        </p>
-        <p>
-          The idea is easy to understand. Winning takes a little more
-          than just showing up to the farm.
-        </p>
-      </div>
-      <div class="field-art">
-        <div class="field-art-content">
-          <strong>OUT OF<br>THE PARK.</strong>
-          <span>EVERY RUN COUNTS</span>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section>
-    <div class="section-label">BUILT FOR THE GAME</div>
-    <h2 class="section-title">Three Parts of the Competition.</h2>
-    <p class="features-intro">
-      Choose your player, discover the ability system, and put points
-      on the board. The field is yours to play.
-    </p>
-    <div class="grid">
-      <article class="card">
-        <div class="card-number">01 / YOUR PLAYER</div>
-        <h3>Choose Your Chick</h3>
-        <p>
-          Select the chick you want to take into the game. Your AI
-          teammates are randomly assigned, so your lineup can change
-          from match to match.
-        </p>
-      </article>
-      <article class="card">
-        <div class="card-number">02 / THE ABILITY SYSTEM</div>
-        <h3>Visit the Egg Nest</h3>
-        <p>
-          Access the in-game Egg Nest shop and explore special eggs
-          connected to abilities. There is more to the game than
-          simply swinging for the fence.
-        </p>
-      </article>
-      <article class="card">
-        <div class="card-number">03 / THE SCOREBOARD</div>
-        <h3>Play to Win</h3>
-        <p>
-          Earn points by hitting home runs beyond the fence and
-          compete against the opposing team for the final victory.
-        </p>
-      </article>
-    </div>
-  </section>
-  <section class="nest-section">
-    <div class="nest-layout">
-      <div class="nest-art">
-        <div>
-          <strong>THE<br>NEST.</strong>
-          <span>MORE THAN MEETS THE SHELL</span>
-        </div>
-      </div>
-      <div class="nest-copy">
-        <div class="section-label">SPECIAL ABILITIES</div>
-        <h2 class="section-title">There's Something in the Egg.</h2>
-        <p>
-          The Egg Nest is Chick Ball's in-game shop. Players can open
-          the menu during a match and explore special eggs tied to
-          abilities.
-        </p>
-        <p>
-          It adds another layer to the competition, giving the game
-          an identity beyond a traditional backyard ball game.
-        </p>
-      </div>
-    </div>
-  </section>
-  <section>
-    <div class="section-label">PROJECT DETAILS</div>
-    <h2 class="section-title">The Details.</h2>
-    <div class="project-info">
-      <div class="info-box">
-        <small>GENRE</small>
-        <strong>Farm Sports / Competitive</strong>
-      </div>
-      <div class="info-box">
-        <small>PLATFORM</small>
-        <strong>PC</strong>
-      </div>
-      <div class="info-box">
-        <small>DEVELOPER</small>
-        <strong>Witherbloom Studios</strong>
-      </div>
-      <div class="info-box">
-        <small>PROJECT NUMBER</small>
-        <strong>003</strong>
-      </div>
-      <div class="info-box">
-        <small>DEVELOPMENT</small>
-        <strong>In Development</strong>
-      </div>
-      <div class="info-box">
-        <small>MULTIPLAYER</small>
-        <strong>Planned for Future Development</strong>
-      </div>
-    </div>
-  </section>
-  <section class="cta">
-    <div class="section-label">SEE WHAT'S NEXT</div>
-    <h2 class="section-title">The Farm Is Just Getting Started.</h2>
-    <p>
-      Chick Ball is currently in development. Follow Witherbloom Studios
-      for future updates, project announcements, and news from the farm.
-    </p>
-    <a class="button" href="news.html">STUDIO UPDATES</a>
+<a class="skip" href="#main">Skip to content</a>
 
-    <div class="playtest-notice">
-      <h3>FUTURE PLAYTESTING</h3>
-      <p>
-        Chick Ball is not currently accepting playtesters. We plan to
-        expand playtesting opportunities to more Witherbloom Studios
-        games as development progresses. Exit 13 is currently the only
-        project available for playtesting.
-      </p>
-      <a href="playtest.html">VISIT THE PLAYTESTING PAGE →</a>
-    </div>
-  </section>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="img/icon-180.png" width="40" height="40" alt="">Witherbloom Studios</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="index.html#games">Games</a>
+<a href="phone-games.html">Phone games</a>
+<a href="playtest.html">Playtest</a>
+<a href="news.html">News</a>
+<a href="about.html">About</a>
+<a href="careers.html">Join us</a>
+<a href="contact.html">Contact</a>
+</nav>
+</div>
+</header>
+
+<main id="main">
+<section class="hero">
+<div class="hero-art" style="--focus:50% 50%">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A chick watches its ball sail over the farmyard fence">
+<rect width="1600" height="900" fill="hsl(44 62% 60%)"/>
+<circle cx="1130" cy="400" r="150" fill="hsl(44 85% 78%)"/>
+<path d="M0 470Q380 330 800 440T1600 400V900H0z" fill="hsl(44 48% 45%)"/>
+<g fill="hsl(44 45% 27%)"><path d="M250 470V340l85-70 85 70v130z"/><path d="M430 470V300q0-38 32-38t32 38v170z"/></g>
+<path d="M310 470v-75h50v75z" fill="hsl(44 48% 45%)"/>
+<path d="M0 560Q800 500 1600 560V900H0z" fill="hsl(44 42% 36%)"/>
+<g fill="hsl(44 60% 86%)"><path d="M-10 610V500l17-20 17 20v110z"/><path d="M42 610V500l17-20 17 20v110z"/><path d="M94 610V500l17-20 17 20v110z"/><path d="M146 610V500l17-20 17 20v110z"/><path d="M198 610V500l17-20 17 20v110z"/><path d="M250 610V500l17-20 17 20v110z"/><path d="M302 610V500l17-20 17 20v110z"/><path d="M354 610V500l17-20 17 20v110z"/><path d="M406 610V500l17-20 17 20v110z"/><path d="M458 610V500l17-20 17 20v110z"/><path d="M510 610V500l17-20 17 20v110z"/><path d="M562 610V500l17-20 17 20v110z"/><path d="M614 610V500l17-20 17 20v110z"/><path d="M666 610V500l17-20 17 20v110z"/><path d="M718 610V500l17-20 17 20v110z"/><path d="M770 610V500l17-20 17 20v110z"/><path d="M822 610V500l17-20 17 20v110z"/><path d="M874 610V500l17-20 17 20v110z"/><path d="M926 610V500l17-20 17 20v110z"/><path d="M978 610V500l17-20 17 20v110z"/><path d="M1030 610V500l17-20 17 20v110z"/><path d="M1082 610V500l17-20 17 20v110z"/><path d="M1134 610V500l17-20 17 20v110z"/><path d="M1186 610V500l17-20 17 20v110z"/><path d="M1238 610V500l17-20 17 20v110z"/><path d="M1290 610V500l17-20 17 20v110z"/><path d="M1342 610V500l17-20 17 20v110z"/><path d="M1394 610V500l17-20 17 20v110z"/><path d="M1446 610V500l17-20 17 20v110z"/><path d="M1498 610V500l17-20 17 20v110z"/><path d="M1550 610V500l17-20 17 20v110z"/><path d="M1602 610V500l17-20 17 20v110z"/><path d="M0 520h1600v14H0zM0 566h1600v14H0z"/></g>
+<path d="M0 610Q800 585 1600 610V900H0z" fill="hsl(44 40% 29%)"/>
+<path d="M745 590Q900 180 1230 210" fill="none" stroke="hsl(44 90% 94%)" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 26"/>
+<g transform="translate(1262 214)"><circle r="36" fill="hsl(44 90% 95%)"/><path d="M-27-24Q-4 0-27 24M27-24Q4 0 27 24" fill="none" stroke="hsl(44 60% 45%)" stroke-width="5"/></g>
+<g transform="translate(640 610)">
+<ellipse cy="112" rx="120" ry="14" fill="hsl(44 45% 18%)" opacity=".5"/>
+<path d="M-30 70v38m-20 0h40M30 70l44 22m-8-18 14 30" fill="none" stroke="hsl(44 80% 45%)" stroke-width="11" stroke-linecap="round"/>
+<path d="M-112-20Q-150-40-140-2-150 20-104 30z" fill="hsl(44 88% 58%)"/>
+<path d="M0-140C80-140 112-70 112-15 112 50 62 84 0 84S-112 50-112-15C-112-70-80-140 0-140z" fill="hsl(44 92% 66%)"/>
+<path d="M-6-138q-22-30 2-44 0 18 12 22 2-16 20-18-8 20-14 40z" fill="hsl(44 88% 58%)"/>
+<path d="M-62-6q50-14 62 24-34 34-72 10z" fill="hsl(44 88% 55%)"/>
+<circle cx="48" cy="-66" r="13" fill="hsl(44 60% 12%)"/><circle cx="53" cy="-71" r="4" fill="hsl(44 90% 95%)"/>
+<path d="M96-62l50 16-48 20z" fill="hsl(44 85% 40%)"/>
+</g>
+</svg>
+</div>
+<div class="wrap hero-text">
+<h1>Chick Ball</h1>
+<p class="lead">Little chicks take the field, big hits make the difference, and special abilities can change the course of a match.</p>
+<p class="state">Competitive farm sports for PC, in development</p>
+</div>
+</section>
+<section class="sec up">
+<div class="wrap">
+<div class="two">
+<div>
+<h2>A little competition never hurt</h2>
+<p class="lead">Backyard baseball and kickball, with a farmyard twist.</p>
+</div>
+<div class="soft">
+<p>Pick the chick you want to play, step onto the field, and send the ball beyond the fence. Home runs earn points, and every point brings your team closer to winning.</p>
+<p>You choose your own player. Your AI teammates are randomly assigned, so every match gives you a different lineup.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="sec">
+<div class="wrap">
+<div class="sec-head">
+<h2>How it plays</h2>
+</div>
+<div class="three">
+<div class="point">
+<h3>Choose your chick</h3>
+<p>Select the chick you want to take into the game. The rest of your team changes from match to match.</p>
+</div>
+<div class="point">
+<h3>Visit the Egg Nest</h3>
+<p>Open the in-game shop during a match and explore special eggs, each tied to an ability.</p>
+</div>
+<div class="point">
+<h3>Play to win</h3>
+<p>Hit home runs over the fence, put points on the board and beat the other team.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="sec up">
+<div class="wrap">
+<div class="two">
+<div>
+<h2>The farm is just getting started</h2>
+<p class="soft">Chick Ball is still in development. Follow the studio for updates, announcements and news from the farm.</p>
+<div class="btns"><a class="btn" href="news.html">Follow the news</a></div>
+</div>
+<div>
+<dl class="facts">
+<div><dt>Genre</dt><dd>Farm sports, competitive</dd></div>
+<div><dt>Platform</dt><dd>PC</dd></div>
+<div><dt>Developer</dt><dd>Witherbloom Studios</dd></div>
+<div><dt>Stage</dt><dd>In development</dd></div>
+<div><dt>Multiplayer</dt><dd>Planned for later</dd></div>
+<div><dt>Playtest</dt><dd>Not open yet</dd></div>
+</dl>
+<p class="small" style="margin-top:18px">Exit 13 is the only game taking playtesters right now. <a href="playtest.html">See playtesting</a></p>
+</div>
+</div>
+</div>
+</section>
 </main>
-<footer>
-  <div class="footer-main">
-    <div class="footer-brand-column">
-      <p class="footer-brand">WITHERBLOOM STUDIOS</p>
-      <p class="footer-description">
-        Independent game development focused on distinctive worlds,
-        immersive experiences, and stories worth exploring.
-      </p>
-    </div>
-    <div>
-      <h3 class="footer-heading">EXPLORE</h3>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="exit-13.html">Exit 13</a>
-        <a href="genesis-protocol.html">Genesis Protocol</a>
-        <a href="chick-ball.html">Chick Ball</a>
-        <a href="phone-games.html">Phone Games</a>
-        <a href="about.html">About the Studio</a>
-        <a href="playtest.html">Playtesting</a>
-      </div>
-    </div>
-    <div class="footer-contact">
-      <h3 class="footer-heading">GET IN TOUCH</h3>
-      <p>For press, business, and general inquiries:</p>
-      <a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
-      <div class="footer-links" style="margin-top:18px">
-        <a href="news.html">News &amp; Updates</a>
-        <a href="press-kit.html">Press &amp; Media</a>
-        <a href="contact.html">Contact</a>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2026 Witherbloom Studios. All rights reserved.</p>
-    <a href="index.html">INDEPENDENT GAMES. UNFORGETTABLE WORLDS.</a>
-  </div>
+
+<footer class="foot">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<p class="foot-name">Witherbloom Studios</p>
+<p class="soft">Independent games. Unforgettable worlds.</p>
+</div>
+<div>
+<h2>Games</h2>
+<ul>
+<li><a href="exit-13.html">Exit 13</a></li>
+<li><a href="genesis-protocol.html">Genesis Protocol</a></li>
+<li><a href="chick-ball.html">Chick Ball</a></li>
+<li><a href="phone-games.html">Phone games</a></li>
+<li><a href="playtest.html">Playtest</a></li>
+</ul>
+</div>
+<div>
+<h2>Studio</h2>
+<ul>
+<li><a href="about.html">About</a></li>
+<li><a href="news.html">News</a></li>
+<li><a href="careers.html">Join us</a></li>
+<li><a href="press-kit.html">Press kit</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</div>
+<div class="foot-mail">
+<h2>Email the studio</h2>
+<a class="exact" href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
+</div>
+</div>
+<p class="legal">© 2026 Witherbloom Studios. All rights reserved.</p>
+</div>
 </footer>
+
+<script src="site.js" defer></script>
 </body>
 </html>
