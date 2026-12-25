@@ -1,0 +1,16 @@
+{
+  "official": "https://witherbloom-studios.github.io/phone-games.html",
+  "allowedHosts": ["witherbloom-studios.github.io", "darkness-before-dawn.onrender.com"],
+  "games": {
+    "humanarium":           { "repo": "humanarium", "title": "Humanarium", "out": ["humanarium", "phone-games/humanarium"] },
+    "the-little-things":    { "repo": "the-little-things", "title": "The Little Things" },
+    "grinwood-park":        { "repo": "grinwood-park", "title": "Grinwood Park" },
+    "darkness-before-dawn": { "repo": "darkness-before-dawn", "title": "Darkness Before Dawn", "skip": ["server.js", "package.json"] },
+    "the-last-night-":      { "repo": "the-last-night-", "title": "The Last Night" },
+    "zipmouth":             { "repo": "zipmouth", "title": "ZIPMOUTH" },
+    "unClaimed":            { "repo": "unClaimed", "title": "Unclaimed" },
+    "hullabaloo-hotel":     { "repo": "hullabaloo-hotel", "title": "Hullabaloo Hotel" },
+    "a-kingdom-of-thorns":  { "repo": "a-kingdom-of-thorns", "title": "A Kingdom of Thorns", "skip": ["build-single-file.js"] },
+    "the-ebb-road":         { "repo": "the-ebb-road", "title": "The Ebb Road", "skip": ["test/"] }
+  }
+}
