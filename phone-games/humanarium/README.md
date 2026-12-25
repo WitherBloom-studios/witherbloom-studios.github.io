@@ -61,3 +61,7 @@ A Witherbloom Studios game. Concept inspired by the "pet human" animations of @p
 - All fourteen humans have their own voice, plus laughs, yawns, snores and humming.
 - Weather and four seasons outside the window, 23 human reactions to find, and a button to look outside. The season can also be chosen in Settings.
 - Smoother changes of scene, and a celebration for new rooms, new humans and friendships.
+- Days out for the whole family: a beach, a picnic and a night at a campsite, each with three things to do and a group photo for the scrapbook.
+- Four room themes for the Wall (space, jungle, candy, haunted) with 20 new things. A finished set wakes the room up.
+- A trophy shelf on the table with 28 trophies. Old saves get credit for what they already did.
+- An ending when all 40 rooms are open, with credits. The game carries on afterwards.
