@@ -48,3 +48,6 @@ A Witherbloom Studios game. Concept inspired by the "pet human" animations of @p
 - The alien watches everyone and has 18 idle habits.
 - Scenes between two humans are acted out together, and messages only appear while they are happening.
 - Every human plots escapes: alone, together, with a distraction, or with a decoy present.
+- The need bars show the family average and name whoever needs something most.
+- Rooms on the Wall can be labeled (bedroom, kitchen, restroom and more) and limited to certain humans: two to a bedroom, up to fourteen elsewhere.
+- Humans travel between rooms through the tube. A room only ever holds the humans who are really in it.
