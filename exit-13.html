@@ -1,1059 +1,178 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="hue-exit">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" type="image/png" href="DDBC48D9-8A93-4B95-B9CB-DB2A1D3E04D7.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10090a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exit 13 | Witherbloom Studios</title>
-<meta name="description" content="Enter Ravenwood Valley in Exit 13, a story-driven survival horror game from Witherbloom Studios.">
-
-<style>
-:root{
- --bg:#10090a;
- --surface:#181011;
- --surface2:#211416;
- --red:#a13b43;
- --red-bright:#c05a60;
- --red-dark:#70242c;
- --text:#ece7e7;
- --muted:#b0a3a3;
- --subtle:#827575;
- --border:#43282b;
- --serif:Georgia,"Times New Roman",serif;
- --sans:Arial,Helvetica,sans-serif;
-}
-
-*{box-sizing:border-box}
-
-html{
- scroll-behavior:smooth;
- scroll-padding-top:85px;
-}
-
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:var(--sans);
- line-height:1.7;
- -webkit-font-smoothing:antialiased;
-}
-
-.site-header{
- padding:19px 7%;
- background:#130c0d;
- border-bottom:1px solid var(--border);
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:25px;
-}
-
-.logo{
- color:#c46a6e;
- text-decoration:none;
- font-size:17px;
- font-weight:bold;
- letter-spacing:3px;
- white-space:nowrap;
-}
-
-nav{
- display:flex;
- align-items:center;
- justify-content:flex-end;
- gap:24px;
- flex-wrap:wrap;
-}
-
-nav a{
- color:#b9aaaa;
- text-decoration:none;
- font-size:10px;
- font-weight:bold;
- letter-spacing:1.7px;
- transition:color .2s;
-}
-
-nav a:hover{color:#df8589}
-
-.button{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- min-height:44px;
- padding:12px 21px;
- border:1px solid #8b4147;
- background:#702d34;
- color:#fff1f1;
- text-decoration:none;
- font-size:10px;
- font-weight:bold;
- letter-spacing:1.7px;
- transition:background .2s,border-color .2s,transform .2s;
-}
-
-.button:hover{
- background:#943e46;
- border-color:#c66a70;
- transform:translateY(-2px);
-}
-
-/* HERO */
-
-.hero{
- min-height:570px;
- padding:120px 22px 110px;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- text-align:center;
- background:
- radial-gradient(ellipse at 50% 25%,#512127 0%,#301518 35%,#190d0f 72%,#10090a 100%);
- border-bottom:1px solid #48272b;
- position:relative;
- overflow:hidden;
-}
-
-.hero:before{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(180deg,transparent 55%,#10090a 100%);
- pointer-events:none;
-}
-
-.hero-content{
- position:relative;
- z-index:1;
-}
-
-.eyebrow{
- color:#d17a7e;
- font-size:10px;
- font-weight:bold;
- letter-spacing:4px;
-}
-
-.hero h1{
- margin:20px 0 4px;
- color:#e8c9c9;
- font-family:var(--serif);
- font-size:clamp(65px,11vw,112px);
- font-weight:normal;
- line-height:1;
- letter-spacing:5px;
-}
-
-.hero h2{
- margin:16px 0 0;
- color:#b99a9b;
- font-size:11px;
- font-weight:normal;
- letter-spacing:4px;
-}
-
-.hero p{
- max-width:580px;
- margin:25px auto 28px;
- color:#d0bfc0;
- font-family:var(--serif);
- font-size:clamp(17px,2.5vw,21px);
-}
-
-.hero-note{
- margin-top:45px;
- color:#927b7c;
- font-size:9px;
- letter-spacing:3px;
-}
-
-/* PLAYTEST NOTICE */
-
-.playtest-notice{
- padding:42px 8%;
- background:#1b1012;
- border-bottom:1px solid #593238;
-}
-
-.playtest-inner{
- max-width:1100px;
- margin:auto;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:35px;
-}
-
-.playtest-copy{
- max-width:690px;
-}
-
-.playtest-label{
- display:block;
- margin-bottom:9px;
- color:#d17a7e;
- font-size:9px;
- font-weight:bold;
- letter-spacing:3px;
-}
-
-.playtest-copy h2{
- margin:0 0 10px;
- color:#e3c7c8;
- font-family:var(--serif);
- font-size:clamp(25px,3vw,34px);
- font-weight:normal;
-}
-
-.playtest-copy p{
- margin:0;
- color:#b9a7a8;
- font-size:13px;
- line-height:1.9;
-}
-
-.playtest-action{
- flex-shrink:0;
-}
-
-/* TRAILER */
-
-.trailer-section{
- max-width:100%;
- padding:85px 8%;
- background:#10090a;
- border-bottom:1px solid #392326;
-}
-
-.trailer-inner{
- max-width:1100px;
- margin:auto;
-}
-
-.trailer-heading{
- text-align:center;
- margin-bottom:30px;
-}
-
-.trailer-heading .section-heading{
- margin-bottom:12px;
-}
-
-.trailer-heading p{
- color:#ae9b9d;
- font-size:13px;
-}
-
-.trailer-frame{
- position:relative;
- width:100%;
- overflow:hidden;
- background:#000;
- border:1px solid #71383e;
- box-shadow:0 20px 65px rgba(0,0,0,.5);
-}
-
-.trailer-frame video{
- display:block;
- width:100%;
- height:auto;
- aspect-ratio:16 / 9;
- background:#000;
-}
-
-.trailer-caption{
- display:flex;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:10px;
- margin-top:15px;
- color:#917d7e;
- font-size:9px;
- letter-spacing:2px;
-}
-
-/* SECTION SYSTEM */
-
-section{
- max-width:1200px;
- margin:auto;
- padding:85px 8%;
-}
-
-.section-kicker{
- display:block;
- margin-bottom:13px;
- color:#b65c63;
- font-size:9px;
- font-weight:bold;
- letter-spacing:3px;
-}
-
-.section-heading{
- margin:0 0 18px;
- color:#c56b71;
- font-family:var(--serif);
- font-size:clamp(30px,4vw,42px);
- font-weight:normal;
- line-height:1.2;
- letter-spacing:.5px;
-}
-
-.section-intro{
- max-width:690px;
- margin:0 0 32px;
- color:var(--muted);
- font-size:14px;
- line-height:2;
-}
-
-/* STORY */
-
-.story-section{
- max-width:100%;
- background:#160e10;
- border-bottom:1px solid #392326;
-}
-
-.story-inner{
- max-width:1200px;
- margin:auto;
- padding:85px 8%;
-}
-
-.story-layout{
- display:grid;
- grid-template-columns:.8fr 1.2fr;
- gap:65px;
- align-items:start;
-}
-
-.story-heading{
- position:sticky;
- top:35px;
-}
-
-.story-heading .section-heading{
- font-size:clamp(38px,5vw,54px);
-}
-
-.story-heading p{
- max-width:310px;
- color:#a18d8e;
- font-size:13px;
- line-height:1.9;
-}
-
-.story-copy{
- padding:7px 0 7px 30px;
- border-left:1px solid #86454b;
-}
-
-.story-copy p{
- margin:0 0 23px;
- color:#c0b2b2;
- font-size:14px;
- line-height:2.1;
-}
-
-.story-copy p:last-child{margin-bottom:0}
-
-.story-emphasis{
- color:#e3c5c6!important;
- font-family:var(--serif);
- font-size:22px!important;
- line-height:1.6!important;
-}
-
-/* WORLD */
-
-.world-intro{margin-bottom:35px}
-
-.world-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:18px;
-}
-
-.world-card{
- min-height:255px;
- padding:29px 25px;
- background:linear-gradient(145deg,#281719,#160e10);
- border:1px solid #492b2e;
- transition:transform .25s,border-color .25s;
-}
-
-.world-card:hover{
- transform:translateY(-4px);
- border-color:#a34c54;
-}
-
-.card-number{
- display:block;
- margin-bottom:25px;
- color:#a75c62;
- font-size:9px;
- letter-spacing:2px;
-}
-
-.world-card h3{
- margin:0 0 13px;
- color:#e0c5c6;
- font-family:var(--serif);
- font-size:23px;
- font-weight:normal;
-}
-
-.world-card p{
- margin:0;
- color:#b4a3a4;
- font-size:12px;
- line-height:1.95;
-}
-
-/* ATMOSPHERE */
-
-.atmosphere{
- max-width:100%;
- background:
- radial-gradient(ellipse at 85% 50%,#351a1f 0%,transparent 55%),
- #160e10;
- border-top:1px solid #392326;
- border-bottom:1px solid #392326;
-}
-
-.atmosphere-inner{
- max-width:1200px;
- margin:auto;
- padding:85px 8%;
-}
-
-.atmosphere-layout{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:60px;
- align-items:center;
-}
-
-.atmosphere-copy p{
- max-width:500px;
- color:#b9aaaa;
- font-size:14px;
- line-height:2;
-}
-
-.atmosphere-quote{
- padding:35px;
- border-left:2px solid #a44c53;
- background:linear-gradient(90deg,#2a171a,#181011);
-}
-
-.atmosphere-quote p{
- margin:0;
- color:#e0c9ca;
- font-family:var(--serif);
- font-size:clamp(23px,3vw,34px);
- line-height:1.5;
-}
-
-.atmosphere-quote span{
- display:block;
- margin-top:20px;
- color:#a78a8c;
- font-size:9px;
- letter-spacing:2px;
-}
-
-/* GAMEPLAY */
-
-.gameplay-intro{margin-bottom:35px}
-
-.gameplay-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:18px;
-}
-
-.gameplay-card{
- padding:28px 24px;
- border-top:1px solid #9b454d;
- background:#181011;
-}
-
-.gameplay-card h3{
- margin:0 0 13px;
- color:#e0bfc1;
- font-family:var(--serif);
- font-size:22px;
- font-weight:normal;
-}
-
-.gameplay-card p{
- margin:0;
- color:#b4a3a4;
- font-size:12px;
- line-height:1.95;
-}
-
-/* PROJECT INFORMATION */
-
-.project-section{
- max-width:100%;
- background:#160e10;
- border-top:1px solid #48292d;
-}
-
-.project-inner{
- max-width:1200px;
- margin:auto;
- padding:80px 8%;
-}
-
-.project-layout{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:55px;
- align-items:start;
-}
-
-.project-details{border-top:1px solid #543236}
-
-.detail-row{
- padding:15px 0;
- border-bottom:1px solid #392326;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:20px;
-}
-
-.detail-row span{
- color:#a18e8f;
- font-size:12px;
-}
-
-.detail-row strong{
- color:#dfc9ca;
- font-size:12px;
- font-weight:normal;
- text-align:right;
-}
-
-.status{
- display:inline-block;
- border:1px solid #a44c53;
- padding:6px 12px;
- color:#e1a3a6;
- font-size:9px;
- letter-spacing:1.7px;
-}
-
-.project-copy p{
- max-width:480px;
- color:#b4a3a4;
- font-size:13px;
- line-height:2;
-}
-
-.project-actions{
- display:flex;
- flex-wrap:wrap;
- gap:10px;
- margin-top:25px;
-}
-
-/* FOOTER */
-
-footer{
- background:#130c0d;
- border-top:1px solid #543236;
-}
-
-.footer-main{
- max-width:1200px;
- margin:auto;
- padding:65px 8% 55px;
- display:grid;
- grid-template-columns:1.5fr 1fr 1fr;
- gap:55px;
-}
-
-.footer-brand{
- margin:0 0 15px;
- color:#c4777c;
- font-size:17px;
- font-weight:bold;
- letter-spacing:2.5px;
-}
-
-.footer-description{
- max-width:320px;
- margin:0;
- color:#a08d8e;
- font-size:12px;
- line-height:1.9;
-}
-
-.footer-heading{
- margin:5px 0 19px;
- color:#e0c6c7;
- font-size:10px;
- font-weight:bold;
- letter-spacing:2px;
-}
-
-.footer-links{
- display:flex;
- flex-direction:column;
- align-items:flex-start;
- gap:10px;
-}
-
-.footer-links a,
-.footer-contact a{
- color:#ae9c9d;
- text-decoration:none;
- font-size:12px;
- transition:color .2s;
-}
-
-.footer-links a:hover,
-.footer-contact a:hover{color:#df999d}
-
-.footer-contact p{
- margin:0 0 12px;
- color:#a08d8e;
- font-size:12px;
-}
-
-.footer-bottom{
- max-width:1200px;
- margin:auto;
- padding:20px 8%;
- border-top:1px solid #392326;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
- flex-wrap:wrap;
-}
-
-.footer-bottom p{
- margin:0;
- color:#897778;
- font-size:10px;
- letter-spacing:.5px;
-}
-
-.footer-bottom a{
- color:#b66b71;
- text-decoration:none;
- font-size:10px;
- letter-spacing:.5px;
-}
-
-.footer-bottom a:hover{color:#e3b1b3}
-
-/* TABLET */
-
-@media(max-width:900px){
- .site-header{
-  padding:19px 5%;
-  flex-direction:column;
-  gap:16px;
- }
-
- nav{justify-content:center;gap:19px}
-
- .world-grid,
- .gameplay-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-
- .story-layout{gap:35px}
- .footer-main{gap:30px}
-
- .playtest-inner{
-  flex-direction:column;
-  align-items:flex-start;
-  gap:22px;
- }
-}
-
-/* MOBILE */
-
-@media(max-width:600px){
- .site-header{padding:19px 15px}
- .logo{font-size:15px;letter-spacing:2px}
- nav{gap:12px 16px}
- nav a{font-size:9px;letter-spacing:1.2px}
-
- .hero{
-  min-height:460px;
-  padding:90px 20px;
- }
-
- .hero h1{letter-spacing:2px}
- .hero h2{font-size:9px;letter-spacing:2px}
- .hero-note{margin-top:30px}
-
- .playtest-notice{padding:35px 7%}
- .playtest-inner{gap:20px}
- .playtest-action{width:100%}
- .playtest-action .button{width:100%}
-
- .trailer-section{padding:60px 5%}
- .trailer-caption{font-size:8px}
-
- section{padding:65px 7%}
-
- .story-inner,
- .atmosphere-inner,
- .project-inner{padding:65px 7%}
-
- .story-layout,
- .atmosphere-layout,
- .project-layout{
-  grid-template-columns:1fr;
-  gap:30px;
- }
-
- .story-heading{position:static}
- .story-copy{padding-left:20px}
- .story-emphasis{font-size:20px!important}
-
- .world-grid,
- .gameplay-grid{grid-template-columns:1fr}
-
- .world-card{min-height:0}
- .atmosphere-quote{padding:25px}
-
- .footer-main{
-  grid-template-columns:1fr 1fr;
-  gap:35px 20px;
-  padding:45px 7%;
- }
-
- .footer-brand-column{grid-column:1/-1}
- .footer-bottom{padding:20px 7%}
- .footer-bottom p{width:100%}
- .detail-row{align-items:flex-start}
-}
-
-@media(max-width:380px){
- nav{gap:10px}
- .footer-main{grid-template-columns:1fr}
- .footer-brand-column{grid-column:auto}
- .detail-row{flex-direction:column;gap:5px}
- .detail-row strong{text-align:left}
-}
-</style>
+<meta name="description" content="Enter Ravenwood Valley in Exit 13, a story-driven survival horror game from Witherbloom Studios. Playtest applications are open.">
+<meta name="theme-color" content="#170f0d">
+<link rel="canonical" href="https://witherbloom-studios.github.io/exit-13.html">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Witherbloom Studios">
+<meta property="og:title" content="Exit 13 | Witherbloom Studios">
+<meta property="og:description" content="Enter Ravenwood Valley in Exit 13, a story-driven survival horror game from Witherbloom Studios. Playtest applications are open.">
+<meta property="og:url" content="https://witherbloom-studios.github.io/exit-13.html">
+<meta property="og:image" content="https://witherbloom-studios.github.io/og/exit-13.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Raven gas station at dusk in Exit 13">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/cardo.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-<a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
-
-<nav aria-label="Main navigation">
-<a href="index.html">HOME</a>
-<a href="index.html#games">GAMES</a>
-<a href="phone-games.html">PHONE GAMES</a>
-<a href="about.html">ABOUT</a>
-<a href="news.html">NEWS</a>
-<a href="playtest.html">PLAYTEST</a>
-<a href="contact.html">CONTACT</a>
-<a href="press-kit.html">PRESS KIT</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="img/icon-180.png" width="40" height="40" alt="">Witherbloom Studios</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="index.html#games">Games</a>
+<a href="phone-games.html">Phone games</a>
+<a href="playtest.html">Playtest</a>
+<a href="news.html">News</a>
+<a href="about.html">About</a>
+<a href="careers.html">Join us</a>
+<a href="contact.html">Contact</a>
 </nav>
+</div>
 </header>
 
-<!-- HERO -->
-
-<div class="hero">
-<div class="hero-content">
-<div class="eyebrow">A WITHERBLOOM STUDIOS PROJECT</div>
-<h1>EXIT 13</h1>
-<h2>WELCOME TO RAVENWOOD VALLEY</h2>
-<p>A quiet town. A new job. A road that may never lead you home.</p>
-<a class="button" href="#trailer">WATCH THE OFFICIAL TRAILER</a>
-<div class="hero-note">STORY-DRIVEN SURVIVAL HORROR</div>
+<main id="main">
+<section class="hero">
+<div class="hero-art" style="--focus:81% 50%">
+<img class="" src="img/exit-gas-1920.webp" srcset="img/exit-gas-1920.webp 1920w, img/exit-gas-1000.webp 1000w" sizes="(max-width:700px) 220vw, 100vw" width="1920" height="650" alt="The Raven gas station glowing red under the mountains at dusk" fetchpriority="high">
 </div>
+<div class="wrap hero-text">
+<h1>Exit 13</h1>
+<p class="lead">A quiet town. A new job. A road that may never lead you home.</p>
+<p class="state">Story-driven survival horror for PC, in development</p>
+<div class="btns"><a class="btn" href="#trailer">Watch the trailer</a><a class="btn line" href="playtest.html">Apply to playtest</a></div>
 </div>
-
-<!-- PLAYTEST NOTICE -->
-
-<div class="playtest-notice">
-<div class="playtest-inner">
-
-<div class="playtest-copy">
-<span class="playtest-label">EARLY ALPHA PLAYTEST</span>
-<h2>HELP US SHAPE THE VALLEY.</h2>
-<p>
-Exit 13 is currently accepting playtest applications. Experience an early alpha build, explore Ravenwood Valley, and help us identify bugs, gameplay issues, and areas that need improvement. Your feedback will help shape the game's development.
-</p>
+</section>
+<section class="sec up" id="trailer">
+<div class="wrap">
+<div class="sec-head">
+<h2>Welcome to Ravenwood Valley</h2>
 </div>
-
-<div class="playtest-action">
-<a class="button" href="playtest.html">APPLY TO PLAYTEST</a>
-</div>
-
-</div>
-</div>
-
-<!-- OFFICIAL TRAILER -->
-
-<div class="trailer-section" id="trailer">
-<div class="trailer-inner">
-
-<div class="trailer-heading">
-<span class="section-kicker">OFFICIAL GAME TRAILER</span>
-<h2 class="section-heading">WELCOME TO RAVENWOOD VALLEY.</h2>
-<p>Experience a glimpse of what awaits beyond Exit 13.</p>
-</div>
-
-<div class="trailer-frame">
-<video controls preload="metadata" playsinline>
+<video class="film" controls preload="none" playsinline poster="img/exit-title-1600.webp" aria-label="Exit 13 official trailer">
 <source src="Exit13_Trailer_small.mp4" type="video/mp4">
-Your browser does not support HTML5 video.
+Your browser can’t play this video.
 </video>
+<p class="small" style="margin-top:12px">Official Exit 13 trailer, from a very early alpha build.</p>
 </div>
-
-<div class="trailer-caption">
-<span>EXIT 13</span>
-<span>OFFICIAL TRAILER</span>
-<span>WITHERBLOOM STUDIOS</span>
+</section>
+<section class="sec" id="story">
+<div class="wrap">
+<div class="two">
+<div>
+<h2>There is no way out</h2>
+<p class="lead">Some places are easy to find. Leaving them is another matter entirely.</p>
 </div>
-
-</div>
-</div>
-
-<!-- STORY -->
-
-<div class="story-section" id="story">
-<div class="story-inner">
-
-<div class="story-layout">
-
-<div class="story-heading">
-<span class="section-kicker">THE STORY</span>
-<h2 class="section-heading">THERE IS NO WAY OUT.</h2>
-<p>Some places are easy to find. Leaving them is another matter entirely.</p>
-</div>
-
-<div class="story-copy">
+<div class="soft">
 <p>You are new to town, looking for a fresh start in a quiet rural valley. A job at the local convenience store seems like the perfect place to begin.</p>
 <p>But when a tunnel collapse cuts off the only road out, the valley becomes your entire world.</p>
-<p>At first, life seems ordinary. You work your shifts, meet the locals, and try to settle in. But strange customers, unsettling encounters, and increasingly dangerous roads begin to reveal that Ravenwood Valley is hiding something.</p>
-<p class="story-emphasis">When the workday ends, the real nightmare begins.</p>
-</div>
-
+<p>At first, life seems ordinary. You work your shifts, meet the locals, and try to settle in. But strange customers, unsettling encounters, and increasingly dangerous roads begin to show that Ravenwood Valley is hiding something.</p>
+<p>When the workday ends, the real nightmare begins.</p>
 </div>
 </div>
-</div>
-
-<!-- WORLD -->
-
-<section>
-<div class="world-intro">
-<span class="section-kicker">THE SETTING</span>
-<h2 class="section-heading">RAVENWOOD VALLEY</h2>
-<p class="section-intro">
-A rural valley built around quiet roads, isolated buildings, wooded landscapes, and a small community. The familiar becomes unsettling as the world around you starts to change.
-</p>
-</div>
-
-<div class="world-grid">
-
-<div class="world-card">
-<span class="card-number">01 / DAILY LIFE</span>
-<h3>The Convenience Store</h3>
-<p>Your workplace and the center of your daily routine. Serve customers, complete your shift, and pay attention to the people who walk through the door.</p>
-</div>
-
-<div class="world-card">
-<span class="card-number">02 / THE JOURNEY</span>
-<h3>The Roads</h3>
-<p>Travel through the valley as you try to get home. Road closures, vehicle trouble, and unexpected encounters can turn a simple drive into a dangerous experience.</p>
-</div>
-
-<div class="world-card">
-<span class="card-number">03 / THE UNKNOWN</span>
-<h3>What Lurks Beyond</h3>
-<p>Not everything in Ravenwood Valley is human. Some encounters will challenge everything you thought you understood about the town.</p>
-</div>
-
 </div>
 </section>
-
-<!-- ATMOSPHERE -->
-
-<div class="atmosphere">
-<div class="atmosphere-inner">
-
-<div class="atmosphere-layout">
-
-<div class="atmosphere-copy">
-<span class="section-kicker">THE FEELING OF EXIT 13</span>
-<h2 class="section-heading">FAMILIAR PLACES. UNFAMILIAR THREATS.</h2>
-<p>
-Ravenwood Valley is not a world of constant chaos. It is a place where ordinary routines and quiet surroundings slowly become harder to trust.
-</p>
-<p>
-The roads you travel, the people you meet, and the places you come to recognize all become part of an increasingly unsettling experience.
-</p>
+<section class="sec">
+<div class="wrap">
+<div class="sec-head">
+<h2>Around the valley</h2>
+<p class="lead">A rural valley of quiet roads, isolated buildings, woods and a small community. Then the familiar starts to change.</p>
 </div>
-
-<div class="atmosphere-quote">
-<p>"You know this road. You've driven it before. So why does it feel different tonight?"</p>
-<span>RAVENWOOD VALLEY</span>
+<div class="three">
+<div class="point">
+<img class="pic r" src="img/exit-store-1280.webp" srcset="img/exit-store-1280.webp 1280w" sizes="(min-width:860px) 50vw, 100vw" width="1280" height="720" alt="The counter and till inside the convenience store at night" loading="lazy">
+<h3>The convenience store</h3>
+<p>Your workplace, and the center of your day. Serve customers, finish your shift, and pay attention to who walks through the door.</p>
 </div>
-
+<div class="point">
+<img class="pic r" src="img/exit-roads-1280.webp" srcset="img/exit-roads-1280.webp 1280w" sizes="(min-width:860px) 50vw, 100vw" width="1280" height="720" alt="Filling up a red car at the gas station at night" loading="lazy">
+<h3>The roads</h3>
+<p>Try to get home. Road closures, vehicle trouble and unexpected encounters can turn a simple drive into a dangerous one.</p>
+</div>
+<div class="point">
+<img class="pic r" src="img/exit-hollow-1600.webp" srcset="img/exit-hollow-1600.webp 1600w, img/exit-hollow-900.webp 900w" sizes="(min-width:860px) 50vw, 100vw" width="1600" height="900" alt="The Hollow crouched in a road tunnel" loading="lazy">
+<h3>What lurks beyond</h3>
+<p>Not everything in Ravenwood Valley is human. Some encounters will change what you thought you knew about the town.</p>
 </div>
 </div>
-</div>
-
-<!-- GAMEPLAY -->
-
-<section>
-<div class="gameplay-intro">
-<span class="section-kicker">THE EXPERIENCE</span>
-<h2 class="section-heading">YOUR SHIFT IS ONLY THE BEGINNING.</h2>
-<p class="section-intro">
-Life in Ravenwood Valley follows a routine. But the further you go, the less predictable that routine becomes.
-</p>
-</div>
-
-<div class="gameplay-grid">
-
-<div class="gameplay-card">
-<h3>Work Your Shift</h3>
-<p>Experience the daily routine of a rural convenience store employee while learning about the people and places around town.</p>
-</div>
-
-<div class="gameplay-card">
-<h3>Explore the Valley</h3>
-<p>Discover locations, travel country roads, and learn more about the strange world surrounding you.</p>
-</div>
-
-<div class="gameplay-card">
-<h3>Survive the Night</h3>
-<p>Face dangerous encounters and find ways to survive when the valley becomes hostile.</p>
-</div>
-
 </div>
 </section>
-
-<!-- PROJECT INFORMATION -->
-
-<div class="project-section">
-<div class="project-inner">
-
-<div class="project-layout">
-
+<section class="sec up">
+<div class="wrap">
+<blockquote class="quote"><p>“You know this road. You’ve driven it before. So why does it feel different tonight?”</p></blockquote>
+</div>
+</section>
+<section class="sec">
+<div class="wrap">
+<div class="two">
 <div>
-<span class="section-kicker">PROJECT RECORD</span>
-<h2 class="section-heading">EXIT 13</h2>
-<p class="section-intro">
-An independent survival horror project developed by Witherbloom Studios.
-</p>
-
-<div class="project-details">
-
-<div class="detail-row">
-<span>Genre</span>
-<strong>Story-driven survival horror</strong>
+<h2>Your shift is only the beginning</h2>
+<ul class="plain" style="margin-top:22px">
+<li>Work your shift and get to know the people and places around town.</li>
+<li>Explore the valley, drive its country roads and learn what’s wrong with it.</li>
+<li>Survive the night when the valley turns hostile.</li>
+</ul>
+<div class="btns"><a class="btn" href="playtest.html">Apply to playtest</a><a class="btn line" href="news.html">Follow the news</a></div>
 </div>
-
-<div class="detail-row">
-<span>Setting</span>
-<strong>Ravenwood Valley</strong>
-</div>
-
-<div class="detail-row">
-<span>Developer</span>
-<strong>Witherbloom Studios</strong>
-</div>
-
-<div class="detail-row">
-<span>Development</span>
-<strong><span class="status">IN DEVELOPMENT</span></strong>
-</div>
-
-<div class="detail-row">
-<span>Playtesting</span>
-<strong><span class="status">EARLY ALPHA</span></strong>
-</div>
-
+<dl class="facts">
+<div><dt>Genre</dt><dd>Story-driven survival horror</dd></div>
+<div><dt>Setting</dt><dd>Ravenwood Valley</dd></div>
+<div><dt>Platform</dt><dd>PC</dd></div>
+<div><dt>Developer</dt><dd>Witherbloom Studios</dd></div>
+<div><dt>Stage</dt><dd>Very early alpha</dd></div>
+<div><dt>Playtest</dt><dd>Applications are open</dd></div>
+</dl>
 </div>
 </div>
+</section>
+</main>
 
-<div class="project-copy">
-<span class="section-kicker">FOLLOW THE PROJECT</span>
-<h2 class="section-heading">THE VALLEY IS WAITING.</h2>
-<p>
-Follow the development of Exit 13 and keep up with the latest updates from Witherbloom Studios.
-</p>
-<p>
-Interested in helping us improve the game? Apply to participate in the current early alpha playtest and share your feedback with the studio.
-</p>
-
-<div class="project-actions">
-<a class="button" href="playtest.html">APPLY TO PLAYTEST</a>
-<a class="button" href="news.html">DEVELOPMENT UPDATES</a>
-<a class="button" href="mailto:witherbloomstudios@gmail.com">CONTACT THE STUDIO</a>
-</div>
-</div>
-
-</div>
-</div>
-</div>
-
-<!-- FOOTER -->
-
-<footer>
-<div class="footer-main">
-
-<div class="footer-brand-column">
-<p class="footer-brand">WITHERBLOOM STUDIOS</p>
-<p class="footer-description">
-Independent game development focused on distinctive worlds, immersive experiences, and stories worth exploring.
-</p>
-</div>
-
+<footer class="foot">
+<div class="wrap">
+<div class="foot-grid">
 <div>
-<h3 class="footer-heading">EXPLORE</h3>
-<div class="footer-links">
-<a href="index.html">Home</a>
-<a href="exit-13.html">Exit 13</a>
-<a href="genesis-protocol.html">Genesis Protocol</a>
-<a href="chick-ball.html">Chick Ball</a>
-<a href="phone-games.html">Phone Games</a>
-<a href="playtest.html">Playtesting</a>
-<a href="about.html">About the Studio</a>
+<p class="foot-name">Witherbloom Studios</p>
+<p class="soft">Independent games. Unforgettable worlds.</p>
+</div>
+<div>
+<h2>Games</h2>
+<ul>
+<li><a href="exit-13.html">Exit 13</a></li>
+<li><a href="genesis-protocol.html">Genesis Protocol</a></li>
+<li><a href="chick-ball.html">Chick Ball</a></li>
+<li><a href="phone-games.html">Phone games</a></li>
+<li><a href="playtest.html">Playtest</a></li>
+</ul>
+</div>
+<div>
+<h2>Studio</h2>
+<ul>
+<li><a href="about.html">About</a></li>
+<li><a href="news.html">News</a></li>
+<li><a href="careers.html">Join us</a></li>
+<li><a href="press-kit.html">Press kit</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</div>
+<div class="foot-mail">
+<h2>Email the studio</h2>
+<a class="exact" href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
 </div>
 </div>
-
-<div class="footer-contact">
-<h3 class="footer-heading">GET IN TOUCH</h3>
-<p>For press, business, and general inquiries:</p>
-<a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
-
-<div class="footer-links" style="margin-top:18px">
-<a href="news.html">News & Updates</a>
-<a href="press-kit.html">Press & Media</a>
-<a href="contact.html">Contact</a>
-</div>
-</div>
-
-</div>
-
-<div class="footer-bottom">
-<p>© 2026 Witherbloom Studios. All rights reserved.</p>
-<a href="index.html">INDEPENDENT GAMES. UNFORGETTABLE WORLDS.</a>
+<p class="legal">© 2026 Witherbloom Studios. All rights reserved.</p>
 </div>
 </footer>
 
+<script src="site.js" defer></script>
 </body>
 </html>

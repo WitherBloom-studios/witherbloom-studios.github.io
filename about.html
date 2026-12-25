@@ -1,733 +1,145 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Witherbloom Studios</title>
-<meta name="description" content="Discover Witherbloom Studios, an independent game development studio creating original worlds, distinctive experiences, and memorable games.">
-
-<style>
-:root {
-  --background: #0d120e;
-  --surface: #151d16;
-  --surface-light: #1c281e;
-  --green: #91a77a;
-  --pale: #c8d5b5;
-  --cream: #eeeede;
-  --muted: #a9b1a5;
-  --line: rgba(145,167,122,.24);
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--cream);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.75;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 19px 7%;
-  background: rgba(11,16,12,.97);
-  border-bottom: 1px solid var(--line);
-}
-
-.logo {
-  color: var(--pale);
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  white-space: nowrap;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-}
-
-nav a {
-  color: #d0d3c9;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  transition: color .2s;
-}
-
-nav a:hover,
-nav a.active {
-  color: var(--green);
-}
-
-/* HERO */
-
-.hero {
-  min-height: 510px;
-  padding: 110px 8%;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 78% 45%, rgba(103,137,86,.18), transparent 43%),
-    linear-gradient(115deg, #111a13, #1b281d 65%, #101710);
-  border-bottom: 1px solid var(--line);
-}
-
-.hero::after {
-  content: "W";
-  position: absolute;
-  right: 8%;
-  bottom: -130px;
-  color: rgba(200,213,181,.035);
-  font-size: clamp(280px, 43vw, 560px);
-  line-height: 1;
-  font-weight: 900;
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 850px;
-}
-
-.eyebrow,
-.section-label {
-  color: var(--green);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-h1 {
-  margin: 23px 0;
-  color: var(--pale);
-  font-size: clamp(49px, 8vw, 91px);
-  line-height: .98;
-  letter-spacing: -4px;
-}
-
-.hero p {
-  max-width: 680px;
-  color: var(--muted);
-  font-size: 17px;
-}
-
-/* SHARED SECTIONS */
-
-section { padding: 90px 8%; }
-
-.section-title {
-  margin: 14px 0 24px;
-  color: var(--cream);
-  font-size: clamp(31px, 5vw, 48px);
-  line-height: 1.14;
-  letter-spacing: -1.5px;
-}
-
-.intro {
-  max-width: 850px;
-  color: var(--muted);
-  font-size: 16px;
-}
-
-/* STUDIO INTRODUCTION */
-
-.story-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 65px;
-  align-items: center;
-}
-
-.story-copy p {
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.studio-image-wrap {
-  position: relative;
-}
-
-.studio-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-}
-
-.image-caption {
-  margin-top: 12px;
-  color: #899487;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-/* STUDIO APPROACH */
-
-.approach {
-  background: linear-gradient(120deg, #172219, #111812);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.values {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 40px;
-}
-
-.value-card {
-  min-height: 235px;
-  padding: 30px;
-  background: rgba(12,17,13,.55);
-  border: 1px solid var(--line);
-  transition: border-color .25s, transform .25s;
-}
-
-.value-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--green);
-}
-
-.value-card small {
-  color: var(--green);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.value-card h3 {
-  margin: 24px 0 12px;
-  color: var(--pale);
-  font-size: 21px;
-}
-
-.value-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* PROJECTS */
-
-.project-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.project-heading p {
-  max-width: 410px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.projects {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
-  margin-top: 35px;
-}
-
-.project {
-  min-height: 260px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  transition: border-color .25s, transform .25s;
-}
-
-.project:hover {
-  transform: translateY(-4px);
-  border-color: var(--green);
-}
-
-.project-number {
-  color: var(--green);
-  font-size: 10px;
-  letter-spacing: 2px;
-  font-weight: bold;
-}
-
-.project h3 {
-  margin: 27px 0 10px;
-  color: var(--pale);
-  font-size: 21px;
-  letter-spacing: .5px;
-}
-
-.project p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.project a {
-  display: inline-block;
-  margin-top: auto;
-  padding-top: 24px;
-  color: var(--green);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-}
-
-.project a:hover { color: var(--pale); }
-
-/* STUDIO STATEMENT */
-
-.statement {
-  padding: 75px 8%;
-  background: #172119;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.statement-inner {
-  max-width: 900px;
-  margin: auto;
-  text-align: center;
-}
-
-.statement blockquote {
-  margin: 20px 0 0;
-  color: var(--pale);
-  font-size: clamp(25px, 4vw, 39px);
-  line-height: 1.3;
-  letter-spacing: -1px;
-}
-
-/* CONTACT */
-
-.cta {
-  text-align: center;
-  background: #111812;
-}
-
-.cta p {
-  max-width: 650px;
-  margin: 0 auto 28px;
-  color: var(--muted);
-}
-
-.button {
-  display: inline-block;
-  padding: 13px 23px;
-  background: var(--green);
-  color: #111710;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  transition: background .2s;
-}
-
-.button:hover { background: var(--pale); }
-
-.button.secondary {
-  margin-left: 10px;
-  background: transparent;
-  color: var(--pale);
-  border: 1px solid var(--green);
-}
-
-.button.secondary:hover {
-  background: var(--green);
-  color: #111710;
-}
-
-/* FOOTER */
-
-footer {
-  padding: 55px 8% 25px;
-  background: #080c09;
-  border-top: 1px solid var(--line);
-  color: #a2a99e;
-  font-size: 13px;
-}
-
-.footer-main {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1.2fr;
-  gap: 55px;
-  padding-bottom: 40px;
-}
-
-.footer-brand {
-  margin: 0 0 14px;
-  color: var(--pale);
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.footer-description {
-  max-width: 310px;
-  color: #899187;
-  line-height: 1.8;
-}
-
-.footer-heading {
-  margin: 5px 0 18px;
-  color: var(--pale);
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.footer-links a,
-.footer-contact a {
-  color: #a2a99e;
-  transition: color .2s;
-}
-
-.footer-links a:hover,
-.footer-contact a:hover {
-  color: var(--pale);
-}
-
-.footer-contact p {
-  margin: 0 0 8px;
-  color: #899187;
-}
-
-.footer-contact > a {
-  color: var(--pale);
-  overflow-wrap: anywhere;
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(145,167,122,.14);
-  color: #747d72;
-  font-size: 11px;
-}
-
-.footer-bottom p { margin: 0; }
-
-.footer-bottom a {
-  color: #9eaf8b;
-  font-size: 10px;
-  letter-spacing: 1.2px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 800px) {
-  header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  nav { gap: 12px 17px; }
-
-  .story-grid { grid-template-columns: 1fr; }
-
-  .values,
-  .projects { grid-template-columns: 1fr; }
-
-  .project-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .footer-main {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px 25px;
-  }
-
-  .footer-brand-column { grid-column: 1 / -1; }
-
-  section { padding: 70px 7%; }
-
-  .hero { padding: 85px 7%; }
-}
-
-@media(max-width: 480px) {
-  h1 { letter-spacing: -2px; }
-
-  .footer-main { grid-template-columns: 1fr; }
-
-  .footer-brand-column { grid-column: auto; }
-
-  .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .button.secondary {
-    margin: 12px 0 0;
-  }
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Witherbloom Studios</title>
+<meta name="description" content="Witherbloom Studios is an independent game development studio creating original worlds, distinctive experiences, and memorable games.">
+<meta name="theme-color" content="#0f170d">
+<link rel="canonical" href="https://witherbloom-studios.github.io/about.html">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Witherbloom Studios">
+<meta property="og:title" content="About | Witherbloom Studios">
+<meta property="og:description" content="Witherbloom Studios is an independent game development studio creating original worlds, distinctive experiences, and memorable games.">
+<meta property="og:url" content="https://witherbloom-studios.github.io/about.html">
+<meta property="og:image" content="https://witherbloom-studios.github.io/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The glowing Witherbloom lotus in a ruined moonlit garden">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/cardo.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
-  <nav>
-    <a href="index.html">HOME</a>
-    <a href="index.html#games">GAMES</a>
-    <a href="phone-games.html">PHONE GAMES</a>
-    <a class="active" href="about.html">ABOUT</a>
-    <a href="news.html">NEWS</a>
-    <a href="playtest.html">PLAYTEST</a>
-    <a href="contact.html">CONTACT</a>
-    <a href="press-kit.html">PRESS KIT</a>
-  </nav>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="img/icon-180.png" width="40" height="40" alt="">Witherbloom Studios</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="index.html#games">Games</a>
+<a href="phone-games.html">Phone games</a>
+<a href="playtest.html">Playtest</a>
+<a href="news.html">News</a>
+<a href="about.html" aria-current="page">About</a>
+<a href="careers.html">Join us</a>
+<a href="contact.html">Contact</a>
+</nav>
+</div>
 </header>
 
-<main>
-
-  <section class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">THE STUDIO / OUR STORY</div>
-      <h1>WORLDS WITH<br>IDENTITY.</h1>
-      <p>
-        Witherbloom Studios is an independent game development studio
-        creating original experiences across different genres.
-        Distinctive worlds, ambitious ideas, and games made to leave
-        an impression.
-      </p>
-    </div>
-  </section>
-
-  <section>
-    <div class="story-grid">
-
-      <div class="story-copy">
-        <div class="section-label">WHO WE ARE</div>
-        <h2 class="section-title">Independent by Design.</h2>
-
-        <p>
-          Witherbloom Studios is an independent game development studio
-          focused on creating original games with distinctive worlds,
-          memorable concepts, and engaging gameplay.
-        </p>
-
-        <p>
-          Our projects move between genres and creative directions.
-          From unsettling horror experiences to science-fiction
-          adventures and unusual sports games, each project begins
-          with its own identity.
-        </p>
-
-        <p>
-          We believe a great game starts with a compelling idea.
-          Through experimentation, persistence, and attention to
-          detail, that idea becomes a world players can experience
-          for themselves.
-        </p>
-      </div>
-
-      <div class="studio-image-wrap">
-        <img
-          class="studio-image"
-          src="267E686C-5FA5-4943-9802-4F81BD138C5B.png"
-          alt="Witherbloom Studios identity artwork">
-        <div class="image-caption">WITHERBLOOM STUDIOS / INDEPENDENT GAME DEVELOPMENT</div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="approach">
-    <div class="section-label">OUR APPROACH</div>
-    <h2 class="section-title">The Principles Behind the Projects.</h2>
-    <p class="intro">
-      Different games call for different ideas. The standard behind
-      the work remains the same: create something with purpose,
-      character, and a clear identity.
-    </p>
-
-    <div class="values">
-
-      <article class="value-card">
-        <small>01 / ORIGINALITY</small>
-        <h3>Ideas With Identity</h3>
-        <p>
-          Every project should have its own personality, atmosphere,
-          and reason to exist. We want our games to be recognizable
-          for what makes them different.
-        </p>
-      </article>
-
-      <article class="value-card">
-        <small>02 / IMMERSION</small>
-        <h3>Worlds Worth Exploring</h3>
-        <p>
-          Environments, gameplay, and storytelling should work
-          together to make each experience feel cohesive and
-          worth discovering.
-        </p>
-      </article>
-
-      <article class="value-card">
-        <small>03 / CRAFT</small>
-        <h3>Built With Purpose</h3>
-        <p>
-          Good ideas take work. We value experimentation, thoughtful
-          design, steady improvement, and the process of turning
-          concepts into playable experiences.
-        </p>
-      </article>
-
-    </div>
-  </section>
-
-  <section>
-    <div class="section-label">THE WORK</div>
-
-    <div class="project-heading">
-      <h2 class="section-title">Three Projects.<br>Three Different Worlds.</h2>
-      <p>
-        Our current projects explore different genres and creative
-        directions, each developed with its own atmosphere,
-        gameplay identity, and ambitions.
-      </p>
-    </div>
-
-    <div class="projects">
-
-      <article class="project">
-        <div class="project-number">PROJECT 001 / SURVIVAL HORROR</div>
-        <h3>EXIT 13</h3>
-        <p>
-          A survival horror experience set in Ravenwood Valley,
-          where an ordinary job at a rural convenience store
-          leads into something deeply unsettling.
-        </p>
-        <a href="exit-13.html">EXPLORE PROJECT →</a>
-      </article>
-
-      <article class="project">
-        <div class="project-number">PROJECT 002 / SCI-FI HORROR</div>
-        <h3>GENESIS PROTOCOL</h3>
-        <p>
-          A science-fiction action horror game centered on an
-          experimental hybrid escaping a secret research facility
-          and confronting the horrors created within it.
-        </p>
-        <a href="genesis-protocol.html">EXPLORE PROJECT →</a>
-      </article>
-
-      <article class="project">
-        <div class="project-number">PROJECT 003 / FARM SPORTS</div>
-        <h3>CHICK BALL</h3>
-        <p>
-          A competitive farm-inspired sports game where chicks,
-          home runs, and special abilities bring a new personality
-          to backyard-style competition.
-        </p>
-        <a href="chick-ball.html">EXPLORE PROJECT →</a>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="statement">
-    <div class="statement-inner">
-      <div class="section-label">THE WITHERBLOOM APPROACH</div>
-      <blockquote>
-        Different ideas. Distinctive worlds. Experiences worth remembering.
-      </blockquote>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="section-label">GET INVOLVED</div>
-    <h2 class="section-title">Be Part of What We're Building.</h2>
-    <p>
-      We're developing original games and inviting players to help
-      shape their future. Exit 13 is currently accepting playtest
-      applications. Explore our projects, follow studio announcements,
-      or get in touch with Witherbloom Studios.
-    </p>
-    <a class="button" href="playtest.html">APPLY TO PLAYTEST</a>
-    <a class="button secondary" href="news.html">LATEST STUDIO NEWS</a>
-    <a class="button secondary" href="contact.html">CONTACT THE STUDIO</a>
-  </section>
-
+<main id="main">
+<section class="page-head">
+<div class="wrap">
+<h1>Worlds with identity</h1>
+<p class="lead">Witherbloom Studios is an independent studio making original games across different genres: distinctive worlds, ambitious ideas, and games made to leave an impression.</p>
+</div>
+</section>
+<section class="sec">
+<div class="wrap">
+<div class="two mid">
+<div>
+<h2>Independent by design</h2>
+<p class="soft">Our projects move between genres. From unsettling horror to science-fiction adventures and unusual sports games, each one begins with its own identity.</p>
+<p class="soft">We believe a great game starts with a compelling idea. Through experimentation, persistence and attention to detail, that idea becomes a world players can experience for themselves.</p>
+</div>
+<img class="pic r" src="img/who-we-are-1672.webp" srcset="img/who-we-are-1672.webp 1672w, img/who-we-are-900.webp 900w" sizes="(min-width:860px) 50vw, 100vw" width="1672" height="940" alt="Witherbloom Studios artwork: a cloaked figure looks up at an overgrown, glowing ruin. It reads Dream, Develop, Survive." loading="lazy">
+</div>
+</div>
+</section>
+<section class="sec up">
+<div class="wrap">
+<div class="sec-head">
+<h2>What we hold every game to</h2>
+</div>
+<div class="three">
+<div class="point">
+<h3>Ideas with identity</h3>
+<p>Every project should have its own personality, atmosphere and reason to exist. You should know our games by what makes them different.</p>
+</div>
+<div class="point">
+<h3>Worlds worth exploring</h3>
+<p>Places, gameplay and story should work together, so each game feels whole and worth discovering.</p>
+</div>
+<div class="point">
+<h3>Built with purpose</h3>
+<p>Good ideas take work. We value experimentation, thoughtful design and steady improvement.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="sec">
+<div class="wrap">
+<div class="sec-head">
+<h2>What we’re making</h2>
+</div>
+<div class="rows">
+<div class="row"><h3><a href="exit-13.html">Exit 13</a></h3><p>Survival horror in Ravenwood Valley, where an ordinary job at a rural convenience store leads into something deeply unsettling.</p></div>
+<div class="row"><h3><a href="genesis-protocol.html">Genesis Protocol</a></h3><p>Sci-fi action horror about an experimental hybrid escaping a secret research facility and the horrors created inside it.</p></div>
+<div class="row"><h3><a href="chick-ball.html">Chick Ball</a></h3><p>A competitive farm sports game where chicks, home runs and special abilities liven up backyard-style competition.</p></div>
+<div class="row"><h3><a href="phone-games.html">Phone games</a></h3><p>Six smaller games you can play free in your browser right now.</p></div>
+</div>
+</div>
+</section>
+<section class="sec up">
+<div class="wrap">
+<h2>Help shape what we build</h2>
+<p class="lead" style="margin-top:18px">Exit 13 is taking playtest applications now. You can also follow our news or get in touch.</p>
+<div class="btns"><a class="btn" href="playtest.html">Apply to playtest</a><a class="btn line" href="news.html">Studio news</a><a class="btn line" href="contact.html">Contact us</a></div>
+</div>
+</section>
 </main>
 
-<footer>
-  <div class="footer-main">
-
-    <div class="footer-brand-column">
-      <p class="footer-brand">WITHERBLOOM STUDIOS</p>
-      <p class="footer-description">
-        Independent game development focused on distinctive worlds,
-        immersive experiences, and stories worth exploring.
-      </p>
-    </div>
-
-    <div>
-      <h3 class="footer-heading">EXPLORE</h3>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="exit-13.html">Exit 13</a>
-        <a href="genesis-protocol.html">Genesis Protocol</a>
-        <a href="chick-ball.html">Chick Ball</a>
-        <a href="phone-games.html">Phone Games</a>
-        <a href="about.html">About the Studio</a>
-        <a href="playtest.html">Playtesting</a>
-      </div>
-    </div>
-
-    <div class="footer-contact">
-      <h3 class="footer-heading">GET IN TOUCH</h3>
-      <p>For press, business, and general inquiries:</p>
-      <a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
-
-      <div class="footer-links" style="margin-top:18px">
-        <a href="news.html">News &amp; Updates</a>
-        <a href="press-kit.html">Press &amp; Media</a>
-        <a href="contact.html">Contact</a>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <p>© 2026 Witherbloom Studios. All rights reserved.</p>
-    <a href="index.html">INDEPENDENT GAMES. UNFORGETTABLE WORLDS.</a>
-  </div>
+<footer class="foot">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<p class="foot-name">Witherbloom Studios</p>
+<p class="soft">Independent games. Unforgettable worlds.</p>
+</div>
+<div>
+<h2>Games</h2>
+<ul>
+<li><a href="exit-13.html">Exit 13</a></li>
+<li><a href="genesis-protocol.html">Genesis Protocol</a></li>
+<li><a href="chick-ball.html">Chick Ball</a></li>
+<li><a href="phone-games.html">Phone games</a></li>
+<li><a href="playtest.html">Playtest</a></li>
+</ul>
+</div>
+<div>
+<h2>Studio</h2>
+<ul>
+<li><a href="about.html">About</a></li>
+<li><a href="news.html">News</a></li>
+<li><a href="careers.html">Join us</a></li>
+<li><a href="press-kit.html">Press kit</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</div>
+<div class="foot-mail">
+<h2>Email the studio</h2>
+<a class="exact" href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
+</div>
+</div>
+<p class="legal">© 2026 Witherbloom Studios. All rights reserved.</p>
+</div>
 </footer>
 
+<script src="site.js" defer></script>
 </body>
 </html>

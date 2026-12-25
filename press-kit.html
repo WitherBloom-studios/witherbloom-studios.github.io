@@ -1,651 +1,148 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description" content="Official press kit for Witherbloom Studios and Exit 13. Find studio information, game details, trailer, and press contact information.">
-  <meta name="theme-color" content="#10130f">
-
-  <link rel="icon" type="image/png" href="DDBC48D9-8A93-4B95-B9CB-DB2A1D3E04D7.png">
-
-  <title>Press Kit | Witherbloom Studios</title>
-
-  <style>
-    :root {
-      --background: #10130f;
-      --surface: #171c17;
-      --surface-light: #202820;
-      --green: #91a77d;
-      --green-bright: #b4c89d;
-      --red: #8c2929;
-      --red-bright: #b84444;
-      --text: #f0f0e9;
-      --muted: #a5aaa0;
-      --border: rgba(255,255,255,.10);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--background);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1100px, 90%);
-      margin: auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(16,19,15,.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      font-size: 13px;
-    }
-
-    .brand img {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 25px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--green-bright);
-    }
-
-    .hero {
-      padding: 100px 0 90px;
-      text-align: center;
-      background:
-        radial-gradient(ellipse at center, rgba(82,112,67,.18), transparent 65%);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-logo {
-      width: 135px;
-      height: 135px;
-      object-fit: contain;
-      margin-bottom: 25px;
-    }
-
-    .eyebrow {
-      color: var(--green-bright);
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      font-size: 11px;
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
-
-    h1 {
-      font-size: clamp(38px, 7vw, 66px);
-      letter-spacing: 5px;
-      line-height: 1.15;
-      margin-bottom: 18px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .hero-button {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 13px 28px;
-      border: 1px solid var(--green);
-      color: var(--green-bright);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      transition: .25s;
-    }
-
-    .hero-button:hover {
-      background: var(--green);
-      color: #10130f;
-    }
-
-    section {
-      padding: 85px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-label {
-      color: var(--green-bright);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 11px;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-
-    h2 {
-      font-size: clamp(27px, 4vw, 39px);
-      letter-spacing: 1px;
-      margin-bottom: 20px;
-    }
-
-    .section-description {
-      max-width: 720px;
-      color: var(--muted);
-      margin-bottom: 35px;
-    }
-
-    .studio-panel {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 45px;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 40px;
-    }
-
-    .studio-panel img {
-      width: 100%;
-      max-width: 190px;
-      object-fit: contain;
-    }
-
-    .studio-panel p {
-      color: var(--muted);
-      margin-bottom: 15px;
-    }
-
-    .game-section {
-      background:
-        linear-gradient(180deg, rgba(100,24,24,.12), transparent 65%);
-    }
-
-    .game-title {
-      color: #e7dede;
-      font-size: clamp(44px, 8vw, 82px);
-      font-weight: 900;
-      letter-spacing: 7px;
-      line-height: 1;
-      margin: 10px 0 22px;
-      text-shadow: 0 5px 35px rgba(150,25,25,.3);
-    }
-
-    .game-subtitle {
-      color: #c17b7b;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      font-size: 12px;
-      margin-bottom: 30px;
-    }
-
-    .game-description {
-      max-width: 780px;
-      color: var(--muted);
-      margin-bottom: 35px;
-    }
-
-    .facts-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin-top: 35px;
-    }
-
-    .fact {
-      padding: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .fact span {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 7px;
-    }
-
-    .fact strong {
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .trailer-frame {
-      width: 100%;
-      background: #000;
-      border: 1px solid rgba(180,60,60,.35);
-      box-shadow: 0 15px 50px rgba(0,0,0,.35);
-      overflow: hidden;
-    }
-
-    .trailer-frame video {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .trailer-note {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 12px;
-    }
-
-    .press-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .press-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 28px;
-    }
-
-    .press-card h3 {
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
-
-    .press-card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .press-card .status {
-      display: inline-block;
-      color: var(--green-bright);
-      border: 1px solid rgba(145,167,125,.4);
-      padding: 4px 10px;
-      font-size: 10px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-top: 15px;
-    }
-
-    .contact-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 45px;
-      text-align: center;
-    }
-
-    .contact-panel p {
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .contact-email {
-      display: inline-block;
-      color: var(--green-bright);
-      font-size: clamp(15px, 3vw, 21px);
-      border-bottom: 1px solid var(--green);
-      padding-bottom: 5px;
-      overflow-wrap: anywhere;
-    }
-
-    footer {
-      padding: 30px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    footer img {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      margin-bottom: 10px;
-    }
-
-    @media (max-width: 700px) {
-      nav {
-        flex-direction: column;
-        padding: 15px 0;
-      }
-
-      .nav-links {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      .hero {
-        padding: 75px 0;
-      }
-
-      section {
-        padding: 60px 0;
-      }
-
-      .studio-panel {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 28px;
-      }
-
-      .studio-panel img {
-        margin: auto;
-        max-width: 140px;
-      }
-
-      .facts-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .press-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-panel {
-        padding: 30px 20px;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .facts-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .game-title {
-        letter-spacing: 3px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press kit | Witherbloom Studios</title>
+<meta name="description" content="Official studio information, Exit 13 facts, artwork and trailer from Witherbloom Studios, for press and content creators.">
+<meta name="theme-color" content="#0f170d">
+<link rel="canonical" href="https://witherbloom-studios.github.io/press-kit.html">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Witherbloom Studios">
+<meta property="og:title" content="Press kit | Witherbloom Studios">
+<meta property="og:description" content="Official studio information, Exit 13 facts, artwork and trailer from Witherbloom Studios, for press and content creators.">
+<meta property="og:url" content="https://witherbloom-studios.github.io/press-kit.html">
+<meta property="og:image" content="https://witherbloom-studios.github.io/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The glowing Witherbloom lotus in a ruined moonlit garden">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/cardo.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header>
-    <div class="container">
-      <nav>
-        <a href="index.html" class="brand">
-          <img src="DDBC48D9-8A93-4B95-B9CB-DB2A1D3E04D7.png" alt="Witherbloom Studios logo">
-          WITHERBLOOM STUDIOS
-        </a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="img/icon-180.png" width="40" height="40" alt="">Witherbloom Studios</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="index.html#games">Games</a>
+<a href="phone-games.html">Phone games</a>
+<a href="playtest.html">Playtest</a>
+<a href="news.html">News</a>
+<a href="about.html">About</a>
+<a href="careers.html">Join us</a>
+<a href="contact.html">Contact</a>
+</nav>
+</div>
+</header>
 
-        <div class="nav-links">
-          <a href="#studio">Studio</a>
-          <a href="#exit13">Exit 13</a>
-          <a href="#trailer">Trailer</a>
-          <a href="#press">Press</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-    </div>
-  </header>
+<main id="main">
+<section class="page-head">
+<div class="wrap">
+<h1>Press kit</h1>
+<p class="lead">For journalists, content creators, and anyone covering Witherbloom Studios or Exit 13.</p>
+</div>
+</section>
+<section class="sec" id="studio">
+<div class="wrap">
+<div class="two mid">
+<div>
+<h2>About the studio</h2>
+<p class="soft">Witherbloom Studios is an independent game development studio dedicated to immersive interactive experiences. Through atmospheric places, engaging gameplay and carefully built worlds, the studio aims to make games that leave a lasting impression.</p>
+<p class="soft">Its current featured project is Exit 13, a story-driven survival horror game set in the isolated Ravenwood Valley.</p>
+<div class="btns"><a class="btn line" href="DDBC48D9-8A93-4B95-B9CB-DB2A1D3E04D7.png" download="Witherbloom-Studios-logo.png">Download the logo</a></div>
+</div>
+<img class="pic" src="img/emblem-800.webp" srcset="img/emblem-800.webp 800w, img/emblem-400.webp 400w" sizes="(min-width:860px) 50vw, 100vw" width="800" height="800" alt="The Witherbloom Studios logo: a silver W inside a green lotus and ring" loading="lazy">
+</div>
+</div>
+</section>
+<section class="sec hue-exit up" id="exit13">
+<div class="wrap">
+<div class="two">
+<div>
+<h2>Exit 13</h2>
+<p class="lead">Some roads were never meant to be traveled.</p>
+<p class="soft" style="margin-top:1em">What starts as a new opportunity in a quiet town gradually becomes something far more unsettling. As the days pass and familiar roads become more dangerous, survival depends on awareness, preparation, and making it home.</p>
+<p class="soft">Exit 13 is built around exploration, atmosphere, and encounters that challenge the player’s sense of safety.</p>
+</div>
+<dl class="facts">
+<div><dt>Developer</dt><dd>Witherbloom Studios</dd></div>
+<div><dt>Genre</dt><dd>Story-driven survival horror</dd></div>
+<div><dt>Setting</dt><dd>Ravenwood Valley</dd></div>
+<div><dt>Platform</dt><dd>PC</dd></div>
+<div><dt>Stage</dt><dd>In development, early alpha</dd></div>
+</dl>
+</div>
+</div>
+</section>
+<section class="sec hue-exit" id="trailer">
+<div class="wrap">
+<div class="sec-head">
+<h2>Trailer and artwork</h2>
+</div>
+<video class="film" controls preload="none" playsinline poster="img/exit-title-1600.webp" aria-label="Exit 13 official trailer">
+<source src="Exit13_Trailer_small.mp4" type="video/mp4">
+Your browser can’t play this video.
+</video>
+<div class="stills">
+<figure><img class="pic r east" src="img/exit-gas-1920.webp" srcset="img/exit-gas-1920.webp 1920w, img/exit-gas-1000.webp 1000w" sizes="(min-width:860px) 50vw, 100vw" width="1920" height="1080" alt="The Raven gas station at dusk" loading="lazy"><figcaption>The gas station. <a href="Exit13_GasStation.png" download>Download full size</a></figcaption></figure>
+<figure><img class="pic r" src="img/exit-hollow-1600.webp" srcset="img/exit-hollow-1600.webp 1600w, img/exit-hollow-900.webp 900w" sizes="(min-width:860px) 50vw, 100vw" width="1600" height="900" alt="The Hollow in a road tunnel" loading="lazy"><figcaption>The Hollow. <a href="Exit13_TheHollow.png" download>Download full size</a></figcaption></figure>
+</div>
+<p class="small" style="margin-top:28px">You can also download the <a href="Exit13_Title.png" download>title artwork</a>. All Exit 13 media © Witherbloom Studios.</p>
+</div>
+</section>
+<div id="press"></div>
+<section class="sec up" id="contact">
+<div class="wrap">
+<h2>Press contact</h2>
+<p class="lead" style="margin:18px 0 22px">For interviews, coverage, review opportunities or more assets, email the studio.</p>
+<a class="mail exact" href="mailto:witherbloomstudios@gmail.com?subject=Press%20and%20media">witherbloomstudios@gmail.com</a>
+</div>
+</section>
+</main>
 
-  <main>
+<footer class="foot">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<p class="foot-name">Witherbloom Studios</p>
+<p class="soft">Independent games. Unforgettable worlds.</p>
+</div>
+<div>
+<h2>Games</h2>
+<ul>
+<li><a href="exit-13.html">Exit 13</a></li>
+<li><a href="genesis-protocol.html">Genesis Protocol</a></li>
+<li><a href="chick-ball.html">Chick Ball</a></li>
+<li><a href="phone-games.html">Phone games</a></li>
+<li><a href="playtest.html">Playtest</a></li>
+</ul>
+</div>
+<div>
+<h2>Studio</h2>
+<ul>
+<li><a href="about.html">About</a></li>
+<li><a href="news.html">News</a></li>
+<li><a href="careers.html">Join us</a></li>
+<li><a href="press-kit.html">Press kit</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</div>
+<div class="foot-mail">
+<h2>Email the studio</h2>
+<a class="exact" href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
+</div>
+</div>
+<p class="legal">© 2026 Witherbloom Studios. All rights reserved.</p>
+</div>
+</footer>
 
-    <div class="hero">
-      <div class="container">
-        <img
-          class="hero-logo"
-          src="DDBC48D9-8A93-4B95-B9CB-DB2A1D3E04D7.png"
-          alt="Official Witherbloom Studios logo"
-        >
-
-        <div class="eyebrow">Official Press Kit</div>
-
-        <h1>WITHERBLOOM STUDIOS</h1>
-
-        <p>
-          Independent game development focused on building immersive
-          worlds, memorable experiences, and stories that stay with you.
-        </p>
-
-        <a href="#exit13" class="hero-button">Explore Exit 13</a>
-      </div>
-    </div>
-
-    <section id="studio">
-      <div class="container">
-        <div class="section-label">The Developer</div>
-        <h2>About Witherbloom Studios</h2>
-
-        <div class="studio-panel">
-          <img
-            src="DDBC48D9-8A93-4B95-B9CB-DB2A1D3E04D7.png"
-            alt="Witherbloom Studios official logo"
-          >
-
-          <div>
-            <p>
-              Witherbloom Studios is an independent game development
-              studio dedicated to creating immersive interactive
-              experiences.
-            </p>
-
-            <p>
-              Through atmospheric environments, engaging gameplay,
-              and carefully developed worlds, the studio aims to
-              create games that leave a lasting impression.
-            </p>
-
-            <p>
-              Its current featured project is Exit 13, a story-driven
-              survival horror experience set in the isolated
-              Ravenwood Valley.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="exit13" class="game-section">
-      <div class="container">
-        <div class="section-label">Featured Game</div>
-
-        <div class="game-title">EXIT 13</div>
-
-        <div class="game-subtitle">
-          Some roads were never meant to be traveled.
-        </div>
-
-        <p class="game-description">
-          Welcome to Ravenwood Valley, a place where ordinary life
-          begins to unravel. What starts as a new opportunity in a
-          quiet town gradually becomes something far more unsettling.
-          As the days pass and familiar roads become increasingly
-          dangerous, survival becomes a matter of awareness,
-          preparation, and making it home.
-        </p>
-
-        <p class="game-description">
-          Exit 13 is a story-driven survival horror game built around
-          exploration, atmosphere, and encounters that challenge
-          the player's sense of safety.
-        </p>
-
-        <div class="facts-grid">
-          <div class="fact">
-            <span>Developer</span>
-            <strong>Witherbloom Studios</strong>
-          </div>
-
-          <div class="fact">
-            <span>Genre</span>
-            <strong>Story-Driven Survival Horror</strong>
-          </div>
-
-          <div class="fact">
-            <span>Setting</span>
-            <strong>Ravenwood Valley</strong>
-          </div>
-
-          <div class="fact">
-            <span>Platform</span>
-            <strong>PC</strong>
-          </div>
-
-          <div class="fact">
-            <span>Development</span>
-            <strong>In Development</strong>
-          </div>
-
-          <div class="fact">
-            <span>Current Stage</span>
-            <strong>Early Alpha</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="trailer">
-      <div class="container">
-        <div class="section-label">Official Media</div>
-        <h2>Exit 13 Official Trailer</h2>
-
-        <p class="section-description">
-          Get a first look at Exit 13 and the world of Ravenwood Valley.
-        </p>
-
-        <div class="trailer-frame">
-          <video controls preload="metadata" playsinline>
-            <source src="Exit13_Trailer_small.mp4" type="video/mp4">
-            Your browser does not support HTML video.
-          </video>
-        </div>
-
-        <p class="trailer-note">
-          Official Exit 13 trailer. © Witherbloom Studios.
-        </p>
-      </div>
-    </section>
-
-    <section id="press">
-      <div class="container">
-        <div class="section-label">Media Resources</div>
-        <h2>Press Information</h2>
-
-        <p class="section-description">
-          Information for journalists, content creators, media outlets,
-          and anyone interested in covering Witherbloom Studios or Exit 13.
-        </p>
-
-        <div class="press-grid">
-
-          <div class="press-card">
-            <h3>Witherbloom Studios Identity</h3>
-            <p>
-              The official Witherbloom Studios logo is displayed
-              throughout this press kit and identifies the developer
-              behind Exit 13.
-            </p>
-            <span class="status">Official Studio Branding</span>
-          </div>
-
-          <div class="press-card">
-            <h3>Exit 13 Game Information</h3>
-            <p>
-              Exit 13 is an in-development PC survival horror game
-              set in Ravenwood Valley. The project is currently
-              in early alpha.
-            </p>
-            <span class="status">In Development</span>
-          </div>
-
-          <div class="press-card">
-            <h3>Official Game Trailer</h3>
-            <p>
-              The official trailer is available in the media section
-              above for viewing and editorial reference.
-            </p>
-            <span class="status">Available Above</span>
-          </div>
-
-          <div class="press-card">
-            <h3>Media and Coverage</h3>
-            <p>
-              For interviews, coverage, review opportunities,
-              additional assets, or press inquiries, contact
-              Witherbloom Studios directly.
-            </p>
-            <span class="status">Inquiries Welcome</span>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="contact-panel">
-          <div class="section-label">Get In Touch</div>
-
-          <h2>Press & Media Contact</h2>
-
-          <p>
-            For press inquiries, interviews, media requests,
-            and additional information about Exit 13:
-          </p>
-
-          <a
-            class="contact-email"
-            href="mailto:witherbloomstudios@gmail.com"
-          >
-            witherbloomstudios@gmail.com
-          </a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <img
-      src="DDBC48D9-8A93-4B95-B9CB-DB2A1D3E04D7.png"
-      alt="Witherbloom Studios"
-    >
-
-    <p>© 2026 Witherbloom Studios. All rights reserved.</p>
-    <p>EXIT 13 is an independent game project in development.</p>
-  </footer>
-
+<script src="site.js" defer></script>
 </body>
 </html>

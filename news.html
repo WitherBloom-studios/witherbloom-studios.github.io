@@ -1,811 +1,125 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>News & Updates | Witherbloom Studios</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News | Witherbloom Studios</title>
 <meta name="description" content="Studio news, project features, and development updates from Witherbloom Studios.">
-
-<style>
-:root {
-  --bg: #0d120e;
-  --surface: #151d16;
-  --surface-light: #1c281e;
-  --green: #91a77a;
-  --pale: #c8d5b5;
-  --cream: #eeeede;
-  --muted: #a9b1a5;
-  --line: rgba(145,167,122,.24);
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--cream);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.75;
-}
-
-a { color: inherit; text-decoration: none; }
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 19px 7%;
-  background: rgba(11,16,12,.97);
-  border-bottom: 1px solid var(--line);
-}
-
-.logo {
-  color: var(--pale);
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  white-space: nowrap;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-}
-
-nav a {
-  color: #d0d3c9;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  transition: color .2s;
-}
-
-nav a:hover,
-nav a.active { color: var(--green); }
-
-/* HERO */
-
-.hero {
-  min-height: 465px;
-  padding: 105px 8%;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 80% 45%, rgba(103,137,86,.17), transparent 43%),
-    linear-gradient(115deg, #111a13, #1b281d 65%, #101710);
-  border-bottom: 1px solid var(--line);
-}
-
-.hero::after {
-  content: "W";
-  position: absolute;
-  right: 8%;
-  bottom: -115px;
-  color: rgba(200,213,181,.035);
-  font-size: clamp(270px, 42vw, 520px);
-  line-height: 1;
-  font-weight: 900;
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 850px;
-}
-
-.eyebrow,
-.section-label {
-  color: var(--green);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-h1 {
-  margin: 22px 0;
-  color: var(--pale);
-  font-size: clamp(48px, 8vw, 88px);
-  line-height: .98;
-  letter-spacing: -4px;
-}
-
-.hero p {
-  max-width: 650px;
-  color: var(--muted);
-  font-size: 17px;
-}
-
-/* GENERAL */
-
-section { padding: 85px 8%; }
-
-.section-title {
-  margin: 13px 0 22px;
-  color: var(--cream);
-  font-size: clamp(31px, 5vw, 47px);
-  line-height: 1.14;
-  letter-spacing: -1.5px;
-}
-
-.intro {
-  max-width: 780px;
-  color: var(--muted);
-  font-size: 16px;
-}
-
-/* FEATURED STORY */
-
-.featured-section {
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 55px;
-  align-items: center;
-}
-
-.featured-copy p {
-  max-width: 690px;
-  color: var(--muted);
-}
-
-.featured-label {
-  color: var(--green);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.featured-art {
-  min-height: 340px;
-  padding: 35px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 75% 30%, rgba(119,151,98,.23), transparent 45%),
-    linear-gradient(145deg, #263326, #111912);
-  border: 1px solid var(--line);
-}
-
-.featured-art::before {
-  content: "13";
-  position: absolute;
-  top: -55px;
-  right: 15px;
-  color: rgba(200,213,181,.07);
-  font-size: 230px;
-  line-height: 1;
-  font-weight: 900;
-}
-
-.art-caption {
-  position: relative;
-  z-index: 1;
-}
-
-.art-caption small {
-  display: block;
-  color: var(--green);
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
-.art-caption strong {
-  display: block;
-  margin-top: 8px;
-  color: var(--cream);
-  font-size: clamp(31px, 4vw, 48px);
-  line-height: 1;
-  letter-spacing: -2px;
-}
-
-.status {
-  display: inline-block;
-  margin-top: 17px;
-  padding: 6px 10px;
-  border: 1px solid rgba(145,167,122,.5);
-  color: var(--pale);
-  font-size: 9px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-}
-
-.text-link {
-  display: inline-block;
-  margin-top: 23px;
-  color: var(--green);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1.7px;
-}
-
-.text-link:hover { color: var(--pale); }
-
-.playtest-notice {
-  margin-top: 24px;
-  padding: 21px 23px;
-  background: rgba(145,167,122,.055);
-  border-left: 2px solid var(--green);
-}
-
-.playtest-notice small {
-  display: block;
-  margin-bottom: 7px;
-  color: var(--green);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.playtest-notice p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.playtest-notice a {
-  display: inline-block;
-  margin-top: 13px;
-  color: var(--pale);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-}
-
-.playtest-notice a:hover { color: var(--green); }
-
-/* PROJECT JOURNAL */
-
-.projects-section {
-  background: #141c15;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.project-list {
-  margin-top: 38px;
-  border-top: 1px solid var(--line);
-}
-
-.project-entry {
-  display: grid;
-  grid-template-columns: 170px 1fr auto;
-  align-items: center;
-  gap: 28px;
-  padding: 29px 5px;
-  border-bottom: 1px solid var(--line);
-  transition: background .2s;
-}
-
-.project-entry:hover {
-  background: rgba(145,167,122,.035);
-}
-
-.project-number {
-  color: var(--green);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-}
-
-.project-entry h3 {
-  margin: 0 0 7px;
-  color: var(--pale);
-  font-size: 22px;
-}
-
-.project-entry p {
-  max-width: 650px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.project-type {
-  display: block;
-  margin-top: 7px;
-  color: #858f81;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-}
-
-.project-arrow {
-  color: var(--green);
-  font-size: 20px;
-}
-
-/* DEVELOPMENT */
-
-.development-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 38px;
-}
-
-.development-card {
-  padding: 28px;
-  background: var(--surface);
-  border-top: 2px solid var(--green);
-}
-
-.development-card small {
-  color: var(--green);
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.development-card h3 {
-  margin: 20px 0 10px;
-  color: var(--pale);
-  font-size: 21px;
-}
-
-.development-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* STUDIO NOTE */
-
-.studio-note {
-  padding: 65px 8%;
-  background: #182219;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.studio-note-inner {
-  max-width: 900px;
-  margin: auto;
-}
-
-.studio-note h2 {
-  max-width: 760px;
-  margin: 15px 0;
-  color: var(--pale);
-  font-size: clamp(27px, 4vw, 40px);
-  line-height: 1.25;
-}
-
-.studio-note p {
-  max-width: 700px;
-  color: var(--muted);
-}
-
-/* CTA */
-
-.cta { text-align: center; }
-
-.cta p {
-  max-width: 650px;
-  margin: 0 auto 27px;
-  color: var(--muted);
-}
-
-.button {
-  display: inline-block;
-  padding: 13px 24px;
-  background: var(--green);
-  color: #101510;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  transition: background .2s;
-}
-
-.button:hover { background: var(--pale); }
-
-.button.secondary {
-  margin-left: 10px;
-  background: transparent;
-  color: var(--pale);
-  border: 1px solid var(--green);
-}
-
-.button.secondary:hover {
-  background: var(--green);
-  color: #101510;
-}
-
-/* FOOTER */
-
-footer {
-  padding: 55px 8% 25px;
-  background: #080c09;
-  border-top: 1px solid var(--line);
-  color: #a2a99e;
-  font-size: 13px;
-}
-
-.footer-main {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1.2fr;
-  gap: 55px;
-  padding-bottom: 40px;
-}
-
-.footer-brand {
-  margin: 0 0 14px;
-  color: var(--pale);
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.footer-description {
-  max-width: 310px;
-  color: #899187;
-  line-height: 1.8;
-}
-
-.footer-heading {
-  margin: 5px 0 18px;
-  color: var(--pale);
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.footer-links a,
-.footer-contact a {
-  color: #a2a99e;
-  transition: color .2s;
-}
-
-.footer-links a:hover,
-.footer-contact a:hover { color: var(--pale); }
-
-.footer-contact p {
-  margin: 0 0 8px;
-  color: #899187;
-}
-
-.footer-contact > a {
-  color: var(--pale);
-  overflow-wrap: anywhere;
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(145,167,122,.14);
-  color: #747d72;
-  font-size: 11px;
-}
-
-.footer-bottom p { margin: 0; }
-
-.footer-bottom a {
-  color: #9eaf8b;
-  font-size: 10px;
-  letter-spacing: 1.2px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 800px) {
-  header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  nav { gap: 12px 17px; }
-
-  .featured-section {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .project-entry {
-    grid-template-columns: 1fr auto;
-    gap: 12px;
-  }
-
-  .project-number { grid-column: 1 / -1; }
-
-  .development-grid { grid-template-columns: 1fr; }
-
-  .footer-main {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px 25px;
-  }
-
-  .footer-brand-column { grid-column: 1 / -1; }
-
-  section { padding: 70px 7%; }
-  .hero { padding: 85px 7%; }
-}
-
-@media(max-width: 480px) {
-  h1 { letter-spacing: -2px; }
-
-  .project-entry { grid-template-columns: 1fr; }
-  .project-number { grid-column: auto; }
-
-  .project-arrow { display: none; }
-
-  .footer-main { grid-template-columns: 1fr; }
-  .footer-brand-column { grid-column: auto; }
-
-  .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .button.secondary {
-    margin: 12px 0 0;
-  }
-}
-</style>
+<meta name="theme-color" content="#0f170d">
+<link rel="canonical" href="https://witherbloom-studios.github.io/news.html">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Witherbloom Studios">
+<meta property="og:title" content="News | Witherbloom Studios">
+<meta property="og:description" content="Studio news, project features, and development updates from Witherbloom Studios.">
+<meta property="og:url" content="https://witherbloom-studios.github.io/news.html">
+<meta property="og:image" content="https://witherbloom-studios.github.io/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The glowing Witherbloom lotus in a ruined moonlit garden">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/cardo.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <a class="logo" href="index.html">WITHERBLOOM STUDIOS</a>
-
-  <nav>
-    <a href="index.html">HOME</a>
-    <a href="index.html#games">GAMES</a>
-    <a href="phone-games.html">PHONE GAMES</a>
-    <a href="about.html">ABOUT</a>
-    <a class="active" href="news.html">NEWS</a>
-    <a href="playtest.html">PLAYTEST</a>
-    <a href="contact.html">CONTACT</a>
-    <a href="press-kit.html">PRESS KIT</a>
-  </nav>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="img/icon-180.png" width="40" height="40" alt="">Witherbloom Studios</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="index.html#games">Games</a>
+<a href="phone-games.html">Phone games</a>
+<a href="playtest.html">Playtest</a>
+<a href="news.html" aria-current="page">News</a>
+<a href="about.html">About</a>
+<a href="careers.html">Join us</a>
+<a href="contact.html">Contact</a>
+</nav>
+</div>
 </header>
 
-<main>
-
-  <section class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">WITHERBLOOM STUDIOS / JOURNAL</div>
-      <h1>NEWS &<br>UPDATES.</h1>
-      <p>
-        A closer look at the projects, ideas, and creative work
-        taking shape behind the scenes at Witherbloom Studios.
-      </p>
-    </div>
-  </section>
-
-  <section>
-    <div class="featured-section">
-
-      <div class="featured-copy">
-        <div class="section-label">THE STUDIO SPOTLIGHT</div>
-        <h2 class="section-title">Inside the World of Exit 13.</h2>
-
-        <div class="featured-label">FEATURED PROJECT / 001</div>
-
-        <p>
-          A quiet valley. A new job. A road that no longer leads home.
-          Exit 13 is a survival horror project set in Ravenwood Valley,
-          where an ordinary convenience store becomes the center of
-          something increasingly difficult to explain.
-        </p>
-
-        <p>
-          The project brings together an isolated rural setting,
-          unsettling encounters, and a journey that stretches
-          far beyond the end of a work shift.
-        </p>
-
-        <span class="status">IN DEVELOPMENT</span><br>
-        <a class="text-link" href="exit-13.html">EXPLORE EXIT 13 →</a>
-
-        <div class="playtest-notice">
-          <small>EXIT 13 / PLAYTEST APPLICATIONS</small>
-          <p>
-            Want to experience Ravenwood Valley while the game is
-            still being developed? Exit 13 is currently accepting
-            playtest applications. Help us identify bugs, test
-            gameplay, and improve the experience.
-          </p>
-          <a href="playtest.html">APPLY TO PLAYTEST →</a>
-        </div>
-      </div>
-
-      <div class="featured-art">
-        <div class="art-caption">
-          <small>PROJECT 001 / SURVIVAL HORROR</small>
-          <strong>EXIT 13</strong>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="projects-section">
-    <div class="section-label">PROJECT DIRECTORY</div>
-    <h2 class="section-title">The Work in Progress.</h2>
-    <p class="intro">
-      Three projects, each with its own creative direction.
-      Explore the worlds currently being developed at the studio.
-    </p>
-
-    <div class="project-list">
-
-      <article class="project-entry">
-        <div class="project-number">PROJECT 001</div>
-        <div>
-          <h3>Exit 13</h3>
-          <p>
-            A survival horror experience in Ravenwood Valley,
-            where a new job leads into an increasingly unsettling
-            journey through an isolated rural setting.
-          </p>
-          <span class="project-type">SURVIVAL HORROR / IN DEVELOPMENT</span>
-        </div>
-        <a class="project-arrow" href="exit-13.html" aria-label="Explore Exit 13">↗</a>
-      </article>
-
-      <article class="project-entry">
-        <div class="project-number">PROJECT 002</div>
-        <div>
-          <h3>Genesis Protocol</h3>
-          <p>
-            A science-fiction action horror game about an experimental
-            hybrid fighting to escape an underground research facility
-            and the creations within it.
-          </p>
-          <span class="project-type">SCI-FI ACTION HORROR / IN DEVELOPMENT</span>
-        </div>
-        <a class="project-arrow" href="genesis-protocol.html" aria-label="Explore Genesis Protocol">↗</a>
-      </article>
-
-      <article class="project-entry">
-        <div class="project-number">PROJECT 003</div>
-        <div>
-          <h3>Chick Ball</h3>
-          <p>
-            A competitive farm-inspired sports game featuring
-            selectable chicks, home runs, and an ability-based
-            Egg Nest shop.
-          </p>
-          <span class="project-type">FARM SPORTS / IN DEVELOPMENT</span>
-        </div>
-        <a class="project-arrow" href="chick-ball.html" aria-label="Explore Chick Ball">↗</a>
-      </article>
-
-    </div>
-  </section>
-
-  <section>
-    <div class="section-label">THE DEVELOPMENT PROCESS</div>
-    <h2 class="section-title">From Concept to Experience.</h2>
-    <p class="intro">
-      Game development is an evolving process. Our attention
-      moves between building, refining, and sharing the work
-      as each project continues to develop.
-    </p>
-
-    <div class="development-grid">
-
-      <article class="development-card">
-        <small>01 / DEVELOPMENT</small>
-        <h3>Build the World</h3>
-        <p>
-          Develop environments, systems, characters, and core
-          gameplay that establish the identity of each project.
-        </p>
-      </article>
-
-      <article class="development-card">
-        <small>02 / REFINEMENT</small>
-        <h3>Improve the Experience</h3>
-        <p>
-          Work on performance, presentation, mechanics, and
-          the details that help a game feel complete.
-        </p>
-      </article>
-
-      <article class="development-card">
-        <small>03 / COMMUNICATION</small>
-        <h3>Share the Progress</h3>
-        <p>
-          Bring players and visitors closer to the studio
-          through announcements, project information, and updates.
-        </p>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="studio-note">
-    <div class="studio-note-inner">
-      <div class="section-label">A NOTE FROM THE STUDIO</div>
-      <h2>Every project starts with an idea. The work is turning it into something real.</h2>
-      <p>
-        Witherbloom Studios is building original games across
-        different genres. This page will grow alongside those
-        projects as new information and announcements become available.
-      </p>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="section-label">KEEP IN TOUCH</div>
-    <h2 class="section-title">Be Part of the Journey.</h2>
-    <p>
-      For questions, press inquiries, business opportunities,
-      or general correspondence, contact Witherbloom Studios.
-      Players interested in helping test Exit 13 can also apply
-      through our playtesting page.
-    </p>
-    <a class="button" href="playtest.html">APPLY TO PLAYTEST</a>
-    <a class="button secondary" href="contact.html">CONTACT THE STUDIO</a>
-  </section>
-
+<main id="main">
+<section class="page-head">
+<div class="wrap">
+<h1>News</h1>
+<p class="lead">A closer look at the projects and ideas taking shape at Witherbloom Studios.</p>
+</div>
+</section>
+<section class="sec hue-exit">
+<div class="wrap">
+<div class="two wide-r mid">
+<div>
+<h2>Exit 13 is open for playtest applications</h2>
+<p class="soft">Exit 13 is our survival horror game set in Ravenwood Valley, where an ordinary convenience store becomes the center of something increasingly difficult to explain.</p>
+<p class="soft">Want to see the valley while we’re still building it? Help us find bugs, test gameplay and make it better.</p>
+<div class="btns"><a class="btn" href="playtest.html">Apply to playtest</a><a class="btn line" href="exit-13.html">About Exit 13</a></div>
+</div>
+<img class="pic r" src="img/exit-gazebo-1280.webp" srcset="img/exit-gazebo-1280.webp 1280w" sizes="(min-width:860px) 50vw, 100vw" width="1280" height="720" alt="A lit gazebo in Ravenwood at dusk, from the Exit 13 trailer" loading="lazy">
+</div>
+</div>
+</section>
+<section class="sec">
+<div class="wrap">
+<div class="sec-head">
+<h2>Where each game stands</h2>
+</div>
+<div class="rows">
+<div class="row"><h3><a href="exit-13.html">Exit 13</a></h3><p>Very early alpha. Playtest applications are open.</p></div>
+<div class="row"><h3><a href="genesis-protocol.html">Genesis Protocol</a></h3><p>In development. Not taking playtesters yet.</p></div>
+<div class="row"><h3><a href="chick-ball.html">Chick Ball</a></h3><p>In development. Multiplayer is planned for later.</p></div>
+<div class="row"><h3><a href="phone-games.html">Phone games</a></h3><p>Six games are out now and free to play in your browser.</p></div>
+</div>
+</div>
+</section>
+<section class="sec up">
+<div class="wrap">
+<h2>More to come</h2>
+<p class="lead" style="margin-top:18px">This page will grow alongside our games as new information and announcements are ready.</p>
+<div class="btns"><a class="btn line" href="contact.html">Contact us</a></div>
+</div>
+</section>
 </main>
 
-<footer>
-  <div class="footer-main">
-
-    <div class="footer-brand-column">
-      <p class="footer-brand">WITHERBLOOM STUDIOS</p>
-      <p class="footer-description">
-        Independent game development focused on distinctive worlds,
-        immersive experiences, and stories worth exploring.
-      </p>
-    </div>
-
-    <div>
-      <h3 class="footer-heading">EXPLORE</h3>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="exit-13.html">Exit 13</a>
-        <a href="genesis-protocol.html">Genesis Protocol</a>
-        <a href="chick-ball.html">Chick Ball</a>
-        <a href="phone-games.html">Phone Games</a>
-        <a href="about.html">About the Studio</a>
-        <a href="playtest.html">Playtesting</a>
-      </div>
-    </div>
-
-    <div class="footer-contact">
-      <h3 class="footer-heading">GET IN TOUCH</h3>
-      <p>For press, business, and general inquiries:</p>
-      <a href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
-
-      <div class="footer-links" style="margin-top:18px">
-        <a href="news.html">News &amp; Updates</a>
-        <a href="press-kit.html">Press &amp; Media</a>
-        <a href="contact.html">Contact</a>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <p>© 2026 Witherbloom Studios. All rights reserved.</p>
-    <a href="index.html">INDEPENDENT GAMES. UNFORGETTABLE WORLDS.</a>
-  </div>
+<footer class="foot">
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<p class="foot-name">Witherbloom Studios</p>
+<p class="soft">Independent games. Unforgettable worlds.</p>
+</div>
+<div>
+<h2>Games</h2>
+<ul>
+<li><a href="exit-13.html">Exit 13</a></li>
+<li><a href="genesis-protocol.html">Genesis Protocol</a></li>
+<li><a href="chick-ball.html">Chick Ball</a></li>
+<li><a href="phone-games.html">Phone games</a></li>
+<li><a href="playtest.html">Playtest</a></li>
+</ul>
+</div>
+<div>
+<h2>Studio</h2>
+<ul>
+<li><a href="about.html">About</a></li>
+<li><a href="news.html">News</a></li>
+<li><a href="careers.html">Join us</a></li>
+<li><a href="press-kit.html">Press kit</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</div>
+<div class="foot-mail">
+<h2>Email the studio</h2>
+<a class="exact" href="mailto:witherbloomstudios@gmail.com">witherbloomstudios@gmail.com</a>
+</div>
+</div>
+<p class="legal">© 2026 Witherbloom Studios. All rights reserved.</p>
+</div>
 </footer>
 
+<script src="site.js" defer></script>
 </body>
 </html>
