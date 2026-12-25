@@ -151,6 +151,14 @@ figcaption{margin-top:10px;font-size:1rem;color:var(--soft)}
 .shelf img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px 18px;box-shadow:var(--shadow)}
 .shelf b{display:block;margin-top:12px;font-size:1.1875rem;font-weight:650;line-height:1.25}
 .shelf span{display:block;margin-top:2px;font-size:1rem;line-height:1.4;color:var(--soft)}
+/* first game gets a full row, so the others always fill theirs */
+.shelf .lead-game{grid-column:1/-1}
+.shelf .lead-game b{font-size:1.5rem}
+@media(min-width:860px){
+ .shelf .lead-game a{display:grid;grid-template-columns:2fr 1fr;gap:28px;align-items:center}
+ .shelf .lead-game b{margin-top:0;font:400 2.25rem/1.1 "Cardo",Georgia,serif}
+ .shelf .lead-game span{margin-top:12px;font-size:1.1875rem}
+}
 .shelf a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 
 .game{display:grid;gap:22px;padding-block:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
